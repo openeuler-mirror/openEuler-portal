@@ -1,0 +1,11 @@
+{
+  "name": "obs-upload-test",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "upload": "node upload-to-obs.js"
+  },
+  "dependencies": {
+    "esdk-obs-nodejs": "^3.26.2"
+  }
+}

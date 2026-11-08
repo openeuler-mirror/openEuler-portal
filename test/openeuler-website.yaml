@@ -1,0 +1,99 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: openeuler-website-nginx-conf
+  labels:
+    app: openeuler-website
+data:
+  default.conf: |
+    server {
+      listen 80;
+      server_name _;
+
+      resolver 8.8.8.8 8.8.4.4 valid=60s;
+      resolver_timeout 5s;
+
+      location = /healthz {
+        return 200;
+      }
+
+      location / {
+        set $obs_backend "openeuler-efc3.obs.cn-south-1.myhuaweicloud.com";
+        proxy_pass https://$obs_backend;
+        proxy_set_header Host $obs_backend;
+        proxy_ssl_server_name on;
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 30s;
+        proxy_hide_header Content-Disposition;
+        proxy_intercept_errors on;
+        error_page 403 404 =404 /404.html;
+      }
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openeuler-website
+  labels:
+    app: openeuler-website
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: openeuler-website
+  template:
+    metadata:
+      labels:
+        app: openeuler-website
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - name: http
+              containerPort: 80
+          volumeMounts:
+            - name: nginx-conf
+              mountPath: /etc/nginx/conf.d
+              readOnly: true
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 8
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 20
+            timeoutSeconds: 2
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+      volumes:
+        - name: nginx-conf
+          configMap:
+            name: openeuler-website-nginx-conf
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: openeuler-website
+  labels:
+    app: openeuler-website
+spec:
+  type: ClusterIP
+  selector:
+    app: openeuler-website
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
