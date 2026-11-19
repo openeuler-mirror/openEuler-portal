@@ -1,0 +1,249 @@
+# 顶部导航数据 / Header nav data（en）
+# 结构与标记规范见 zh.yaml 头部注释；zh/en 字段同名同构，文案独立维护。
+- label: Download
+  id: download
+  children:
+    - label: Get openEuler
+      children:
+        - label: openEuler 26.09
+          description: Discover a new dual-kernel experience for AI and intelligent development.
+          tag: NEW
+          href: '/en/download/#openEuler 26.09'
+        - label: openEuler 24.03 LTS SP4
+          description: Enhance server, cloud, and AI workloads with upgraded reliability, inference, O&M, and security.
+          tag: null
+          href: '/en/download/#openEuler 24.03 LTS SP4'
+        - label: openEuler 24.03 LTS SP3
+          description: Explore the UnifiedBus SuperPoD architecture on openEuler.
+          tag: null
+          href: '/en/download/#openEuler 24.03 LTS SP3'
+        - label: More
+          description: Get openEuler from public clouds or container images.
+          tag: null
+          href: '/en/download/#get-openeuler'
+    - label: Other Releases
+      children:
+        - label: Commercial Releases
+          description: Commercial releases for x86, Arm, and RISC-V.
+          href: /en/download/commercial-release/
+    - label: Related Resources
+      children:
+        - label: Mirrors
+          description: All mirror sites of openEuler.
+          href: /en/mirror/list/
+        - label: Repo
+          description: "Repo of openEuler's community releases."
+          href: 'https://repo.openeuler.openatom.cn/'
+        - label: SkillHub
+          description: Explore, evaluate, and contribute openEuler skills.
+          href: __ENV:VITE_SERVICE_SKILLHUB_URL__
+  shortcut:
+    - label: Historical Releases
+      href: /en/download/archive/
+    - label: openEuler Lifecycle
+      href: /en/other/lifecycle/
+      isBlank: true
+    - label: openEuler 26.09 Installation Guide
+      href: __ENV:VITE_SERVICE_DOCS_URL__/en/docs/26.09/server/installation_upgrade/installation/installation_preparations.html
+    - label: openEuler 24.03 LTS SP4 Installation Guide
+      href: __ENV:VITE_SERVICE_DOCS_URL__/en/docs/24.03_LTS_SP4/server/installation_upgrade/installation/installation_preparations.html
+    - label: Technical White Papers
+      href: /en/showcase/technical-white-paper/
+- label: Develop
+  id: development
+  children:
+    - label: Contribute
+      children:
+        - label: SIGs
+          description: Explore diverse SIGs.
+          href: /en/sig/sig-list/
+        - label: CLA
+          description: Sign the CLA to protect your work—multiple options available!
+          href: 'https://clasign.osinfra.cn/sign/6983225bdcbb19710248ccf0?lang=en'
+          icon: __ICON:outlink__
+        - label: Contribution Guide
+          description: See how to get involved and make an impact in our community.
+          href: /en/community/contribution/
+    - label: Build
+      children:
+        - label: EulerMaker
+          description: An open, unified build service for streamlined development.
+          href: 'https://eulermaker.openeuler.openatom.cn/'
+          analyticsName: eulermaker
+        - label: openEuler User Repo
+          description: An easy-to-use package hosting and distribution platform.
+          href: 'https://eur.openeuler.openatom.cn/coprs/'
+        - label: Submit Package
+          description: Contribute software packages efficiently to the community.
+          href: __ENV:VITE_SERVICE_SOFTWARE_PKG_URL__/en/package
+    - label: Release
+      children:
+        - label: OEPKGS
+          description: A third-party extension repository for openEuler.
+          href: 'https://oepkgs.net/en-US'
+          icon: __ICON:outlink__
+    - label: Analyze
+      children:
+        - label: Pkgship
+          description: A tool to query OS package information and dependencies with ease.
+          href: __ENV:VITE_SERVICE_PKGMANAGE_URL__
+          analyticsName: pkgship
+    - label: Projects
+      children:
+        - label: A-Tune
+          description: An AI-powered intelligent tuning engine.
+          href: /en/other/projects/atune/
+        - label: iSula
+          description: A container solution.
+          href: /en/other/projects/isula/
+        - label: secGear
+          description: A confidential computing framework for building secure applications.
+          href: /en/other/projects/secgear/
+        - label: All projects
+          description: ''
+          href: /en/projects
+          icon: __ICON:chevron-right__
+  shortcut: []
+- label: Document
+  id: document
+  children:
+    - label: Document
+      children:
+        - label: Document Center
+          description: Your go-to resource for different service scenarios and tool usage.
+          tag: HOT
+          href: __ENV:VITE_SERVICE_DOCS_URL__/en/
+        - label: Quick Start
+          description: Learn the community essentials in 10 minutes, build and grow quickly.
+          tag: HOT
+          href: __ENV:VITE_SERVICE_DOCS_URL__/en/docs/26.09/getting_start/quick_start.html
+        - label: Installation Guide
+          description: Step-by-step instructions for installing openEuler.
+          href: __ENV:VITE_SERVICE_DOCS_URL__/en/docs/26.09/server/installation_upgrade/installation/installation_preparations.html
+        - label: Frequently Asked Questions
+          description: Get answers to common questions and troubleshooting tips.
+          href: __ENV:VITE_SERVICE_DOCS_URL__/en/docs/common/faq/general/general_faq.html
+        - label: Documentation Development Guide
+          description: Discover how you can contribute to document development.
+          href: __ENV:VITE_SERVICE_DOCS_URL__/en/docs/common/contribute/directory_structure_introductory.html
+  shortcut: []
+- label: Learn
+  id: learn
+  children:
+    - label: Training
+      children:
+        - label: Tutorials
+          description: Series of openEuler video tutorials to help you get started.
+          href: /en/learn/mooc/
+  shortcut: []
+- label: Support
+  id: approve
+  children:
+    - label: Compatibility
+      children:
+        - label: Compatibility List
+          description: Check hardware and software compatibility with openEuler.
+          href: /en/compatibility/
+    - label: Migration
+      children:
+        - label: Migrate to openEuler
+          description: Guides for migrating to openEuler.
+          href: /en/migration/
+    - label: Security
+      children:
+        - label: Security Center
+          description: Track the latest vulnerabilities, security advisories, and more.
+          href: /en/security/security-bulletins/
+        - label: Bug Center
+          description: Discover bug fixes.
+          href: /en/security/bug-bulletins/
+  shortcut:
+    - label: Overall Introduction to the openEuler Hardware Compatibility Test
+      href: /en/compatibility/hardware/
+    - label: Get x2openEuler
+      href: /en/migration/download/
+    - label: Migration Practices
+      href: /en/migration/user-cases/
+    - label: FAQs
+      href: /en/faq/
+- label: Community
+  id: community
+  children:
+    - label: About
+      children:
+        - label: Governance
+          description: Members of openEuler committees.
+          href: /en/community/organization/
+        - label: Code of Conduct
+          description: "openEuler's code of conduct."
+          href: /en/community/conduct/
+        - label: Members
+          description: Companies and organizations contributing to openEuler.
+          href: /en/community/member/
+        - label: Statistics
+          description: Find stats and see how the openEuler community thrives.
+          href: __ENV:VITE_SERVICE_DATASTAT_URL__/en/overview
+        - label: Contact Us
+          description: Email us or follow us on social media.
+          href: /en/contact-us/
+        - label: Success Stories
+          description: Explore how openEuler is used across various industries.
+          href: /en/showcase/
+        - label: White Papers
+          description: Insights into the tech details and applications of each release.
+          href: /en/showcase/technical-white-paper/
+    - label: Engage with Us
+      children:
+        - label: Forum
+          description: Share knowledge, ask anything, and solve together.
+          href: __ENV:VITE_SERVICE_FORUM_URL__/?locale=en
+        - label: Mailing Lists
+          description: Discuss openEuler tech and progress on our mailing lists.
+          href: /en/community/mailing-list/
+        - label: QuickIssue
+          description: Submit and track community issues quickly and easily.
+          href: __ENV:VITE_SERVICE_QUICKISSUE_URL__/en/issues/
+  shortcut:
+    - label: 'Featured in Linux Magazine: A Comprehensive Focus Guide on openEuler'
+      href: __ENV:VITE_MAIN_DOMAIN_URL__/category/technology/Linux Magazine Focus Guide-openEuler.pdf
+- label: Stay Updated
+  id: update
+  withPicture: true
+  children:
+    - label: Activities
+      children:
+        - label: Community Calendar
+          description: "Stay informed with openEuler's key events, conferences, and releases."
+          href: /en/interaction/event-list/
+        - label: Events
+          description: Meet openEuler and connect with the community at every key event.
+          href: /en/interaction/summit-list/summit2026/
+        - label: Call for X Program
+          description: Become openEuler Valuable Professionals or contribute tech tutorials!
+          href: /en/community/program/
+    - label: News & Blogs
+      children:
+        - label: News
+          description: Follow the latest developments, releases, and community updates.
+          href: /en/interaction/news-list/
+        - label: Blogs
+          description: Gain in-depth knowledge and fresh perspectives on openEuler.
+          href: /en/interaction/blog-list/
+        - label: Monthly Bulletins
+          description: "What's new in the openEuler community."
+          href: /en/monthly-bulletins/
+  shortcut:
+    - label: Agentic Infra OS Conference & openEuler Summit 2026
+      picture: ./images/summit2026.jpg
+      pictureDark: ./images/summit2026-dark.jpg
+      description: A shared vision brings us together, across mountains and seas. We look forward to seeing you in Beijing, as we chart the next chapter of agentic AI together.
+      remark: 'November 13-14, 2026 | Beijing'
+      type: PICTURE
+      href: /en/interaction/summit-list/summit2026/
+    - label: Operating System Confenrence & openEuler Summit 2025
+      picture: ./images/summit.jpg
+      pictureDark: ./images/summit-dark.jpg
+      description: As AI transitions from exploration to real-world implementation, operating systems are crucial for unleashing massive AI computing power. Celebrating six years of open source excellence, openEuler has achieved holistic growth in business, technology, and its ecosystem. It now powers a diverse range of scenarios—from servers and cloud-native to edge computing and embedded systems—serving users across the globe and driving foundational software innovation.
+      remark: 'November 14-15, 2025 | Beijing'
+      type: PICTURE
+      href: /en/interaction/summit-list/summit2025/

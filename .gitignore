@@ -153,6 +153,9 @@ app/.vitepress/dist
 # generated shared data (scripts/gen-footer.cjs)
 app/.vitepress/public/footer/
 
+# generated shared data (scripts/gen-nav.cjs)
+app/.vitepress/public/nav/
+
 # seo/geo 规范文档、skills
 
 rules/seo-geo/
