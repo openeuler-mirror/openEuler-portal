@@ -18,6 +18,8 @@ declare module '#content/home' {
     href_en?: string;
     is_blank?: boolean;
     attach?: string;
+    alt_zh?: string;
+    alt_en?: string;
     locale?: string;
     custom_class?: string;
     pad_offset?: string;
@@ -43,6 +45,7 @@ declare module '#content/home' {
     icon_light: string;
     icon_dark: string;
     description: string;
+    alt?: string;
   }
 
   // play_community: 玩转社区卡片
@@ -74,6 +77,7 @@ declare module '#content/home' {
 
   // friendly_community: 友情社区
   interface HomeFriendlyCommunityItemT {
+    name: string;
     logo_light: string;
     logo_dark: string;
     url: string;
@@ -82,6 +86,7 @@ declare module '#content/home' {
 
   // publisher: 合作伙伴
   interface HomePublisherItemT {
+    name: string;
     logo_light: string;
     logo_dark: string;
     href: string;

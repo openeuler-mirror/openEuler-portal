@@ -229,7 +229,12 @@ useInViewDuration(
           </div>
         </li>
         <li v-if="!isPhone" class="case-img">
-          <OFigure :src="cases[activeTab].img" colorful class="right-img" />
+          <OFigure
+            :src="cases[activeTab].img"
+            alt=""
+            colorful
+            class="right-img"
+          />
         </li>
       </ul>
     </div>
@@ -266,6 +271,16 @@ useInViewDuration(
 .nav-item-icon {
   margin-right: 8px;
   @include h2;
+  line-height: 1;
+  @include respond('laptop') {
+    line-height: 1;
+  }
+  @include respond('pad_h') {
+    line-height: 1;
+  }
+  @include respond('pad_v') {
+    line-height: 1;
+  }
 }
 .item-tab-active {
   position: absolute;

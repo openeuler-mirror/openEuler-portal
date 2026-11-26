@@ -1,16 +1,21 @@
 # openEuler Summit 2026 page data
 #
 # Top-level sections (top to bottom on the page):
-#   banner     Top banner (PC / pad / mobile background, text image, registration button)
+#   banner     Top banner (PC / pad / mobile background, text image, button)
+#   apply_bar  Bottom "watch replay" floating bar (fixed to the bottom)
 #   introduce  Conference intro
-#   callfor    Call for cards (Speakers / Talks)
+#   agent      Agenda (keynote / sub-forum / salon sessions with speakers; sub-forum sessions support the closed state)
+#   guest      Speakers (avatar + org + title, grouped by keynote / sub-forum / tech salon)
+#   partner    Sponsors
 #   previous   Past events
 # Image paths are relative to this yaml (./images/...) and rewritten to hashed URLs by the build plugin.
 # Theme variants (light/dark) are split into light/dark fields.
 
-# banner: Top banner (background + text image + registration button)
-# At or below 840px the mobile banner separates background and text image; the text image and registration button sit at the bottom (12px above the bottom edge), only the button navigates
+# banner: Top banner (background + text image + button)
+# At or below 840px the mobile banner separates background and text image; the text image and button sit at the bottom (12px above the bottom edge), only the button navigates
 # The text image is shared above 840px (pad-h / PC, transparent PNG); display size is controlled by the component per breakpoint, and a dedicated mobile text image is used at or below 840px
+# During the event the button links to the external registration page; after the event it points to the in-site replay anchor (#live on this page)
+
 banner:
   bg_pc:
     light: ./images/banner-pc-light.jpg
@@ -28,17 +33,30 @@ banner:
     light: ./images/textImg-mb-light.png
     dark: ./images/textImg-mb-dark.png
   text_img_alt: Agentic Infra OS Conference & openEuler Summit 2026, November 13-14, Zhongguancun International Innovation Center, Beijing, China
-  # Registration entry (button; the mobile link button_link_mb is used at or below 840px)
-  button_text: Register Now
-  button_link: https://openatomcon.openatom.cn/registration/?code=3Ytx&activityNo=HD20261010110123
-  button_link_mb: https://openatomcon.openatom.cn/registration_mobile/?code=3Ytx&activityNo=HD20261010110123
+  button_text: Replay
+  button_link: /en/interaction/summit-list/summit2026/#live
+  button_link_mb: /en/interaction/summit-list/summit2026/#live
+
+# apply_bar: Bottom "replay" floating bar (fixed to the bottom; sits below the cookie notice while it is visible)
+# bg_pc: bar background for >840px; bg_mb: bar background for <=840px; button links reuse banner's button_link / button_link_mb
+
+apply_bar:
+  bg_pc:
+    light: ./images/apply-bar-pc-light.png
+    dark: ./images/apply-bar-pc-dark.png
+  bg_mb:
+    light: ./images/apply-bar-mb-light.png
+    dark: ./images/apply-bar-mb-dark.png
+  title: Agentic Infra OS Conference & openEuler Summit 2026
+  date_place: November 13-14, 2026 | Beijing, China
+  button_text: Replay
 
 # introduce: Conference intro (description, highlights, slogan)
+
 introduce:
   desc:
     - As the era of agentic AI accelerates, computing infrastructure is undergoing profound transformation, giving rise to a new paradigm for operating systems. Over seven years, openEuler has grown into a leading open-source OS in China, deployed across the critical industries and public services. It pioneered the SuperPoD OS and continues to drive innovation in digital intelligence. For the agentic AI era, openEuler is committed to building a solid foundation for agentic infra, and advancing with industry partners toward the next-generation OS.
     - We invite you to the <strong>Agentic Infra OS Conference &amp; openEuler Summit 2026</strong>, held on November 13–14, 2026 at the ZGC International Innovation Center, Beijing, China. Under the theme “Building Agentic Infra from the OS Up”, the event will unveil openEuler's latest breakthroughs in SuperPoD OS and agentic infra. It aims to align the industry around the need for an efficient and secure foundation to support the large-scale deployment of AI.
-  # 值以冒号结尾，必须加引号（YAML 限制）
   tips: 'At the event, you will:'
   list:
     - Witness openEuler's latest SuperPoD OS releases and key technological breakthroughs in agentic infra
@@ -48,22 +66,1225 @@ introduce:
   slogan:
     - A shared vision brings us together, across mountains and seas. We look forward to seeing you in Beijing, as we chart the next chapter of agentic AI together.
 
-# callfor: Call for cards (two cards side by side above 840px; 2-column grid from 601px to 840px; single column at or below 600px, cards capped at 400px and centered)
-# bg: Card background image (one copy shared across breakpoints)
-# link: Card link (opens in a new tab)
-callfor:
-  bg:
-    light: ./images/card-light.jpg
-    dark: ./images/card-dark.jpg
+# live: Live streams (per-day rooms; room links reused from 2025)
+live:
+  title: Live
   list:
-    - title: CALL FOR SPEAKERS
-      sub: Agentic Infra OS Conference 2026
-      link: '#'
-    - title: CALL FOR TALKS
-      sub: openEuler Summit 2026
-      link: '#'
+    - time: Nov 13
+      lives:
+        - live_id: 16719
+          live_test_id: 16706
+          id: 0
+          name: Agentic Infra OS Conference
+        - live_id: 16725
+          live_test_id: 16712
+          name: SuperPoD OS Forum
+        - live_id: 16722
+          live_test_id: 16709
+          name: Embedded & Industrial Control Forum
+        - live_id: 16721
+          live_test_id: 16708
+          name: CTyunOS Technology Ecosystem Forum
+        - live_id: 16724
+          live_test_id: 16711
+          name: Linx Software Subforum
+        - live_id: 16723
+          live_test_id: 16710
+          name: Science & Education Forum
+    - time: Nov 14
+      lives:
+        - live_id: 16720
+          live_test_id: 16707
+          id: 0
+          name: openEuler Summit 2026
+        - live_id: 16726
+          live_test_id: 16713
+          name: Embodied AI, Edge & Embedded Systems
+        - live_id: 16727
+          live_test_id: 16714
+          name: AI-Enabled Software Security & Trustworthiness
+        - live_id: 16728
+          live_test_id: 16715
+          name: Agentic Development Tools & Engineering Enablement
+        - live_id: 16729
+          live_test_id: 16716
+          name: Kernel & Infrastructure Reliability
+        - live_id: 16730
+          live_test_id: 16717
+          name: AI & Agentic Infra
+        - live_id: 16731
+          live_test_id: 16718
+          name: Compilers & Performance Optimization for the AI Era
+# agent: Agenda (keynote / sub-forum / salon sessions with speakers)
+# Structure agent.days[].forums[]; the kind field decides how a forum renders (main / sub / salon):
+#   Agenda rows are flat (time/title/name/post, one item per row): joint items with multiple speakers/titles are split into consecutive rows sharing one time; consecutive rows with the same time are merged back at render time (the time is displayed once)
+#   Rows without a speaker keep empty-string placeholders (name/post: "") instead of omitting keys, keeping a consistent row shape (the editor clones new rows from the first one)
+#   Sub-forum sessions[]: closed: true is the closed-door state (agenda hidden); when pending_cards is present, placeholder cards are shown instead — remove it once the agenda is confirmed
+
+agent:
+  title: Agenda
+  tips: The agenda will be updated soon. Stay tuned!
+  salon_tips: ''
+  text: Click here for details
+  days:
+    - date: '13'
+      forums:
+        - title: Keynote
+          kind: main
+          agenda:
+            - time: 09:00-09:40
+              title: Demos & Networking
+              name: ''
+              post: ''
+            - time: 09:40-10:00
+              title: Conference Opening
+              name: ''
+              post: ''
+            - time: 10:00-10:05
+              title: Opening Remarks
+              name: Xie Shaofeng
+              post: Chairman, OpenAtom Foundation
+            - time: 10:05-10:10
+              title: Opening Remarks
+              name: Ritchie Peng
+              post: Director of ICT Strategy & Business Development Dept, Huawei
+            - time: 10:10-10:30
+              title: Building Agentic Infra from the OS Up
+              name: Dr. Xiong Wei
+              post: Chairperson, OpenAtom openEuler Committee
+            - time: 10:10-10:30
+              title: Building Agentic Infra from the OS Up
+              name: Han Naiping
+              post: Chief Scientist, KylinSoft
+            - time: 10:30-10:35
+              title: openEuler Agentic Infra Ecosystem Co-building Initiative
+              name: ''
+              post: ''
+            - time: 10:35-10:40
+              title: openEuler New Platinum Donor Recognition Ceremony
+              name: ''
+              post: ''
+            - time: 10:40-10:50
+              title: 'Supercharging Token Operations with AI-OS Coordinated Evolution: CTyunOS Practice & Insights'
+              name: Guang Xiaoming
+              post: Vice President, eSurfing Cloud
+            - time: 10:50-11:00
+              title: 'Cloud-AI Convergence and Open Source: Building an OS Foundation for the AI Era with BC-Linux'
+              name: Liu Junwei
+              post: Vice President, China Mobile Cloud
+            - time: 11:00-11:10
+              title: 'From Ground to Space: Advancing Onboard Operating Systems with openEuler'
+              name: Innovation Research Institute of China Satellite Network Group
+              post: ''
+            - time: 11:10-11:20
+              title: Let Compute Flow, Building an Open SuperPoD Ecosystem Together
+              name: Ivan Ramos Garza
+              post: Vice President, Canonical Ubuntu
+            - time: 11:20-11:30
+              title: 'JD.com: Advertising Practices Powered by openEuler-based SuperPoD'
+              name: Qi Hao
+              post: Ads Algorithm Architect, JD.com Retail
+            - time: 11:30-11:35
+              title: Recognition Ceremony
+              name: 2026 openEuler Pioneers
+              post: ''
+        - title: Subforums
+          kind: sub
+          sessions:
+            - label: SuperPoD OS
+              title: 'SuperPoD OS: Rearchitecting the Intelligent Foundation for the Agentic AI Era'
+              time: 16:00-17:10
+              address: '106'
+              agenda:
+                - time: 16:00-16:05
+                  title: Opening Remarks
+                  name: Liu Fei
+                  post: Executive Director, OpenAtom openEuler Committee
+                - time: 16:05-16:20
+                  title: Advanced Compute in the Era of General-Purpose Computing and AI Convergence
+                  name: Dr. Li Zheng
+                  post: |-
+                    UnifiedBus SIG Maintainer, OpenAtom openEuler
+                    Chief Architect of General-Purpose Computing SuperPoD, Huawei
+                - time: 16:20-16:35
+                  title: SuperPoD-based Performance Optimization for Agentic Workloads
+                  name: Li Lijun
+                  post: |-
+                    UnifiedBus SIG Maintainer, OpenAtom openEuler
+                    Expert of SuperPoD Communication, Huawei
+                - time: 16:35-16:50
+                  title: 'HopeRun: HopeAgentPlatform on TaiShan 950 SuperPoD'
+                  name: Wei Bo
+                  post: Solution Director, AI Computing Division, HopeRun
+                - time: 16:50-17:00
+                  title: 'Single-Server No More: Resource Management & AI Workload Optimization in SuperPoD OS'
+                  name: Yan Haishuang
+                  post: |-
+                    Kernel Architect, China Mobile (Suzhou)
+                    Maintainer, OpenAtom openEuler
+                - time: 17:00-17:10
+                  title: Building an AI Computing Foundation with UnifiedBus-powered SuperPoD
+                  name: Liu Dalin
+                  post: Expert of Server OS Development, Kylinsec
+            - label: Embedded & Industrial Control
+              title: 'Embedded Foundation for Industrial Control: Software-Hardware Co-Design for Intelligent Control'
+              time: 13:30-15:00
+              address: '105'
+              agenda:
+                - time: 13:30-13:35
+                  title: Opening Remarks
+                  name: Moderator
+                  post: ''
+                - time: 13:35-13:55
+                  title: 'AcoEuler: AI Inference & Real-Time Control'
+                  name: Fu Tongtang
+                  post: Deputy General Manager of R&D, ACOINFO
+                - time: 13:55-14:15
+                  title: openEuler Deployment on Industrial Computers Powered by Kunpeng Processors
+                  name: Wang Wei
+                  post: Head of Unmanned Equipment, JRLC (Chengdu Jingrong Lianchuang Technology)
+                - time: 14:15-14:35
+                  title: Dual-Zone Trusted Architecture & AI Development Toolchain for AI Computing Foundation
+                  name: Zhang Tao
+                  post: Senior R&D Manager, AI Computing Division, HopeRun
+                - time: 14:35-14:55
+                  title: From 100 TB of Spaceborne Storage to Space Computing Infrastructure
+                  name: Chi Cheng
+                  post: Chief Engineer, EXA TECH
+                - time: 14:55-15:00
+                  title: Summary
+                  name: Moderator
+                  post: ''
+            - label: CTyunOS
+              title: 'CTyunOS Intelligence & Security Innovation Forum: Open-Source Construction for AI-Security Coordination'
+              time: 13:30-14:55
+              address: '103'
+              agenda:
+                - time: "13:30-13:40"
+                  title: "Opening Remarks & Guest Addresses"
+                  name: " Dr. Xiong Wei"
+                  post: "Chairperson, OpenAtom openEuler Committee"
+                - time: 13:30-13:40
+                  title: Opening Remarks & Guest Addresses
+                  name: Chen Hui
+                  post: Deputy General Manager, Infrastructure Dept, eSurfing Cloud
+                - time: 13:40-13:50
+                  title: CTyunOS Practice & Open-Source Collaboration for Intelligent Infra
+                  name: Wang Haisu
+                  post: Senior R&D Expert, Infrastructure Dept, eSurfing Cloud
+                - time: 13:50-14:00
+                  title: Exploring AI Memory & Storage Technologies with openEuler
+                  name: Zhao Jiaqi
+                  post: SIG Intelligence Maintainer, openEuler community
+                - time: 14:00-14:10
+                  title: AI Security. From Deployment to Application
+                  name: Guo Shanqing
+                  post: Vice Dean, Professor & PhD Supervisor, School of Cyber Science and Technology, Shandong University
+                - time: 14:10-14:20
+                  title: OS Standards & Testing for Intelligent Infrastructure
+                  name: Miao Zongli
+                  post: Technical Director & Senior Engineer, Information Technology Research Center, CESI
+                - time: 14:20-14:30
+                  title: "CTyunOS-based Security Collaboration: Practices & Benefits"
+                  name: Liang Chen
+                  post: Technical Director, Carrier Business Group, QiAnXin
+                - time: 14:30-14:40
+                  title: Building an AI Computing Foundation for AI4S and Agent Innovation with CTyunOS
+                  name: Gong Yuanbo
+                  post: Senior Solutions Engineer, HopeRun
+                - time: 14:40-14:50
+                  title: "Open Scenario Lab: Enabling Enterprise-led AI Innovation"
+                  name: Lu Yingxia
+                  post: Director, Digital Intelligence Center, Yizhuang Artificial Intelligence Research Institute
+                - time: 14:50-14:55
+                  title: Open-Source Ecosystem Co-building Initiative
+                  name: Special Guest
+                  post: Special Guest
+            - label: Linx Software
+              title: 'Linx Software: Building a New SuperPoD OS Foundation for the AI Era'
+              time: 13:30-15:00
+              address: '106'
+              agenda:
+                - time: 13:30-13:35
+                  title: Opening Remarks & Introduction of Guests
+                  name: ''
+                  post: ''
+                - time: 13:35-13:40
+                  title: Address by OpenAtom Foundation
+                  name: Li Bo
+                  post: Deputy Secretary-General, OpenAtom Foundation
+                - time: 13:40-13:45
+                  title: Address by OpenAtom openEuler
+                  name: Dr. Xiong Wei
+                  post: Chairperson, OpenAtom openEuler Committee
+                - time: 13:45-13:55
+                  title: Address by Linx Software
+                  name: Peng Zhihang
+                  post: General Manager, Linx Software
+                - time: 13:55-14:10
+                  title: Driving Intelligent Transformation of Key Industries with Homegrown Foundational Software
+                  name: Xu Xinzhi
+                  post: Executive, Automation Dept of National Electric Power Dispatch & Control Center, State Grid
+                - time: 14:10-14:25
+                  title: SuperPoD OS Innovation for Agentic Infra
+                  name: Chen Yaqiang
+                  post: Member, openEuler Technical Committee
+                - time: 14:25-14:40
+                  title: 'SuperPoD OS: Innovations & Practices for the AI Era'
+                  name: Li Xiaoyu
+                  post: R&D Manager, Linx Software
+                - time: 14:40-14:55
+                  title: 'Building a Robust Digital Foundation for Finance: Homegrown OS Innovation for Mission-Critical Banking Services'
+                  name: Pan Jiaqin
+                  post: Head of Production Operations Center, IT Department, Bank of Hangzhou
+                - time: 14:55-15:00
+                  title: Summary
+                  name: Moderator
+                  post: ''
+            - label: Kylinsec
+              title: 'Kylinsec: Intelligent Security Subforum'
+              time: 16:00-17:30
+              address: '103'
+              agenda:
+                - time: 16:00-16:05
+                  title: Address by Kylinsec
+                  name: Guest speaker
+                  post: ''
+                - time: 16:05-16:10
+                  title: Address by OpenAtom openEuler
+                  name: Special Guest
+                  post: ''
+                - time: 16:10-16:30
+                  title: Expert Keynote Speech
+                  name: Guest speaker
+                  post: ''
+                - time: 16:30-16:50
+                  title: Kylinsec and an Intelligent OS Foundation for Agentic Infra
+                  name: Guest speaker
+                  post: ''
+                - time: 16:50-17:10
+                  title: Building a Resilient and Compliant System with Kylinsec Virtualization
+                  name: Guest speaker
+                  post: ''
+                - time: 17:10-17:30
+                  title: 'Kylinsec & AI Computing: From Compute to Model Application'
+                  name: Guest speaker
+                  post: ''
+            - label: Science & Education
+              title: 'Cultivating Talent on Open-Source Platforms: openEuler for Science & Education in the Agentic Era'
+              time: 16:00-17:30
+              address: '105'
+              agenda:
+                - time: 16:00-16:05
+                  title: Opening Remarks & Introduction of Guests
+                  name: Moderator
+                  post: ''
+                - time: 16:05-16:10
+                  title: Opening Address
+                  name: Hu Chunming
+                  post: |-
+                    Dean, School of Software, Beihang University
+                    Chairperson, Academic & Education Committee, openEuler
+                - time: 16:10-16:25
+                  title: 'iSoftStone Tianhe OS × Atlas Edge AI Inference Module: Open-Source Teaching & Practice'
+                  name: Li Chengpeng
+                  post: Senior Technical Director, iSoftStone Euler Ecosystem
+                - time: 16:10-16:25
+                  title: 'iSoftStone Tianhe OS × Atlas Edge AI Inference Module: Open-Source Teaching & Practice'
+                  name: Chu Ming
+                  post: Head, iSoftStone Computing Products & Solutions Center
+                - time: 16:25-16:35
+                  title: 'SuperInfer: Inference System for SuperPoD'
+                  name: Lu Youyou
+                  post: Associate Professor, Tsinghua University
+                - time: 16:35-16:45
+                  title: 'Deltabox: Agent Sandbox with Millisecond-Level Rollback'
+                  name: Du Dongdong
+                  post: Associate Researcher, Shanghai Jiao Tong University
+                - time: 16:45-16:55
+                  title: 'From Coding to Agent Orchestration: Rethinking Education for the Agentic Era'
+                  name: Yang Hailong
+                  post: Professor, Beihang University
+                - time: 16:55-17:05
+                  title: Cultivating OS Talent Through Open Source Competitions
+                  name: Han Jiang
+                  post: Director, Education Dept, OpenAtom Foundation Secretariat
+                - time: 17:05-17:15
+                  title: A Journey of Growth with the openEuler Community
+                  name: Duan Zhoutao
+                  post: Undergraduate Student, Hainan University (Recommended for Postgraduate Study at Xi'an Jiaotong University)
+                - time: 17:15-17:25
+                  title: Agent System Reliability Based on Agent-insight
+                  name: Hui Mingxuan
+                  post: PhD Candidate, Xidian University
+                - time: 17:25-17:30
+                  title: Closing Remarks
+                  name: Wang Yong
+                  post: Director, Business Development Dept, Fundamental Software Research Institute, Huawei
+            # Closed-door sub-forums: with closed: true the pane shows closed_title / closed_tips over the special background closed_bg (light/dark) instead of an agenda
+            - label: Internet & Agentic Infra
+              time: ''
+              address: ''
+              closed: true
+              closed_title: Internet & Agentic Infra Invited Session
+              closed_tips: Agenda Not Publicly Available
+              closed_bg:
+                light: ./images/closed-door-people.png
+                dark: ./images/closed-door-people-dark.png
+              agenda: []
+            # Closed-door sub-forums: with closed: true the pane shows closed_title / closed_tips over the special background closed_bg (light/dark) instead of an agenda
+            - label: Finance
+              time: ''
+              address: ''
+              closed: true
+              closed_title: 'Powering SuperPoD with AI for the Agentic Era: Invited Session on Financial Infrastructure Innovation'
+              closed_tips: Agenda Not Publicly Available
+              closed_bg:
+                light: ./images/closed-door-people.png
+                dark: ./images/closed-door-people-dark.png
+              agenda: []
+    - date: '14'
+      forums:
+        - title: Keynote
+          kind: main
+          agenda:
+            - time: 09:00-09:40
+              title: Demos & Networking
+              name: ''
+              post: ''
+            - time: 09:40-10:00
+              title: Summit Opening
+              name: ''
+              post: ''
+            - time: 10:00-10:20
+              title: openEuler Community Development
+              name: Liu Fei
+              post: Executive Director, OpenAtom openEuler Committee
+            - time: 10:20-11:05
+              title: openEuler Technology Frontier & Outlook
+              name: Hu Xinwei
+              post: Technical Committee Chairperson, OpenAtom openEuler
+            - time: 11:05-11:15
+              title: 'Zhongtai Securities: Innovations in Integrated Server OS Governance and O&M'
+              name: Lei Jian
+              post: Technology Expert, Zhongtai Securities
+            - time: 11:15-11:25
+              title: Foundational Software Innovation and Industry Applications in the AI Era
+              name: Liu Zheng
+              post: Deputy General Manager, IT Department, Bank of Hangzhopu 
+            - time: 11:15-11:25
+              title: Foundational Software Innovation and Industry Applications in the AI Era
+              name: Xin Yaozhong
+              post: Former Deputy Director, National Electric Power Dispatch & Control Center, State Grid
+            - time: 11:25-11:40
+              title: 'Recognition Ceremony: 2026 openEuler Top Contributors & Recognition Ceremony: 2026 openEuler Contribution Stars'
+              name: Guest speaker
+              post: ''
+        - title: Tech Salons
+          kind: salon
+          cards:
+            - label: Kernel & Infrastructure Reliability
+              address: Haihui Hall A (meeting room)
+              time: 13:30-17:15
+              agenda:
+                - time: 13:30-13:40
+                  title: openEuler Kernel Community Development
+                  name: Xie Xiuqi
+                  post: |-
+                    Kernel SIG Maintainer, OpenAtom openEuler
+                    Member, OpenAtom openEuler Technical Committee
+                - time: 13:40-14:00
+                  title: Cache-Aware Scheduler
+                  name: Chen Yu
+                  post: Software Engineer, Intel
+                - time: 14:00-14:20
+                  title: CPPC Performance Priority on openEuler
+                  name: Wang Wenkuan
+                  post: |-
+                    Kernel SIG Committer, OpenAtom openEuler
+                    Kernel Engineer, AMD China
+                - time: 14:20-14:40
+                  title: 'AgentNS: Agent-Event-Aware Rollbackable File Namespace'
+                  name: Liu Yuqing
+                  post: SIG-Kernel Committer, OpenAtom openEuler
+                - time: 14:40-15:00
+                  title: CCA Accomplishment Summary
+                  name: Zhuang Haojian
+                  post: Software Engineer, Linaro
+                - time: 15:00-15:20
+                  title: Adaptive Page Cache Based on cache_ext & Machine Learning
+                  name: Gao Yingjie
+                  post: Kernel R&D Engineer, UnionTech Software
+                - time: 15:20-15:40
+                  title: openEuler Onboard FDIR Self-Healing Recovery Based on Observability
+                  name: Bai Liang
+                  post: Embedded OS Development Engineer, Shanghai Aerospace Telemetry, Tracking and Command Institute
+                - time: 15:40-15:55
+                  title: Tea Break
+                  name: ''
+                  post: ''
+                - time: 15:55-16:05
+                  title: openEuler RISC-V Progress & Plans for RVA23 Baseline & RISC-V Standard Servers
+                  name: Zhou Jiacheng
+                  post: |-
+                    RISC-V SIG Maintainer, OpenAtom openEuler
+                    Engineer, ISCAS (Institute of Software, Chinese Academy of Sciences)
+                - time: 16:05-16:15
+                  title: 'From Fragmentation to Consistency: RVCK Building a Reusable Server Kernel Reliability Foundation for openEuler on RISC-V'
+                  name: Si Yanteng
+                  post: |-
+                    Kernel SIG Committer, OpenAtom openEuler
+                    Engineer, ISCAS (Institute of Software, Chinese Academy of Sciences)
+                    Core Maintainer of RVCK
+                - time: 16:15-16:25
+                  title: IMA Root of Trust Framework
+                  name: Gong Ruiqi
+                  post: OS Development Engineer, Huawei
+                - time: 16:25-16:35
+                  title: 'FGDS: GPU Direct Storage Technology'
+                  name: Kuang Kai
+                  post: |-
+                    AI SIG Committer, OpenAtom openEuler
+                    Senior R&D Engineer, KylinSoft
+                - time: 16:35-16:45
+                  title: 'NPU Connection Pool: Real-Time Elasticity for LLM Inference'
+                  name: Zhang Jianhua
+                  post: Kernel SIG Committer, OpenAtom openEuler
+                - time: 16:45-16:55
+                  title: Network Multi-Path Affinity
+                  name: Yue Haibing
+                  post: Network SIG Committer, OpenAtom openEuler
+                - time: 16:55-17:05
+                  title: 'ASRP Cluster Session Self-Healing & Session-ID Options: Kernel & eBPF HA Practice'
+                  name: Luo Zhaoyu
+                  post: Senior System Architect, China Mobile Cloud
+                - time: 17:05-17:15
+                  title: 'Reproducible Kernel: Exploration & Practice'
+                  name: Song Zhen
+                  post: Development Engineer, Kylinsec
+            - label: AI & Agentic Infra
+              address: Haihui Hall B (meeting room)
+              time: 13:30-17:45
+              agenda:
+                - time: 13:30-13:50
+                  title: 'ThinkProcess: A New OS Runtime Abstraction for Agents'
+                  name: Wu Bin
+                  post: Virt SIG Maintainer, OpenAtom openEuler
+                - time: 13:50-14:10
+                  title: 'gprobe: eBPF-Based Observability for GPU Programs'
+                  name: Li Zhun
+                  post: Senior R&D Engineer, KylinSoft
+                - time: 14:10-14:30
+                  title: High-Density, Elastic Sandboxes for Agentic Infra
+                  name: Wang Jinlei
+                  post: Virtualization Architect, China Mobile (Suzhou) Software Technology
+                - time: 14:30-14:50
+                  title: Accelerating Sandbox Creation with Intel Xeon IAA
+                  name: Liu Yuan
+                  post: Cloud Software Development Engineer, Intel
+                - time: 14:30-14:50
+                  title: Accelerating Sandbox Creation with Intel Xeon IAA
+                  name: Xu Ailin
+                  post: |-
+                    Intel-Arch SIG Committer, OpenAtom openEuler
+                    Cloud Software Development Engineer, Intel
+                - time: 14:50-15:10
+                  title: 'SysAIFrame: Building AI Infrastructure at the OS Level'
+                  name: Liu Mingran
+                  post: OS R&D Expert, CTyunOS
+                - time: 15:10-15:30
+                  title: CMB AgenticRL Practice Based on an In-House Harness and the openEuler AI Stack
+                  name: Tan Peixiang
+                  post: Kernel SIG Committer, OpenAtom openEuler
+                - time: 15:10-15:30
+                  title: CMB AgenticRL Practice Based on an In-House Harness and the openEuler AI Stack
+                  name: Yu Yihua
+                  post: AI Infrastructure Engineer, China Merchants Bank
+                - time: 15:30-15:50
+                  title: A Collaborative Multi-Agent Platform for Intelligent OS Operations and Fault Diagnosis in HPC Clusters
+                  name: Li Shengsong
+                  post: R&D Engineer, Kylinsec
+                - time: 15:50-16:10
+                  title: Large-Scale AI Model & Image Distribution Practices
+                  name: Yang Kaiyong
+                  post: |-
+                    Software Development Engineer, Ant Group
+                    Maintainer, Dragonfly
+                - time: 16:10-16:25
+                  title: Tea Break
+                  name: ''
+                  post: ''
+                - time: 16:25-16:35
+                  title: Building Secure & Efficient Agent Infrastructure at Scale
+                  name: Sun Manli
+                  post: |-
+                    Intelligence SIG Committer, OpenAtom openEuler
+                    Senior R&D Engineer, KylinSoft
+                - time: 16:35-16:45
+                  title: 'From AI Tools to AI Ecosystem: AIOS Resource Management & Standardization'
+                  name: Wu Heng
+                  post: OS R&D Expert, eSurfing Cloud
+                - time: 16:45-17:00
+                  title: 'KylinSoft: Enabling Heterogeneous Computing and Optimizing Inference'
+                  name: Li Changxin
+                  post: |-
+                    Committer, openEuler Intelligence SIG
+                    Senior R&D Engineer, KylinSoft
+                - time: 16:45-17:00
+                  title: 'KylinSoft: Enabling Heterogeneous Computing and Optimizing Inference'
+                  name: Zhang Zixiao
+                  post: |-
+                    AI SIG Committer, OpenAtom openEuler
+                    R&D Engineer, KylinSoft
+                - time: 17:00-17:15
+                  title: 'Middleware Software Factory: A New Paradigm for AI-Native Software Production in Agentic Infra'
+                  name: Nie Danni
+                  post: Senior Architect, TongTech
+                - time: 17:15-17:25
+                  title: An Overview of NPU Direct Storage (NDS)
+                  name: Hou Tao
+                  post: Principal Engineer, Huawei
+                - time: 17:25-17:35
+                  title: 'AgentRL: Reinforcement Learning for Industry-Specific Models Built on Proprietary Data'
+                  name: Lin Dongyi
+                  post: CTO, Bingo
+                - time: 17:35-17:45
+                  title: 'Agent Insight: A Closed-Loop Approach to Agent Reliability at Scale'
+                  name: Zhang Fenglai
+                  post: Intelligence SIG Committer, OpenAtom openEuler
+            - label: Agentic Development Tools & Engineering Enablement
+              address: Room 106
+              time: 13:30-17:45
+              agenda:
+                - time: 13:30-14:00
+                  title: 'GEO for Community Websites: Improving Content Discovery for LLMs'
+                  name: Gong Zhuangbang
+                  post: OpenDesign SIG Maintainer, OpenAtom openEuler
+                - time: 14:00-14:30
+                  title: 'AI Coding for Foundational Software: Four-Quadrant Architectural Context Reconstruction'
+                  name: Jin Wuxia
+                  post: Associate Professor, Xi'an Jiaotong University
+                - time: 14:30-15:00
+                  title: 'oed-cli: An Agent-Native CLI for Easy Access to openEuler Community Infrastructure'
+                  name: Zhai Wenjie
+                  post: Infrastructure SIG & EasyLife SIG Committer, OpenAtom openEuler
+                - time: 15:00-15:30
+                  title: 'OBS Build Engineer: Harness Architecture & Human-AI Collaboration'
+                  name: Gao Chong
+                  post: |-
+                    Kernel SIG & Compiler SIG Committer, OpenAtom openEuler
+                    OS Development Engineer, Kylinsec
+                - time: 15:30-15:45
+                  title: Tea Break
+                  name: ''
+                  post: ''
+                - time: 15:45-16:15
+                  title: 'Building the Foundation for Agents: Mainline Engineering Evolution for High-Performance ToolCalls'
+                  name: Wang Yiqiao
+                  post: |-
+                    OpenAtom openEuler Maintainer
+                    Academic Staff, City University of Hong Kong
+                - time: 16:15-16:45
+                  title: 'Beyond Code Generation: What Does AI-Native Software Development Still Need?'
+                  name: Zhang Tong
+                  post: ANSE SIG Maintainer, OpenAtom openEuler
+                - time: 16:45-17:15
+                  title: OSpilot-based Intelligent O&M & Automated R&D
+                  name: Song Yakang
+                  post: OS Development Engineer, xFusion
+                - time: 16:45-17:15
+                  title: OSpilot-based Intelligent O&M & Automated R&D
+                  name: Cheng Zhiming
+                  post: OS Development Engineer, xFusion
+                - time: 17:15-17:45
+                  title: 'KylinSoft: Building Closed-Loop Intelligent O&M with AI Agents'
+                  name: Li Mengxiao
+                  post: Senior R&D Engineer, KylinSoft
+            - label: Compilers & Performance Optimization for the AI Era
+              address: Room G01
+              time: 13:30-17:15
+              agenda:
+                - time: 13:30-14:05
+                  title: 'Jeandle: Recent Advances in an LLVM-based JVM JIT Compiler'
+                  name: Liu Taofeng
+                  post: R&D Engineer, Ant Group
+                - time: 14:05-14:40
+                  title: 'Joint Optimization of Industrial HPC Applications and OSes: Case Studies in China'
+                  name: Su Wei
+                  post: Senior OS Engineer, Kylinsec
+                - time: 14:40-15:15
+                  title: 'ANNC: Practices & Outlook on AI Inference Acceleration for SRA'
+                  name: Yu Yufeng
+                  post: Compiler SIG Committer, OpenAtom openEuler
+                - time: 15:15-15:30
+                  title: Tea Break
+                  name: ''
+                  post: ''
+                - time: 15:30-16:05
+                  title: 'LLVM for openEuler: Release Roadmap & Key Features'
+                  name: Xie Zhiheng
+                  post: Compiler SIG Maintainer, OpenAtom openEuler
+                - time: 16:05-16:40
+                  title: 'Towards Native Stream Processing: Gluten-Flink Architecture & Practices'
+                  name: Guo Jinhong
+                  post: Software Development Engineer, Huawei
+                - time: 16:40-17:15
+                  title: 'Triton-CPU: Operator Compilation & Tuning on Kunpeng'
+                  name: Chen Zheng
+                  post: Compiler SIG Maintainer, OpenAtom openEuler
+            - label: Embodied AI, Edge & Embedded Systems
+              address: Room 103
+              time: 13:30-17:25
+              agenda:
+                - time: 13:30-13:50
+                  title: 'IB-Robot: Progress and Outlook'
+                  name: Chen Xin
+                  post: Embedded SIG Member, OpenAtom openEuler
+                - time: 13:50-14:10
+                  title: openEuler-based Embodied AI Nodes for Edge Clusters
+                  name: Yang Bin
+                  post: |-
+                    OPS SIG Maintainer, OpenAtom openEuler
+                    Director, iSoftStone openEuler Research Center
+                - time: 14:10-14:30
+                  title: 'HongYu 2.0: Embodied Swarm Agent OS Based on openEuler'
+                  name: Cai Xinqi
+                  post: |-
+                    Space SIG Maintainer, OpenAtom openEuler
+                    Chief Designer, R&D Center, China Academy of Space Electronics Technology
+                - time: 14:30-14:50
+                  title: 'openEuler Embedded: Aerospace Application Optimization and Practice'
+                  name: Shuang Xiaochuan
+                  post: Researcher, Shanghai Aerospace Computer Technology Institute
+                - time: 14:50-15:10
+                  title: Outlook on the AGIROS-Based Robotics Hardware and Software Ecosystem
+                  name: Li Zhaoyuan
+                  post: Senior Engineer, Institute of Software, Chinese Academy of Sciences
+                - time: 15:10-15:30
+                  title: 'openEuler Embedded Onboard OS for Space Missions: Lightweight Customization and Layered Hardening'
+                  name: Liu Chao
+                  post: Senior Software Engineer, Process Mission (Shanghai) Technology
+                - time: 15:30-15:45
+                  title: Tea Break
+                  name: ''
+                  post: ''
+                - time: 15:45-16:05
+                  title: Nuclear Power Virtual Controller Development and Prototyping Based on openEuler
+                  name: Li Meng
+                  post: Chief Designer, Intelligent Industrial Control, CGN Digital Technology
+                - time: 16:05-16:25
+                  title: Phytium × openEuler Embedded Ecosystem
+                  name: Zhu Honglei
+                  post: Senior Software Engineer, Phytium
+                - time: 16:25-16:45
+                  title: "On-Device Multimodal Meeting Transcription on openEuler AIOS: Heterogeneous Scheduling, Speaker Diarization, and Real-Time Inference Optimization"
+                  name: Tian Kehui
+                  post: |-
+                    Operations Working Group Member, OpenAtom openEuler
+                    Senior Technical Director, Computing Ecosystem R&D Department, iSoftStone
+                - time: 16:45-17:05
+                  title: ZVM Productization Practices
+                  name: Liu Jun
+                  post: PhD Candidate, Changsha University of Science & Technology
+            - label: AI-Enabled Software Security & Trustworthiness
+              address: Room 105
+              time: 13:30-17:45
+              agenda:
+                - time: 13:30-13:50
+                  title: 'From AI Security Standards to Trusted Runtime Protection: AI Agent Runtime Security Based on OWASP AISVS and Collaboration with openEuler Ecosystem'
+                  name: Wan Zhenhua
+                  post: Chair, OWASP China-Mainland
+                - time: 13:50-14:10
+                  title: 'AI-Powered Vulnerability Discovery: End-to-End CVE Engineering from Identification to Reproduction and Validation'
+                  name: Wang Jiandong
+                  post: |-
+                    AI & Intelligence SIG Committer, OpenAtom openEuler
+                    Senior Development Engineer, KylinSoft
+                - time: 14:10-14:30
+                  title: AI-Driven Vulnerability Discovery, Engineering & Community Governance
+                  name: Li Xiwen
+                  post: Cybersecurity & Privacy Protection Expert, Huawei
+                - time: 14:30-14:50
+                  title: Agent Supply Chain Security Audit & Runtime Behavior Verification
+                  name: Mao Yihui
+                  post: |-
+                    SBOM SIG Maintainer, OpenAtom openEuler
+                    R&D Engineer, Linx Software
+                - time: 14:50-15:10
+                  title: Intelligent Kernel Maintenance in the AI Era
+                  name: Cao Ping
+                  post: |-
+                    Message Middleware SIG Committer, OpenAtom openEuler
+                    Software Development Engineer, China Mobile (Suzhou) Software Technology
+                - time: 15:10-15:30
+                  title: Building a Supply Chain Security Governance Framework for Operating Systems
+                  name: Wang Lin
+                  post: |-
+                    Cloud Native SIG Maintainer, OpenAtom openEuler
+                    OS R&D Expert, China Unicom Digital Technology
+                - time: 15:30-15:45
+                  title: Tea Break
+                  name: ''
+                  post: ''
+                - time: 15:45-16:05
+                  title: 'Hypershell: A Lightweight Isolation Framework for AI Agents with Hardware Affinity and Multi-Backend Support'
+                  name: Wang Yu
+                  post: System Security Expert, Huawei
+                - time: 16:05-16:25
+                  title: VM-Level Secure Sandbox Foundation for AI Agents
+                  name: Wei Dong
+                  post: |-
+                    Desktop SIG Maintainer, OpenAtom openEuler
+                    OS R&D Engineer, Kylinsec
+                - time: 16:25-16:45
+                  title: CCA-Based Confidential Sandboxes for AI Agents
+                  name: Zhou Guangwei
+                  post: Confidential Computing SIG Committer, OpenAtom openEuler
+                - time: 16:45-17:05
+                  title: 'Huawei Heterogeneous TEE: Security, Openness & Transparency'
+                  name: He Jingxian
+                  post: Confidential Computing SIG Committer, OpenAtom openEuler
+                - time: 17:05-17:25
+                  title: BC-Linux AI Security Technology Research & Practice
+                  name: Yan Rui
+                  post: OS Product Manager, China Mobile (Suzhou) Software Technology
+                - time: 17:25-17:45
+                  title: Data Privacy Protection & Governance in the Agentic Era
+                  name: Zheng Youge
+                  post: AI R&D Manager, UnionTech Software
+
+# guest: Speakers (avatar + org + title, grouped by keynote / sub-forum / tech salon)
+
+guest:
+  title: Speakers
+  list:
+    - title: Keynote Speakers
+      children:
+        - name: Xie Shaofeng
+          img: ./images/guests/xieshaofeng.png
+          org: OpenAtom Foundation
+          post: Chairman
+        - name: Dr. Xiong Wei
+          img: ./images/guests/xiongwei.png
+          org: OpenAtom openEuler Committee
+          post: Chairperson
+        - name: Han Naiping
+          img: ./images/guests/hannaiping.png
+          org: KylinSoft
+          post: Chief Scientist
+        - name: Liu Junwei
+          img: ./images/guests/liujunwei.png
+          org: China Mobile Cloud
+          post: Vice President
+        - name: Qi Hao
+          img: ./images/guests/qihao.png
+          org: JD.com Retail
+          post: Ads Algorithm Architect
+        - name: Liu Fei
+          img: ./images/guests/liufei.png
+          org: OpenAtom openEuler Committee
+          post: Executive Director
+        - name: Hu Xinwei
+          img: ./images/guests/huxinwei.png
+          org: OpenAtom openEuler
+          post: Technical Committee Chairperson
+        - name: Lei Jian
+          img: ./images/guests/leijian.png
+          org: Zhongtai Securities
+          post: Technology Expert
+    - title: SubForum Speakers
+      children:
+        - name: Fu Tongtang
+          img: ./images/guests/futongtang.png
+          org: ACOINFO
+          post: Deputy General Manager of R&D
+        - name: Wang Wei
+          img: ./images/guests/wangwei.png
+          org: JRLC (Chengdu Jingrong Lianchuang Technology)
+          post: Head of Unmanned Equipment
+        - name: Chi Cheng
+          img: ./images/guests/chicheng.png
+          org: EXA TECH
+          post: Chief Engineer
+        - name: Hu Chunming
+          img: ./images/guests/huchunming.png
+          org: Dean of the School of Software, Beihang University
+          post: Chairperson, Academic & Education Committee, openEuler
+        - name: Chu Ming
+          img: ./images/guests/chuming.png
+          org: iSoftStone
+          post: Head of Computing Products & Solutions Center
+        - name: Li Chengpeng
+          img: ./images/guests/lichengpeng.png
+          org: iSoftStone
+          post: Senior Technical Director, Euler Ecosystem
+        - name: Lu Youyou
+          img: ./images/guests/luyouyou.png
+          org: Tsinghua University
+          post: Associate Professor
+        - name: Du Dongdong
+          img: ./images/guests/dudongdong.png
+          org: Shanghai Jiao Tong University
+          post: Associate Researcher
+        - name: Yang Hailong
+          img: ./images/guests/yanghailong.png
+          org: Beihang University
+          post: Professor
+        - name: Han Jiang
+          img: ./images/guests/hanjiang.png
+          org: OpenAtom Foundation
+          post: Director, Education & Training Dept, Secretariat
+        - name: Duan Zhoutao
+          img: ./images/guests/duanzhoutao.png
+          org: Hainan University
+          post: Undergraduate Student (Recommended for Postgraduate Study at Xi'an Jiaotong University)
+        - name: Hui Mingxuan
+          img: ./images/guests/huimingxuan.png
+          org: Xidian University
+          post: PhD Candidate
+        - name: Wang Yong
+          img: ./images/guests/wangyong.png
+          org: Huawei
+          post: Director of Business Development, Fundamental Software Research Institute
+    - title: Tech Salon Speakers
+      children:
+        - name: Xie Xiuqi
+          img: ./images/guests/xiexiuqi.png
+          org: Kernel SIG Maintainer, OpenAtom openEuler
+          post: Member, OpenAtom openEuler Technical Committee
+        - name: Chen Yu
+          img: ./images/guests/chenyu.png
+          org: Intel
+          post: Software Engineer
+        - name: Wang Wenkuan
+          img: ./images/guests/wangwenkuan.png
+          org: Kernel SIG Committer, OpenAtom openEuler
+          post: Kernel Engineer, AMD China
+        - name: Liu Yuqing
+          img: ./images/guests/liuyuqing.png
+          org: Kernel SIG Committer, OpenAtom openEuler
+          post: ''
+        - name: Zhuang Haojian
+          img: ./images/guests/zhuanghaojian.png
+          org: Linaro
+          post: Software Engineer
+        - name: Gao Yingjie
+          img: ./images/guests/gaoyingjie.png
+          org: UnionTech Software
+          post: Kernel R&D Engineer
+        - name: Bai Liang
+          img: ./images/guests/bailiang.png
+          org: Tracking and Command Institute
+          post: Embedded OS Development Engineer, Shanghai Aerospace Telemetry
+        - name: Zhou Jiacheng
+          img: ./images/guests/zhoujiacheng.png
+          org: RISC-V SIG Maintainer, OpenAtom openEuler
+          post: Engineer, ISCAS (Institute of Software, Chinese Academy of Sciences)
+        - name: Si Yanteng
+          img: ./images/guests/siyanteng.png
+          org: Kernel SIG Committer, OpenAtom openEuler
+          post: |-
+            Engineer, ISCAS (Institute of Software, Chinese Academy of Sciences)
+            Core Maintainer of RVCK
+        - name: Gong Ruiqi
+          img: ./images/guests/gongruiqi.png
+          org: Huawei
+          post: OS Development Engineer
+        - name: Kuang Kai
+          img: ./images/guests/kuangkai.png
+          org: AI SIG Committer, OpenAtom openEuler
+          post: Senior R&D Engineer, KylinSoft
+        - name: Zhang Jianhua
+          img: ./images/guests/zhangjianhua.png
+          org: Kernel SIG Committer, OpenAtom openEuler
+          post: ''
+        - name: Yue Haibing
+          img: ./images/guests/yuehaibing.png
+          org: Network SIG Committer, OpenAtom openEuler
+          post: ''
+        - name: Luo Zhaoyu
+          img: ./images/guests/luozhaoyu.png
+          org: China Mobile Cloud
+          post: Senior System Architect
+        - name: Song Zhen
+          img: ./images/guests/songzhen.png
+          org: Kylinsec
+          post: Development Engineer
+        - name: Wu Bin
+          img: ./images/guests/wubin.png
+          org: Maintainer, Virt SIG, OpenAtom openEuler
+          post: ''
+        - name: Li Zhun
+          img: ./images/guests/lizhun.png
+          org: KylinSoft
+          post: Senior R&D Engineer
+        - name: Wang Jinlei
+          img: ./images/guests/wangjinlei.png
+          org: China Mobile (Suzhou) Software Technology
+          post: Virtualization Architect
+        - name: Liu Yuan
+          img: ./images/guests/liuyuan.png
+          org: Intel
+          post: Cloud Software Development Engineer
+        - name: Xu Ailin
+          img: ./images/guests/xuwenlin.png
+          org: Committer, openEuler Intel-Arch SIG
+          post: Cloud Software Development Engineer, Intel
+        - name: Liu Mingran
+          img: ./images/guests/liumingran.png
+          org: CTyunOS
+          post: OS R&D Expert
+        - name: Tan Peixiang
+          img: ./images/guests/tanpeixiang.png
+          org: China Merchants Bank AI Infrastructure Architect
+          post: Maintainer of Twinkle and verl-SpeCo
+        - name: Yu Yihua
+          img: ./images/guests/yuyihua.png
+          org: China Merchants Bank
+          post: AI Infrastructure Engineer
+        - name: Li Shengsong
+          img: ./images/guests/lishengsong.png
+          org: Kylinsec
+          post: R&D Engineer
+        - name: Yang Kaiyong
+          img: ./images/guests/yangkaiyong.png
+          org: Software Development Engineer, Ant Group
+          post: Maintainer, Dragonfly
+        - name: Sun Manli
+          img: ./images/guests/sunmanli.png
+          org: Committer, openEuler Intelligence SIG
+          post: Senior R&D Engineer, KylinSoft
+        - name: Wu Heng
+          img: ./images/guests/wuheng.png
+          org: China Telecom Cloud
+          post: OS R&D Expert
+        - name: Li Changxin
+          img: ./images/guests/lichangxin.png
+          org: Committer, openEuler Intelligence SIG
+          post: Senior R&D Engineer, KylinSoft
+        - name: Zhang Zixiao
+          img: ./images/guests/zhangzixiao.png
+          org: Committer, openEuler AI SIG
+          post: R&D Engineer, KylinSoft
+        - name: Nie Danni
+          img: ./images/guests/niedanni.png
+          org: TongTech
+          post: Senior Architect
+        - name: Hou Tao
+          img: ./images/guests/houtao.png
+          org: Huawei
+          post: Principal Engineer
+        - name: Lin Dongyi
+          img: ./images/guests/lindongyi.png
+          org: Bingo
+          post: CTO
+        - name: Zhang Fenglai
+          img: ./images/guests/zhangfenglai.png
+          org: Committer, openEuler Intelligence SIG
+          post: ''
+        - name: Gong Zhuangbang
+          img: ./images/guests/gongzhuangbang.png
+          org: OpenDesign SIG Maintainer, OpenAtom openEuler
+          post: ''
+        - name: Jin Wuxia
+          img: ./images/guests/jinwuxia.png
+          org: Xi'an Jiaotong University
+          post: Associate Professor
+        - name: Zhai Wenjie
+          img: ./images/guests/zhaiwenjie.png
+          org: Infrastructure SIG & EasyLife SIG Committer, OpenAtom openEuler
+          post: ''
+        - name: Gao Chong
+          img: ./images/guests/gaochong.png
+          org: OpenAtom openEuler Committer
+          post: Kernel SIG & Compiler SIG Committer, OpenAtom openEuler OS Development Engineer, Kylinsec
+        - name: Wang Yiqiao
+          img: ./images/guests/wangyiqiao.png
+          org: OpenAtom openEuler Maintainer
+          post: Academic Staff, City University of Hong Kong
+        - name: Zhang Tong
+          img: ./images/guests/zhangtong.png
+          org: ANSE SIG Maintainer, OpenAtom openEuler
+          post: ''
+        - name: Song Yakang
+          img: ./images/guests/songyakang.png
+          org: xFusion
+          post: OS Development Engineer
+        - name: Cheng Zhiming
+          img: ./images/guests/chengzhiming.png
+          org: xFusion
+          post: OS Development Engineer
+        - name: Li Mengxiao
+          img: ./images/guests/limengxiao.png
+          org: KylinSoft
+          post: Senior R&D Engineer
+        - name: Liu Taofeng
+          img: ./images/guests/liutaofeng.png
+          org: Ant Group
+          post: R&D Engineer
+        - name: Su Wei
+          img: ./images/guests/suwei.png
+          org: Kylinsec
+          post: Senior OS Engineer
+        - name: Yu Yufeng
+          img: ./images/guests/yuyufeng.png
+          org: Compiler SIG Committer, OpenAtom openEuler
+          post: ''
+        - name: Xie Zhiheng
+          img: ./images/guests/xiezhiheng.png
+          org: Compiler SIG Maintainer, OpenAtom openEuler
+          post: ''
+        - name: Guo Jinhong
+          img: ./images/guests/guoxihong.png
+          org: Huawei
+          post: Software Development Engineer
+        - name: Chen Zheng
+          img: ./images/guests/chenzheng.png
+          org: Compiler SIG Maintainer, OpenAtom openEuler
+          post: ''
+        - name: Chen Xin
+          img: ./images/guests/chenxin.png
+          org: OpenAtom openEuler
+          post: Embedded SIG Member
+        - name: Yang Bin
+          img: ./images/guests/yangbin.png
+          org: iSoftStone OpenEuler Research Center
+          post: Director
+        - name: Cai Xinqi
+          img: ./images/guests/caixinqi.png
+          org: Space SIG Maintainer, OpenAtom openEuler
+          post: Chief Designer, R&D Center, China Academy of Space Electronics Technology
+        - name: Shuang Xiaochuan
+          img: ./images/guests/shuangxiaochuan.png
+          org: Shanghai Aerospace Computer Technology Institute
+          post: Researcher
+        - name: Zhang Heng
+          img: ./images/guests/zhangheng.png
+          org: Chinese Academy of Sciences
+          post: Associate Researcher, Institute of Software
+        - name: Liu Chao
+          img: ./images/guests/liuchao.png
+          org: Process Mission (Shanghai) Technology
+          post: Senior Software Engineer
+        - name: Li Meng
+          img: ./images/guests/limeng.png
+          org: CGN Digital Technology Co., Ltd.
+          post: Chief Designer, Intelligent Industrial Control
+        - name: Zhu Honglei
+          img: ./images/guests/zhuhonglei.png
+          org: Phytium
+          post: Senior Software Engineer
+        - name: Tian Kehui
+          img: ./images/guests/tiankehui.png
+          org: Operations Working Group Member, OpenAtom openEuler
+          post: Senior Technical Director, Computing Ecosystem R&D Department, iSoftStone
+        - name: Liu Jun
+          img: ./images/guests/liujun.png
+          org: Changsha University of Science & Technology
+          post: PhD Candidate
+        - name: Li Zhaoyuan
+          img: ./images/guests/lizhaoyuan.png
+          org: Chinese Academy of Sciences
+          post: Senior Engineer, Institute of Software
+        - name: Wan Zhenhua
+          img: ./images/guests/wanzhenhua.png
+          org: OWASP China-Mainland
+          post: Chair
+        - name: Wang Jiandong
+          img: ./images/guests/wangjiandong.png
+          org: AI & Intelligence SIG Committer, OpenAtom openEuler
+          post: Senior Development Engineer, KylinSoft
+        - name: Li Xiwen
+          img: ./images/guests/lixiwen.png
+          org: Huawei
+          post: Cybersecurity & Privacy Protection Expert
+        - name: Mao Yihui
+          img: ./images/guests/maoyihui.png
+          org: SBOM SIG Maintainer, OpenAtom openEuler
+          post: R&D Engineer, Linx Software
+        - name: Cao Ping
+          img: ./images/guests/caoping.png
+          org: China Mobile (Suzhou) Software Technology
+          post: Message Middleware SIG Committer, OpenAtom openEuler Software Development Engineer, China Mobile (Suzhou) Software Technology
+        - name: Wang Lin
+          img: ./images/guests/wanglin.png
+          org: Cloud Native SIG Maintainer, OpenAtom openEuler
+          post: OS R&D Expert, China Unicom Digital Technology
+        - name: Wang Yu
+          img: ./images/guests/wangyu.png
+          org: Huawei
+          post: System Security Expert
+        - name: Wei Dong
+          img: ./images/guests/weidong.png
+          org: Desktop SIG Maintainer, OpenAtom openEuler
+          post: OS R&D Engineer, Kylinsec
+        - name: Zhou Guangwei
+          img: ./images/guests/zhouguangwei.png
+          org: Confidential Computing SIG Committer, OpenAtom openEuler
+          post: ''
+        - name: He Jingxian
+          img: ./images/guests/hejingxian.png
+          org: Confidential Computing SIG Committer, OpenAtom openEuler
+          post: ''
+        - name: Yan Rui
+          img: ./images/guests/yanrui.png
+          org: China Mobile (Suzhou) Software Technology
+          post: OS Product Manager
+        - name: Zheng Youge
+          img: ./images/guests/zhengyouge.png
+          org: UnionTech Software
+          post: AI R&D Manager
+
+# partner: Sponsors (host / co-host / co-organizer / supporter logos)
+
+partner:
+  title: Sponsors
+  list:
+    - title: Hosts
+      logos:
+        - light: ./images/logo/openEuler_light.png
+          dark: ./images/logo/openEuler_dark.png
+    - title: Co-Hosts
+      logos:
+        - light: ./images/logo/huawei_light.png
+          dark: ./images/logo/huawei_dark.png
+        - light: ./images/logo/tianyiyun_light.png
+          dark: ./images/logo/tianyiyun_dark.png
+        - light: ./images/logo/qilin_light.png
+          dark: ./images/logo/qilin_dark.png
+        - light: ./images/logo/qilinxinan_light.png
+          dark: ./images/logo/qilinxinan_dark.png
+        - light: ./images/logo/ningsi_light.png
+          dark: ./images/logo/ningsi_dark.png
+    - title: Co-Organizers
+      logos:
+        - light: ./images/logo/tongxin_light.png
+          dark: ./images/logo/tongxin_dark.png
+        - light: ./images/logo/runhe_light.png
+          dark: ./images/logo/runhe_dark.png
+        - light: ./images/logo/dongfang_light.png
+          dark: ./images/logo/dongfang_dark.png
+        - light: ./images/logo/ruantong_light.png
+          dark: ./images/logo/ruantong_dark.png
+        - light: ./images/logo/xfusion_light.png
+          dark: ./images/logo/xfusion_dark.png
+    - title: Supporter
+      logos:
+        - light: ./images/logo/baolande_light.png
+          dark: ./images/logo/baolande_dark.png
+        - light: ./images/logo/pingao_light.png
+          dark: ./images/logo/pingao_dark.png
+        - light: ./images/logo/yunhong_light.png
+          dark: ./images/logo/yunhong_dark.png
+        - light: ./images/logo/yuntianlifei_light.png
+          dark: ./images/logo/yuntianlifei_dark.png
+        - light: ./images/logo/jinshanyun_light.png
+          dark: ./images/logo/jinshanyun_dark.png
+        - light: ./images/logo/360_light.png
+          dark: ./images/logo/360_dark.png
 
 # previous: Past events (links to previous summits)
+
 previous:
   title: Past Events
   list:

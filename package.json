@@ -7,7 +7,7 @@
     "predev": "node scripts/sync-opendesign-skills.js",
     "dev": "vitepress dev app",
     "build": "node scripts/gen-footer.cjs && node scripts/change-robots-txt-domain.js && node scripts/check-git-shallow.js && vitepress build app && node scripts/generate-llms-txt.js",
-    "build:geo": "node scripts/gen-footer.cjs && node scripts/check-git-shallow.js && vitepress build app --exclude=**/blog/**/*,**/news/**/*",
+    "dev:edit": "VITE_EDIT_MODE=true vitepress dev app",
     "lint": "eslint \"app/.vitepress/src/**/*.{js,ts,vue,jsx,tsx}\"",
     "gen-data": "node scripts/gen-footer.cjs",
     "fix": "eslint --fix \"app/.vitepress/src/**/*.{js,ts,vue,jsx,tsx}\"",
@@ -15,20 +15,21 @@
     "lint:components": "eslint \"opendesign/**/*.{js,ts,vue,jsx,tsx}\"",
     "gen:token": "opensig-scripts gen:token --config ./app/.vitepress/src-new/tokens/token.config.ts",
     "prepare": "husky install",
-    "postinstall": "pnpm skills:sync",
+    "postinstall": "pnpm skills:sync && pnpm geo-specs:sync",
     "lint:style": "stylelint \"app/.vitepress/**/*.(vue|scss)\" --fix",
-    "skills:sync": "node scripts/sync-opendesign-skills.js"
+    "skills:sync": "node scripts/sync-opendesign-skills.js",
+    "geo-specs:sync": "node scripts/sync-seo-geo-specs.mjs"
   },
   "keywords": [],
   "author": "",
   "license": "",
   "dependencies": {
-    "@opendesign-plus/components": "0.0.1-rc.83",
+    "@opendesign-plus/components": "0.0.1-rc.108",
     "@opendesign-plus/composables": "0.0.1-rc.10",
     "@opendesign-plus/geo-scripts": "0.0.1-rc.1",
-    "@opendesign-plus/plugins": "0.0.1-rc.7",
+    "@opendesign-plus/plugins": "0.0.1-rc.10",
     "@opensig/open-analytics": "^0.0.8",
-    "@opensig/opendesign": "1.2.4",
+    "@opensig/opendesign": "1.2.7-sp2",
     "@opensig/opendesign-token": "0.0.11",
     "@vueuse/core": "10.11.1",
     "aos": "^2.3.4",
@@ -40,7 +41,7 @@
     "js-base64": "^3.7.5",
     "js-cookie": "3.0.7",
     "js-yaml": "4.3.2",
-    "markdown-it": "14.2.0",
+    "markdown-it": "14.3.3",
     "markdown-it-anchor": "8.6.7",
     "mermaid": "11.16.1",
     "opendesign": "./opendesign",
@@ -49,7 +50,7 @@
     "uuid": "14.0.0",
     "vue": "3.5.29",
     "vue-dompurify-html": "^4.0.0",
-    "vue-i18n": "latest",
+    "vue-i18n": "11.4.14",
     "vue-pdf-embed": "^2.1.2"
   },
   "devDependencies": {
@@ -74,8 +75,9 @@
     "glob": "^11.0.2",
     "husky": "^8.0.1",
     "lint-staged": "^13.0.3",
-    "minimatch": "^10.2.5",
+    "minimatch": "11.0.1",
     "p-limit": "^7.3.0",
+    "portal-cms": "0.1.0-rc.8",
     "prettier": "^2.7.1",
     "sass": "^1.79.3",
     "turndown": "^7.2.2",
@@ -85,7 +87,8 @@
     "unplugin-icons": "^0.14.1",
     "vite-plugin-static-copy": "^2.2.0",
     "vitepress": "1.6.4",
-    "vitest": "3.2.6"
+    "vitest": "3.2.6",
+    "yaml": "^2.9.1"
   },
   "lint-staged": {
     "app/.vitepress/src/**/*.{js,ts,vue,jsx,tsx}": [

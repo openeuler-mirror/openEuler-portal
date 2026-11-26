@@ -4,7 +4,7 @@
     "@type": "WebPage",
     "@id": "https://www.openeuler.org/zh/migration/advantage",
     "url": "https://www.openeuler.org/zh/migration/advantage",
-    "name": "openEuler移植案例 | 迁移专区 | openEuler社区",
+    "name": "openEuler迁移优势 | 迁移专区 | openEuler社区",
     "description": "openEuler助力企业简单、平稳、高效进行操作系统升级。移植案例移植指南专区涵盖MySQL移植案例、Apache移植指南、Nginx移植指南、Dubbo移植指南。想要了解更多系统迁移案例及移植指南相关信息，欢迎访问openEuler官网。",
     "inLanguage": "zh-CN",
     "isPartOf": {
@@ -99,7 +99,7 @@
         "name": "基于openEuler的迁移方案包含哪些阶段？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "基于openEuler的迁移方案包括六个阶段：成立迁移保障组织、迁移分析、方案设计、移植适配、迁移实施和测试上线，借助x2openEuler工具的迁移评估和原地升级技术，实现全场景业务的"简单、平稳、高效"的迁移。"
+          "text": "基于openEuler的迁移方案包括六个阶段：成立迁移保障组织、迁移分析、方案设计、移植适配、迁移实施和测试上线，借助x2openEuler工具的迁移评估和原地升级技术，实现全场景业务的\"简单、平稳、高效\"的迁移。"
         }
       }
     ]

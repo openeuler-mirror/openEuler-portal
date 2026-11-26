@@ -108,6 +108,7 @@ const tipsObj: TitleItemT = {
   '/universities/': TITLES2[2],
   '/internship/': TITLES2[2],
   '/talent-assessment/': TITLES2[2],
+  '/interaction/live-list/': TITLES2[2],
   // 【社区板块】：组织架构/社区章程/选举条例/行为准则/运作制度/成员单位/社区荣誉/城市用户组/贡献看板/联系我们/用户案例/白皮书/市场研究报告/论坛/邮件列表/线上会议/QuickIssue
   '/community/organization/': TITLES2[3],
   '/community/charter/': TITLES2[3],
@@ -129,7 +130,9 @@ const tipsObj: TitleItemT = {
   '/interaction/summit-list/': TITLES2[4],
   '/community/program/': TITLES2[4],
   '/interaction/news-list/': TITLES2[4],
+  '/interaction/post-news/': TITLES2[4],
   '/interaction/blog-list/': TITLES2[4],
+  '/interaction/post-blog/': TITLES2[4],
   '/blog/': TITLES2[4],
   '/news/': TITLES2[4],
   '/monthly-bulletins/': TITLES2[4],
@@ -140,6 +143,7 @@ const tipsObj: TitleItemT = {
   // 【构建板块】：软件包贡献
   // 【项目板块】：A-Tune/iSula/secGear/NestOS/StratoVirt/OpenJDK/智能解决方案
   '/other/projects/': TITLES2[7],
+  '/projects/': TITLES2[7],
   '/nestos/': TITLES2[7],
   // 【兼容性专区】：兼容性列表/兼容性技术测评/OSV技术测评/镜像仓列表
   '/compatibility/': TITLES2[8],
@@ -609,7 +613,7 @@ onUnmounted(() => {
           {{ title3 }}
         </p>
       </div>
-      <OIcon class="icon-box icon-close" @click="closeFeedbackMb"
+      <OIcon class="icon-box icon-close-mb" @click="closeFeedbackMb"
         ><component :is="IconCancel"></component>
       </OIcon>
     </div>
@@ -1075,7 +1079,7 @@ onUnmounted(() => {
     .o-icon {
       font-size: 16px;
     }
-    .icon-close {
+    .icon-close-mb {
       position: absolute;
       right: 12px;
       top: 50%;

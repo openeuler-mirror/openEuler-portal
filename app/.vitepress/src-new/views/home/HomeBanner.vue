@@ -71,6 +71,14 @@ const onClick = (href: string, hasBtn: boolean | undefined) => {
     window.open(href);
   }
 };
+
+// 有 title/subtitle 文案时背景图为装饰性，alt 置空；否则取图片内展示的文字（banner.yaml 的 alt_zh/alt_en）
+const getBannerAlt = (info: Record<string, unknown>) => {
+  if (info.title || info.subtitle) {
+    return '';
+  }
+  return typeof info.alt === 'string' ? info.alt : '';
+};
 </script>
 
 <template>
@@ -94,6 +102,7 @@ const onClick = (href: string, hasBtn: boolean | undefined) => {
         <OFigure
           class="banner-bg"
           :src="info.bg"
+          :alt="getBannerAlt(info)"
           :class="{
             'with-sticky-bg': info.withStickyBg,
             'in-dark': !isLight,
@@ -161,6 +170,7 @@ const onClick = (href: string, hasBtn: boolean | undefined) => {
           <OFigure
             class="banner-bg"
             :src="info.bg"
+            :alt="getBannerAlt(info)"
             @click="onClick(info.href)"
           />
         </ContentWrapper>
@@ -314,36 +324,13 @@ const onClick = (href: string, hasBtn: boolean | undefined) => {
 <style lang="scss" scoped>
 // 定制修改item1
 .banner-item0 {
-  .banner-attach {
-    height: 120px;
-
-    @include respond('pad') {
-      height: 80px;
-    }
-  }
 }
 
 .banner-item1 {
-  .banner-attach {
-    height: 156px;
-
-    @include respond('pad') {
-      height: 120px;
-    }
-  }
 }
 
 // 定制修改item2
 .banner-item2 {
-  .banner-content {
-    width: 100%;
-    justify-content: center;
-  }
-  .banner-attach {
-    height: 38%;
-    margin-top: -60px;
-    object-fit: contain;
-  }
 }
 
 // 定制修改item3
@@ -354,18 +341,7 @@ const onClick = (href: string, hasBtn: boolean | undefined) => {
 .banner-item4 {
 }
 
-// attach 文字图定制：征集贡献之星 / Summit 2026 大会（不依赖轮播 index）
-.contribution-star {
-  .banner-attach {
-    height: 160px;
-    width: auto;
-
-    @include respond('pad') {
-      height: 110px;
-    }
-  }
-}
-
+// attach 文字图定制：Summit 2026 大会（不依赖轮播 index）
 .summit {
   .banner-attach {
     height: 220px;

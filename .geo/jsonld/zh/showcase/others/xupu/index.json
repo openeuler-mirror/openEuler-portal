@@ -4,7 +4,7 @@
     "@type": "WebPage",
     "@id": "https://www.openeuler.org/zh/showcase/others/xupu",
     "url": "https://www.openeuler.org/zh/showcase/others/xupu",
-    "name": "旭普实景三维时空数据运营系统 | openEuler社区",
+    "name": "旭普实景三维时空数据运营系统 | 用户案例 | openEuler社区",
     "description": "三维数据加载渲染提高24.75%，多图层空间分析性能提升34.17%、百万级矢量数据性能提升21.75%。",
     "inLanguage": "zh-CN",
     "isPartOf": {
@@ -32,7 +32,7 @@
         "@type": "Organization",
         "name": "旭普云智慧空间信息技术有限公司",
         "foundingDate": "2007-02",
-        "description": "旭普云智慧空间信息技术有限公司系普瑞时空信息产业发展集团成员企业，主要为省、市、县各级政府以及自然资源、农业农村、住建、林业、生态环境、水利、交通等行业主管部门提供"时空大数据+"一站式全流程综合解决方案。"
+        "description": "旭普云智慧空间信息技术有限公司系普瑞时空信息产业发展集团成员企业，主要为省、市、县各级政府以及自然资源、农业农村、住建、林业、生态环境、水利、交通等行业主管部门提供\"时空大数据+\"一站式全流程综合解决方案。"
       }
     }
   },

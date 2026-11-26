@@ -60,8 +60,8 @@ declare module '#content/interaction/summit-list/devday2026' {
 }
 
 declare module '#content/interaction/summit-list/summit2026' {
-  // banner: 顶部 banner（背景图 PC / pad / 移动端 + 文字图 + 报名入口，含亮暗双主题）
-  // 移动端（<=840px）背景图与文字图分离：渲染移动端文字图与报名按钮，仅按钮可跳转
+  // banner: 顶部 banner（背景图 PC / pad / 移动端 + 文字图 + 按钮入口，含亮暗双主题）
+  // 移动端（<=840px）背景图与文字图分离：渲染移动端文字图与按钮，仅按钮可跳转
   interface Summit2026ThemeImgT {
     light: string;
     dark: string;
@@ -78,23 +78,21 @@ declare module '#content/interaction/summit-list/summit2026' {
     button_link_mb: string;
   }
 
+  // apply_bar: 页面底部浮窗（大会期「立即报名」，会后「观看回放」；fixed 吸底，cookie 提示未关闭时显示在其下方；链接复用 banner）
+  interface Summit2026ApplyBarT {
+    bg_pc: Summit2026ThemeImgT;
+    bg_mb: Summit2026ThemeImgT;
+    title: string;
+    date_place: string;
+    button_text: string;
+  }
+
   // introduce: 大会简介
   interface Summit2026IntroduceT {
     desc: string[];
     tips: string;
     list: string[];
     slogan: string[];
-  }
-
-  // callfor: Call for 征集卡片（背景图各端共用一份）
-  interface Summit2026CallForItemT {
-    title: string;
-    sub: string;
-    link: string;
-  }
-  interface Summit2026CallForT {
-    bg: Summit2026ThemeImgT;
-    list: Summit2026CallForItemT[];
   }
 
   // previous: 精彩回顾
@@ -109,8 +107,8 @@ declare module '#content/interaction/summit-list/summit2026' {
 
   interface Summit2026ContentT {
     banner: Summit2026BannerT;
+    apply_bar: Summit2026ApplyBarT;
     introduce: Summit2026IntroduceT;
-    callfor: Summit2026CallForT;
     previous: Summit2026PreviousT;
   }
 

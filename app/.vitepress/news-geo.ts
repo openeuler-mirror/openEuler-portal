@@ -1,9 +1,13 @@
 import type { HeadConfig, PageData } from 'vitepress';
+import { resolveNewsBlogDescription } from './tdk-dedup';
 
 /** 匹配 news 文章页 filePath（zh/en 下的 news 文章） */
 export const isNews = /^(zh|en)\/news\//;
 
 const newsLang = { zh: 'zh-CN', en: 'en-US' };
+// <title> 三段式：`新闻标题 | 新闻/News | 站点名（模板拼接）`。
+// oneSegment 收敛标题内部多余的 ` | `，headline 等 JSON-LD 数据仍用原始标题。
+const oneSegment = (text: string): string => text.replace(/\s*\|\s*/g, ' · ').trim();
 const newsPublisher = {
   zh: { '@type': 'Organization', name: 'openEuler社区', url: 'https://www.openeuler.org/zh/', logo: { '@type': 'ImageObject', url: 'https://www.openeuler.org/favicon.ico' } },
   en: { '@type': 'Organization', name: 'openEuler Community', url: 'https://www.openeuler.org/en/', logo: { '@type': 'ImageObject', url: 'https://www.openeuler.org/favicon.ico' } },
@@ -25,17 +29,21 @@ export const setNewsGeo = (
   hostname: string,
 ) => {
   const locale = filePath.startsWith('en') ? 'en' : 'zh';
-  pageData.titleTemplate = `:title | ${locale === 'zh' ? 'openEuler社区官网' : 'openEuler'}`;
+  pageData.titleTemplate = `:title | ${locale === 'zh' ? 'openEuler社区' : 'openEuler Community'}`;
 
   const fm = pageData.frontmatter;
   const head = (pageData.frontmatter.head ??= []);
 
   const title = String(fm?.title ?? '').trim();
-  const description = String(fm?.summary ?? fm?.description ?? '').trim();
+  let description = String(fm?.summary ?? fm?.description ?? '').trim();
+  // summary 缺失或在 news/blog 间重复时，回退取 md 正文首段作为 description
+  description = resolveNewsBlogDescription(fm as Record<string, unknown>, filePath) ?? description;
   const rawTags = Array.isArray(fm?.tags) ? fm.tags : (fm?.tags ? [fm.tags] : []);
   const keywords = [...new Set(rawTags.map((s) => String(s).trim()).filter(Boolean))].join(', ');
 
-  if (title) pageData.title = title;
+  if (title) {
+    pageData.title = `${oneSegment(title)} | ${locale === 'zh' ? '新闻' : 'News'}`;
+  }
   if (description) pageData.description = description;
   if (keywords) {
     const idx = head.findIndex((item: HeadConfig) => item[1]?.name === 'keywords');
