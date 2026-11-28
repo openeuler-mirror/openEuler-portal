@@ -23,6 +23,9 @@ openEuler 官网，基于 **VitePress** 构建。
 | `pnpm build` | 生产构建 |
 | `pnpm lint` / `pnpm fix` | ESLint 检查 / 修复 |
 | `pnpm lint:style` | StyleLint 修复 |
+| `pnpm test:unit` | 跑 unit 层测试（jsdom 环境的单测与守卫用例，见第 6 节） |
+| `pnpm test:contract` | 先构建再跑 contract 层测试（构建产物契约，见第 6 节） |
+| `pnpm test` | 全量测试：先构建产物再跑全部两层（交付/验收用，见第 6 节） |
 | `pnpm skills:sync` | 同步 OpenDesign Skills（4 个）到 `.claude/skills/` |
 | `pnpm gen:token` | 重新生成设计令牌 CSS 变量 |
 
@@ -68,6 +71,7 @@ openEuler-portal/
 │   ├── check-git-shallow.js
 │   ├── sync-opendesign-skills.js   # OpenDesign skills 增量同步
 │   └── sync-seo-geo-specs.mjs      # SEO/GEO 规范与 skills 同步（见第 4 节）
+├── tests/                           # vitest 测试用例（unit 层 *.test.ts + contract 层 *.contract.test.ts，见第 6 节）
 └── AGENTS.md                        # 本文件（所有 AI agent 唯一入口）
 ```
 
@@ -84,14 +88,14 @@ openEuler-portal/
 
 ## 3. Skills 与 Commands
 
-### Skills 来源（两类共存，共 10 个）
+### Skills 来源（两类共存，共 11 个）
 
 | 类别 | 内容 | 来源 | 入 git | 同步方式 |
 |------|------|------|--------|----------|
 | `opendesign-*`（4 个） | components / design / scripts / tokens | `atomgit.com/openeuler/opendesign-skills` | ❌ | `pnpm skills:sync` |
-| 项目自有（6 个） | meta-tags-optimizer / schema-markup-generator / vue-best-practices / frontmatter-data-extractor | 项目维护 | ✅ | 直接维护 |
+| 项目自有（7 个） | meta-tags-optimizer / schema-markup-generator / vue-best-practices / frontmatter-data-extractor / anchor-link-fix / content-data-lint / testing | 项目维护 | ✅ | 直接维护 |
 
-> opendesign 4 个被 [.gitignore](./.gitignore) 排除（`.claude/skills/*/` + 6 个项目自有的 `!` 例外）。
+> opendesign 4 个被 [.gitignore](./.gitignore) 排除（`.claude/skills/*/` + 7 个项目自有的 `!` 例外）。
 > 新开发者 `git clone` 后**必须**先 `pnpm install`，postinstall 自动恢复 4 个 opendesign skill。
 >
 > meta-tags-optimizer / schema-markup-generator 原本来自上游 `aaron-he-zhu/seo-geo-claude-skills`，是 sitemap-* 工作流的依赖；为避免引入 `skills` CLI 依赖和无关的 18 个 SEO 工具，已内联入项目自有维护。其余 SEO 工具（关键词调研 / 竞品 / 外链等）不在本项目使用场景，不再纳入。
@@ -216,7 +220,34 @@ SEO/GEO 各维度**规范与配套 skill 统一来源于规范仓库 [opensource
 
 ---
 
-## 6. Lint / 格式检查
+## 6. 测试（vitest：unit 层 + contract 层）
+
+测试是 vitest 单实例两层 project（一个 vitest 进程跑完两层，按文件名后缀认领归属），三个入口按成本分档：
+
+| 命令 | 跑什么 | 何时跑 |
+|------|--------|--------|
+| `pnpm test:unit` | unit 层：jsdom 环境的单测与守卫用例（`tests/*.test.ts`，排除 contract 后缀，秒级） | 改代码/数据后 |
+| `pnpm test:contract` | 先 `pnpm build` 再跑 contract 层（`tests/*.contract.test.ts`，node 环境断言构建产物，零浏览器；构建约占 2 分钟） | 改到页面/导航/构建面后 |
+| `pnpm test` | 先 `pnpm build` 再全量跑两层（存量红一并出清单） | 交付/验收前 |
+
+- 用例位置：全部在 [tests/](./tests/)，一个文件一个主题。unit 层后缀 `*.test.ts`；contract 层后缀 `*.contract.test.ts`（对构建产物做契约断言，期望值取自配置与页面源码等独立真源，不从产物反推）。
+- 配置入口：[vitest.config.js](./vitest.config.js)（两层 project 划分、jsdom 环境、路径别名、覆盖率统计范围）；contract 层的产物服务接线在 [tests/helpers/](./tests/helpers/)。
+- 判据全文（用例落点、期望值写法、误红排查、踩坑记录）：读 [.claude/skills/testing/SKILL.md](./.claude/skills/testing/SKILL.md)。
+
+### 红线
+
+1. 改动被测代码或被测数据后，跑一次 `pnpm test:unit`；改到页面/导航/构建面（可能影响产物）时，跑 `pnpm test:contract`；交付/验收前跑 `pnpm test` 全量。红灯先分辨是本次改动引入还是存量失败（排查方法见技能文件），本次引入的修完再交付。
+2. 新测试文件一律放 `tests/`，按主题命名；断言构建产物的新用例用 `*.contract.test.ts` 后缀——vitest 按该后缀归入 contract 层，跑前先构建。
+3. 测试跑法若变更（换 runner、改命令值、调整分层），AGENTS.md 常用命令表、技能文件、`tests/test-infra.test.ts` 对应守卫三处同步改。
+
+### 警示
+
+- 测试命令的失败清单以命令实际输出为准，本文件不维护第二份；存量业务红灯只随交付说明如实报告，不顺手改断言。
+- 分组形态有静默绿口子：某层用例被清零时，全量 `pnpm test` 会静默跳过该层（整轮仍报绿）；分层入口零匹配会 exit 1 兜底。若输出里某层的文件数明显少于该层实际文件数，按技能文件「静默绿防线」一节核查（`tests/test-infra.test.ts` 已钉两层数量下限）。
+
+---
+
+## 7. Lint / 格式检查
 
 提交前**必须**通过 ESLint 和 StyleLint。Agent 完成代码改动后，主动跑一次 lint，有错先修。
 
@@ -270,6 +301,7 @@ pnpm lint-staged
 
 - [ ] `pnpm lint` 无 error（warn 评估后决定是否修）
 - [ ] `pnpm lint:style` 无 error
+- [ ] `pnpm test:unit` 跑过且新失败均已确认非本次改动引入（存量失败如实记录）；改到页面/导航/构建面或交付前，跑 `pnpm test:contract`（或全量 `pnpm test`）
 - [ ] `pnpm build` 构建无报错
 - [ ] zh / en 双语页面均已验证（涉及 i18n 时）
 - [ ] 无 `console.log` / `debugger` 残留
@@ -277,7 +309,7 @@ pnpm lint-staged
 
 ---
 
-## 7. Git 规范摘要
+## 8. Git 规范摘要
 
 - Commit：`type(scope): 描述`（支持中文），type ∈ `feat|fix|refactor|style|docs|test|chore|perf|revert`
 - 禁止 `git push --force`、禁止直推 `master`、禁止提交 `console.log`/`debugger`/构建产物/敏感信息
@@ -285,7 +317,7 @@ pnpm lint-staged
 
 ---
 
-## 8. Memory 与 Agent 协作约定
+## 9. Memory 与 Agent 协作约定
 
 - 项目级 memory：本文件 + `rules/*` + `docs/*`
 - 用户级 memory：见 `~/.claude/projects/.../memory/MEMORY.md`
