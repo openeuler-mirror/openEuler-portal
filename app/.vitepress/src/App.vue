@@ -187,6 +187,9 @@ main {
   min-height: calc(100vh - 259px);
   background-color: var(--o-color-fill1);
   padding-top: 72px;
+  &:has(.ai-card-page, .records-page, .report-page) {
+    min-height: 0;
+  }
   &::after {
     content: '';
     display: table;
@@ -216,6 +219,54 @@ main {
 </style>
 
 <style lang="scss">
+main:has(.compatibility-main, .ai-zone, .ai-card-content, .records-content, .scene-content, .report-content) {
+  font-family: var(--o-font_family);
+}
+
+html .tag.tag--neutral,
+html .tag.tag--primary,
+html .os-tag {
+  --tag-bg-color-hover: var(--tag-bg-color);
+}
+
+html[data-o-theme='e.dark'] .tag.tag--neutral,
+html.dark .tag.tag--neutral,
+html[data-o-theme='e.dark'] .tag.tag--primary,
+html.dark .tag.tag--primary,
+html[data-o-theme='e.dark'] .os-tag,
+html.dark .os-tag {
+  --tag-bg-color: var(--o-color-control3-light);
+}
+
+html[data-o-theme='e.dark'] .o-collapse-item-expanded .tag.tag--neutral,
+html.dark .o-collapse-item-expanded .tag.tag--neutral,
+html[data-o-theme='e.dark'] .o-collapse-item-expanded .tag.tag--primary,
+html.dark .o-collapse-item-expanded .tag.tag--primary {
+  --tag-bg-color: var(--o-color-control2-light);
+}
+
+html:not(.dark):not([data-o-theme='e.dark']) tr:hover .tag.tag--neutral,
+html:not(.dark):not([data-o-theme='e.dark']) tr:hover .tag.tag--primary,
+html:not(.dark):not([data-o-theme='e.dark']) tr:hover .os-tag,
+html:not(.dark):not([data-o-theme='e.dark']) .o-table-highlight .tag.tag--neutral,
+html:not(.dark):not([data-o-theme='e.dark']) .o-table-highlight .tag.tag--primary,
+html:not(.dark):not([data-o-theme='e.dark']) .o-table-highlight .os-tag,
+html[data-o-theme='e.light'] tr:hover .tag.tag--neutral,
+html[data-o-theme='e.light'] tr:hover .tag.tag--primary,
+html[data-o-theme='e.light'] tr:hover .os-tag,
+html[data-o-theme='e.light'] .o-table-highlight .tag.tag--neutral,
+html[data-o-theme='e.light'] .o-table-highlight .tag.tag--primary,
+html[data-o-theme='e.light'] .o-table-highlight .os-tag {
+  --tag-bg-color: var(--o-color-control3-light);
+}
+
+html:not(.dark):not([data-o-theme='e.dark']) .o-collapse-item:not(.o-collapse-item-expanded) .o-collapse-item-header:hover .tag.tag--neutral,
+html:not(.dark):not([data-o-theme='e.dark']) .o-collapse-item:not(.o-collapse-item-expanded) .o-collapse-item-header:hover .tag.tag--primary,
+html[data-o-theme='e.light'] .o-collapse-item:not(.o-collapse-item-expanded) .o-collapse-item-header:hover .tag.tag--neutral,
+html[data-o-theme='e.light'] .o-collapse-item:not(.o-collapse-item-expanded) .o-collapse-item-header:hover .tag.tag--primary {
+  --tag-bg-color: var(--o-color-control3-light);
+}
+
 #app {
   --layout-content-max-width: 1544px;
   --layout-content-padding: 64px;
