@@ -172,12 +172,11 @@ const loadAllCards = async () => {
   loading.value = true;
   try {
     const base = await fetchAllCards();
-    const scoped =
-      frameworkId.value === 'all'
-        ? base
-        : base.filter((card) => card.verifiedFrameworks?.includes(frameworkId.value));
     if (seq !== requestSeq) return;
     baseCards.value = base;
+    const scoped =
+      frameworkId.value === 'all' ? base : await fetchAllCards(frameworkId.value);
+    if (seq !== requestSeq) return;
     scopedCards.value = scoped;
   } catch {
     // 保留上一次结果；首次失败时表格保持空态
@@ -187,18 +186,19 @@ const loadAllCards = async () => {
 };
 
 const loadScopedCards = async () => {
-  page.value = 1;
   if (frameworkId.value === 'all') {
     scopedCards.value = baseCards.value;
+    page.value = 1;
     return;
   }
   const seq = ++requestSeq;
   loading.value = true;
   try {
-    const list = baseCards.value.filter((card) =>
-      card.verifiedFrameworks?.includes(frameworkId.value)
-    );
-    if (seq === requestSeq) scopedCards.value = list;
+    const list = await fetchAllCards(frameworkId.value);
+    if (seq === requestSeq) {
+      scopedCards.value = list;
+      page.value = 1;
+    }
   } catch {
     if (seq === requestSeq) scopedCards.value = [];
   } finally {
@@ -282,9 +282,9 @@ const clearFilters = () => {
     />
 
     <div class="panel table-panel" :class="{ 'is-empty': !total && !loading }">
-      <div ref="tableWrap" class="table-wrap">
+      <div ref="tableWrap" class="table-wrap" :aria-busy="loading">
       <OTable
-        v-if="!lePad && !loading"
+        v-if="!lePad"
         :columns="columns"
         :data="pagedCards"
         border="none"
@@ -333,7 +333,7 @@ const clearFilters = () => {
           </OLink>
         </template>
         <template #empty>
-          <div v-if="mounted" class="list-empty">
+          <div v-if="mounted && !loading" class="list-empty">
             <p class="list-empty__title">{{ t('compatibility.aiZoneNoResult') }}</p>
             <p class="list-empty__desc">{{ t('compatibility.aiZoneNoResultDesc') }}</p>
             <OButton color="primary" variant="outline" size="small" @click="clearFilters">
@@ -345,11 +345,11 @@ const clearFilters = () => {
       </div>
 
       <AiZoneCardCollapse
-        v-if="lePad && !loading && pagedCards.length"
+        v-if="lePad && pagedCards.length"
         :cards="pagedCards"
       />
 
-      <div v-if="lePad && mounted && !loading" class="list-empty">
+      <div v-if="lePad && mounted && !loading && !pagedCards.length" class="list-empty">
         <p class="list-empty__title">{{ t('compatibility.aiZoneNoResult') }}</p>
         <p class="list-empty__desc">{{ t('compatibility.aiZoneNoResultDesc') }}</p>
         <OButton color="primary" variant="outline" size="small" @click="clearFilters">
