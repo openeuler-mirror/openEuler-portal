@@ -31093,6 +31093,25 @@
     "chipModel": "MEMBLAZE P7A46DT2560Y01",
     "item": "N/A",
     "downloadLink": "inbox\n"
+  },
+  {
+    "vendorID": "1eed",
+    "deviceID": "2107",
+    "svID": "1eed",
+    "ssID": "0101",
+    "architecture": "aarch64",
+    "os": "openEuler-22.03-LTS-SP4",
+    "driverName": "xdxgpu",
+    "version": "C374995DE800109413CD687",
+    "type": "高性能通用显卡",
+    "date": "2026/11/24",
+    "sha256": "d56173701ab7e5dd1e168abbf7105f0592d99e0f130e600521d24cea324ecf1a",
+    "driverSize": "717208",
+    "chipVendor": "xdxgpu",
+    "boardModel": "X2900S",
+    "chipModel": "TJ03",
+    "item": "32路编码能力",
+    "downloadLink": "https://www.xdxct.com/"
   }
 
 ]
