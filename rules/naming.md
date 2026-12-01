@@ -1,5 +1,16 @@
 # 命名规范
 
+## 命名形式
+
+| 形式 | 写法 | 示例 |
+|------|------|------|
+| camelCase | 首个单词小写，后续单词首字母大写 | `getUserEmail` |
+| kebab-case | 单词全小写，短横线连接 | `api-cve` |
+| PascalCase | 每个单词首字母大写 | `AppSection.vue` |
+| Snake | 单词小写，下划线连接 | `homeBanner_light_zh` |
+
+---
+
 ## 路径别名
 
 | 别名 | 实际路径 | 用途 |
@@ -26,11 +37,20 @@ import SomeComp from '@/components/OldComp.vue';
 | 文件类型 | 规范 | 示例 |
 |---------|------|------|
 | Vue 组件 | PascalCase + `.vue` | `AppSection.vue`, `CveFilter.vue` |
+| 目录与普通文件 | 短横线连接（kebab-case），Vue SFC 除外 | `sig-detail/`, `screen.scss` |
+| 资源文件 | 名称后用下划线连接风格与语言，风格在前、语言在后 | `homeBanner_light_zh` |
 | Composable | `use` + PascalCase + `.ts` | `useLocale.ts`, `useScreen.ts` |
 | API 模块 | `api-` + 模块名 + `.ts` | `api-news.ts`, `api-sig.ts` |
 | Store | 模块名（小写）+ `.ts` | `common.ts`, `download.ts` |
 | 类型文件 | 模块名 + `.ts` | `sig.ts`, `search.ts` |
 | SCSS | 短横线小写 | `screen.scss`, `font.scss` |
+
+---
+
+## 变量与方法命名
+
+- 变量与方法使用 camelCase，命名做到见名知义
+- 方法名使用动词或动宾结构，eg `const getUserEmail = () => {}`
 
 ---
 
@@ -40,6 +60,7 @@ import SomeComp from '@/components/OldComp.vue';
 - 通用基础组件以 `App` 开头：`AppSection.vue`、`AppLink.vue`
 - 页面级大组件以 `The` 开头：`TheHeader.vue`、`TheFooter.vue`
 - 业务组件以功能模块命名：`CveFilter.vue`、`BlogCard.vue`
+- 图标组件引入时加 `Icon` 前缀（unplugin-icons 自动引入），eg `import IconDownload from '~icons/app/download'`
 
 ---
 

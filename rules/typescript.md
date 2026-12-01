@@ -5,6 +5,7 @@
 - 所有文件使用 `.ts` / `.vue` 扩展名，不使用 `.js`
 - `tsconfig.json` 已启用 `"strict": true`，不得降低
 - 尽量避免使用 `any`（ESLint 对 `any` 为 warn 级别，特殊情况需注释说明原因）
+- 本文件未覆盖的通用写法，参考业界通用规范（如 [airbnb/javascript](https://github.com/airbnb/javascript)）
 
 ---
 
@@ -165,6 +166,8 @@ export function getSigList(params: SigListParamsT) {
 }
 ```
 
+标签写法参考：[JSDoc 注释规范](https://www.shouce.ren/api/view/a/13232)。
+
 ---
 
 ## 禁止事项
@@ -184,4 +187,7 @@ const sig = {} as SigDetailT;
 
 // ❌ 禁止用 as any 蒙混过关（需注释说明）
 const data = response as any;
+
+// ❌ 约束使用 for...in（枚举含原型链，易踩坑），改用 Object.keys().forEach
+for (const key in obj) { ... }
 ```

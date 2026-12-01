@@ -91,6 +91,8 @@ pnpm lint:style
 git commit -m "feat(sig): 新增 SIG 详情页会议列表"
 ```
 
+> 格式化使用 Prettier 插件（配置见仓根 `.prettierrc.js`），提交前确认改动文件已格式化。
+
 ---
 
 ## Pull Request / Merge Request 规范
