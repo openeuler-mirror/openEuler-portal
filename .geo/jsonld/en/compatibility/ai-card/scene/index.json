@@ -1,0 +1,53 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://www.openeuler.org/en/compatibility/ai-card/scene/#webpage",
+    "url": "https://www.openeuler.org/en/compatibility/ai-card/scene/",
+    "name": "AI Image Details | openEuler Compatibility",
+    "description": "View image tags, base OS, component versions, pull and build commands, container startup, and service verification guidance for AI accelerator scenario images.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": "https://www.openeuler.org/",
+      "url": "https://www.openeuler.org/",
+      "name": "openEuler"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.openeuler.org/en/compatibility/ai-card/scene/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.openeuler.org/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Compatibility",
+          "item": "https://www.openeuler.org/en/compatibility/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI Computing Zone",
+          "item": "https://www.openeuler.org/en/compatibility/ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "AI Accelerator Card Details",
+          "item": "https://www.openeuler.org/en/compatibility/ai-card/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "AI Image Details",
+          "item": "https://www.openeuler.org/en/compatibility/ai-card/scene/"
+        }
+      ]
+    }
+  }
+]

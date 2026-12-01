@@ -1,0 +1,47 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://www.openeuler.org/en/compatibility/ai-card/#webpage",
+    "url": "https://www.openeuler.org/en/compatibility/ai-card/",
+    "name": "AI Accelerator Card Details | openEuler Compatibility",
+    "description": "View openEuler driver certification, framework adaptation, model deployment support, and scenario images for AI accelerator cards.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": "https://www.openeuler.org/",
+      "url": "https://www.openeuler.org/",
+      "name": "openEuler"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.openeuler.org/en/compatibility/ai-card/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.openeuler.org/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Compatibility",
+          "item": "https://www.openeuler.org/en/compatibility/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI Computing Zone",
+          "item": "https://www.openeuler.org/en/compatibility/ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "AI Accelerator Card Details",
+          "item": "https://www.openeuler.org/en/compatibility/ai-card/"
+        }
+      ]
+    }
+  }
+]

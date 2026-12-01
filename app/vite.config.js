@@ -13,6 +13,7 @@ import { OPlusYamlContentVitePlugin } from '@opendesign-plus/vite-plugins';
 import { contentYamlPlugin } from 'portal-cms/vitepress/plugin';
 
 const EDIT_MODE = process.env.VITE_EDIT_MODE === 'true';
+const localAizoneTarget = process.env.VITE_API_TARGET;
 
 export default defineConfig({
   // 构建期常量折叠:theme 据此决定是否动态 import 编辑器 SDK。
@@ -187,6 +188,15 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (url) => url.replace(/^\/api/, ''),
       },
+      ...(localAizoneTarget
+        ? {
+            '/api-cve/cve-security-notice-server/aizone': {
+              target: localAizoneTarget,
+              changeOrigin: true,
+              rewrite: (url) => url.replace(/^\/api-cve/, ''),
+            },
+          }
+        : {}),
       '/api-cve/': {
         target: 'https://api-cve.openeuler.org/',
         changeOrigin: true,
