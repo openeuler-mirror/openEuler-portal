@@ -16993,7 +16993,7 @@
   },
   {
     "osv_name": "巴基斯坦高等教育委员会（HEC）",
-    "os_version": "HECOS-1.0-aarch64-dvd.iso",
+    "os_version": "HECOS-1.0-x86_64-dvd.iso",
     "arch": "x86",
     "checksum": "89c832f3b81b03a4725f044220408462",
     "base_openeuler_version": "openEuler-24.03-LTS-SP4",
