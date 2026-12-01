@@ -8,6 +8,7 @@ import { useLocale, useLoginStore } from '@opendesign-plus/composables';
 import { useDebounceFn } from '@vueuse/core';
 
 import { useScreen } from '~@/composables/useScreen';
+import { useNavContent } from '~@/composables/useNavContent';
 import { useCommon } from '@/stores/common';
 import commonContent from '#content/common';
 import headerContent from '#content/header';
@@ -52,7 +53,7 @@ const langOptions: LanguageOptionT[] = [
   { id: 'ar', label: 'العربية', simple: 'AR' },
 ];
 
-const navData = computed(() => i18n.value.header.NAV_ROUTER);
+const { navData } = useNavContent();
 
 const activeIndex = computed(() => {
   const path = router.route.path;
