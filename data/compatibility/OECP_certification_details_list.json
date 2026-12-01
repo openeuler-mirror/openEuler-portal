@@ -16918,6 +16918,150 @@
         "result": "pass"
       }
     ]
+  },
+  {
+    "osv_name": "巴基斯坦高等教育委员会（HEC）",
+    "os_version": "HECOS-1.0-aarch64-dvd.iso",
+    "arch": "aarch64",
+    "checksum": "a73641935f2cbab15e64341935f9196d",
+    "base_openeuler_version": "openEuler-24.03-LTS-SP4",
+    "os_download_link": "https://eulermaker.openeuler.openatom.cn/api/repositories/image-manager/standard/01M68RCMBH4EJ26HCVC45P65RJ/iso/01M695D4BHFQQYNDFZAF005PFH/ISO/aarch64/",
+    "friendly_link": "https://www.hec.gov.pk/english/Pages/default.aspx",
+    "type": "服务器",
+    "total_result": "pass",
+    "date": "2026/11/30",
+    "details": "详细信息",
+    "tools_result": [
+      {
+        "name": "core_pkg",
+        "percent": "NA",
+        "result": "pass"
+      },
+      {
+        "name": "soft_pkg",
+        "percent": "NA",
+        "result": "pass"
+      },
+      {
+        "name": "KABI",
+        "percent": "NA",
+        "result": "pass"
+      },
+      {
+        "name": "ABI",
+        "percent": "NA",
+        "result": "pass"
+      },
+      {
+        "name": "service_config",
+        "percent": "NA",
+        "result": "pass"
+      },
+      {
+        "name": "soft_config",
+        "percent": "NA",
+        "result": "pass"
+      },
+      {
+        "name": "kernel_config",
+        "percent": "NA",
+        "result": "pass"
+      }
+    ],
+    "platform_result": [
+      {
+        "name": "repo",
+        "percent": "NA",
+        "result": "pass"
+      },
+      {
+        "name": "base_test",
+        "percent": "NA",
+        "result": "pass"
+      },
+      {
+        "name": "performance_test",
+        "percent": "NA",
+        "result": "pass"
+      },
+      {
+        "name": "running_config",
+        "percent": "NA",
+        "result": "pass"
+      }
+    ]
+  },
+  {
+    "osv_name": "巴基斯坦高等教育委员会（HEC）",
+    "os_version": "HECOS-1.0-aarch64-dvd.iso",
+    "arch": "x86",
+    "checksum": "89c832f3b81b03a4725f044220408462",
+    "base_openeuler_version": "openEuler-24.03-LTS-SP4",
+    "os_download_link": "https://eulermaker.openeuler.openatom.cn/api/repositories/image-manager/standard/01M68WCGK4S7XXDFQJFFAHH8M1/iso/01M695DM2BRVTJ55H74PFWA5ZQ/ISO/x86_64/",
+    "friendly_link": "https://www.hec.gov.pk/english/Pages/default.aspx",
+    "type": "服务器",
+    "total_result": "pass",
+    "date": "2026/11/30",
+    "details": "详细信息",
+    "tools_result": [
+      {
+        "name": "core_pkg",
+        "percent": "NA",
+        "result": "pass"
+      },
+      {
+        "name": "soft_pkg",
+        "percent": "NA",
+        "result": "pass"
+      },
+      {
+        "name": "KABI",
+        "percent": "NA",
+        "result": "pass"
+      },
+      {
+        "name": "ABI",
+        "percent": "NA",
+        "result": "pass"
+      },
+      {
+        "name": "service_config",
+        "percent": "NA",
+        "result": "pass"
+      },
+      {
+        "name": "soft_config",
+        "percent": "NA",
+        "result": "pass"
+      },
+      {
+        "name": "kernel_config",
+        "percent": "NA",
+        "result": "pass"
+      }
+    ],
+    "platform_result": [
+      {
+        "name": "repo",
+        "percent": "NA",
+        "result": "pass"
+      },
+      {
+        "name": "base_test",
+        "percent": "NA",
+        "result": "pass"
+      },
+      {
+        "name": "performance_test",
+        "percent": "NA",
+        "result": "pass"
+      },
+      {
+        "name": "running_config",
+        "percent": "NA",
+        "result": "pass"
+      }
+    ]
   }
 
 ]
