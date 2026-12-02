@@ -42,7 +42,7 @@ Then open [http://localhost:5173/](http://localhost:5173/). The dev server proxi
 | `pnpm test:contract` | Build first, then run the contract-layer tests (assertions on the build output) |
 | `pnpm test` | Full test run: build first, then run both layers (for delivery/acceptance) |
 | `pnpm gen:token` | Regenerate the design-token CSS variables |
-| `pnpm skills:sync` | Manually sync the OpenDesign Skills into `.claude/skills/` |
+| `pnpm skills:install` | Restore third-party skills managed by skills-lock.json (the discipline skill set) into `.agents/skills/` (run once after cloning) |
 | `pnpm geo-specs:sync` | Sync the SEO/GEO specifications and companion skills |
 
 ## Directory Structure
@@ -71,7 +71,7 @@ Then open [http://localhost:5173/](http://localhost:5173/). The dev server proxi
 ├── .content/                           # Operational content data (zh.yaml / en.yaml per page path)
 ├── .cms/                               # CMS export data (the `#cms` alias points to its export)
 ├── .geo/                               # TDK / JSON-LD data (organized by page path)
-├── .claude/skills/                     # In-repo skill docs (partly restored by sync scripts)
+├── .agents/skills/                     # Single skills directory: 7 self-maintained skills tracked in git; third-party skills are local caches restored by `pnpm skills:install`
 ├── .husky/                             # Git hooks (the pre-commit lint-staged call is currently commented out)
 ├── data/                               # compatibility / showcase page data
 ├── docs/                               # Design notes
@@ -110,5 +110,5 @@ The full text of the naming, component, TypeScript, API-and-state, styling, and 
 ## More Documentation
 
 - Working guide for AI coding tools: [AGENTS.md](AGENTS.md) (project overview, common commands, code rules, tests, branches and environment)
-- Testing rules: [.claude/skills/testing/SKILL.md](.claude/skills/testing/SKILL.md)
+- Testing rules: [.agents/skills/testing/SKILL.md](.agents/skills/testing/SKILL.md)
 - Community content self-service design notes: [docs/content-self-service.md](docs/content-self-service.md)

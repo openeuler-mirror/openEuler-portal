@@ -7,9 +7,10 @@
  *   1. {NN-name}/specification.md、{NN-name}/implementation.md
  *      → 复制到本项目 rules/seo-geo/{NN-name}/ 下（目录不存在则新建）
  *   2. {NN-name}/skills/（或 {NN-name}/skill/）下的各 skill（含 SKILL.md 的目录）
- *      → 复制到本项目的 skills 目标目录：优先探测已存在的
- *        .claude/skills、.opencode/skills、.agents/skills（按此顺序取第一个），
- *        都不存在则新建 .agents/skills 并复制进去
+ *      → 复制到 rules/seo-geo/skills/（固定落点，随规范文档同根、随 rules/seo-geo/
+ *        整目录不入 git）。不落 .agents/skills/：该目录由 skills-lock.json 与
+ *        pnpm skills:install（skills CLI）管理，本脚本的覆盖式同步混入后
+ *        会冲掉/污染 CLI 管理的内容
  *   3. 仓库根 html-tools/（to-md-snapshot / calc-content-fit 脚本包）
  *      → 复制到用户级全局工具目录（默认 ~/.seo-geo/html-tools，
  *        SEO_GEO_TOOLS_DIR 可覆盖；跨项目共享），随后在该目录执行
@@ -55,7 +56,9 @@ const TOOLS_SKIP_DIRS = new Set(['node_modules', '.git']);
 const SPEC_FILES = ['specification.md', 'implementation.md'];
 const DIM_PATTERN = /^\d{2}-.+/;
 const SKILLS_CONTAINER_NAMES = ['skills', 'skill'];
-const SKILLS_TARGET_CANDIDATES = ['.claude/skills', '.opencode/skills', '.agents/skills'];
+// skills 固定落点（与规范文档同根，不入 git）；不落 .agents/skills/——那里由
+// skills-lock.json + pnpm skills:install（skills CLI）管理，覆盖式同步会冲掉 CLI 装的内容
+const SKILLS_TARGET_REL = 'rules/seo-geo/skills';
 // skill 名安全白名单：SKILL.md frontmatter 的 name 属于上游不可信输入，
 // 拒绝 '.'/'..'、路径分隔符及其他文件系统非法字符（防 dest 上跳后被 rmSync 递归删除）
 const SKILL_NAME_UNSAFE = /^\.?\.?$|[/\\:*?"<>|]/;
@@ -146,16 +149,11 @@ const findSkillDirs = (dir, depth = 3, acc = []) => {
   return acc;
 };
 
-/** 探测/创建 skills 目标目录：已存在的候选优先，否则新建 .agents/skills */
+/** skills 目标目录：固定 rules/seo-geo/skills（不存在则新建；不进 .agents/skills，避免与 skills CLI 冲突） */
 const resolveSkillsTarget = () => {
-  for (const rel of SKILLS_TARGET_CANDIDATES) {
-    const abs = join(projectRoot, rel);
-    if (existsSync(abs) && statSync(abs).isDirectory()) return { abs, rel };
-  }
-  const rel = '.agents/skills';
+  const rel = SKILLS_TARGET_REL;
   const abs = join(projectRoot, rel);
   mkdirSync(abs, { recursive: true });
-  console.log(`${tag} 未找到已有 skills 目录，新建 ${rel}/`);
   return { abs, rel };
 };
 

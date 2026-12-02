@@ -42,7 +42,7 @@ pnpm dev
 | `pnpm test:contract` | 先构建再跑契约层测试（断言构建产物） |
 | `pnpm test` | 全量测试：先构建再跑两层（交付/验收用） |
 | `pnpm gen:token` | 重新生成设计令牌 CSS 变量 |
-| `pnpm skills:sync` | 手动同步 OpenDesign Skills 到 `.claude/skills/` |
+| `pnpm skills:install` | 按 skills-lock.json 恢复技能到 `.agents/skills/`（克隆后跑一次） |
 | `pnpm geo-specs:sync` | 同步 SEO/GEO 规范与配套 skills |
 
 ## 目录结构
@@ -71,7 +71,7 @@ pnpm dev
 ├── .content/                           # 运营内容数据（按页面路径组织的 zh.yaml / en.yaml）
 ├── .cms/                               # CMS 导出数据（`#cms` 别名指向其 export）
 ├── .geo/                               # TDK / JSON-LD 数据（按页面路径组织）
-├── .claude/skills/                     # 仓内技能文档（部分由同步脚本恢复）
+├── .agents/skills/                     # 唯一技能目录：自建 7 个入 git；第三方技能为本地缓存，`pnpm skills:install` 恢复
 ├── .husky/                             # Git 钩子（pre-commit 的 lint-staged 当前为注释状态）
 ├── data/                               # compatibility / showcase 页面数据
 ├── docs/                               # 设计说明文档
@@ -110,5 +110,5 @@ pnpm dev
 ## 更多文档
 
 - 给 AI 编码工具的工作指南：[AGENTS.md](AGENTS.md)（项目速览、常用命令、代码规范、测试、分支与环境）
-- 测试规范：[.claude/skills/testing/SKILL.md](.claude/skills/testing/SKILL.md)
+- 测试规范：[.agents/skills/testing/SKILL.md](.agents/skills/testing/SKILL.md)
 - 社区内容自助设计说明：[docs/content-self-service.md](docs/content-self-service.md)
