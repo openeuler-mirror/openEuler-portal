@@ -18,7 +18,7 @@ summary: '本次大会，openEuler社区发布面向Agentic Infra的操作系统
 
 OpenAtom openEuler委员会执行总监刘飞表示，开源七年，社区稳步向前。openEuler 系操作系统国内累计装机量年底将突破2200万套，据沙利文预测，2026年在中国服务器操作系统新增市场份额将攀升至61%。openEuler持续布局三大战略规划，第一，拥抱智能化：持续构建超节点与 Agentic Infra 前沿技术能力；第二，引领产业化：率先开展技术探索与攻关突破，推动创新成果规模化落地，多家合作伙伴已相继发布基于openEuler的超节点OS版本；第三，推动全球化：联合伙伴拓展海外生态，与全球开源组织紧密合作，openEuler与vLLM、Ceph等达成深度技术协作，同时携手Ubuntu共建Agentic Infra生态，与SUSE共建开放式私有企业AI基础设施，并与Clyso打造高质量开源存储底座。
 
-![OpenAtom openEuler委员会执行总监刘飞](summit-2026-media/image1.png)
+![alt text](summit-2026-media/image1.jpg)
 
 *OpenAtom openEuler委员会执行总监刘飞*
 
@@ -32,7 +32,7 @@ openEuler 持续创新超节点软件栈，赋能八大场景释放澎湃算力�
 
 胡欣蔚表示openEuler全新升级为面向Agentic Infra的操作系统，openEuler 24.03 LTS SP5正式发布，持续夯实超节点异构融合池化底座，增强UMDK池化通信、全局内存共享池、故障防扩散与低时延调度等能力，并集成融合沙箱、分布式KV Cache、Agent可观测等关键特性，沙箱单实例启动低于五十毫秒、单节点千并发启动低于十秒，并推进弹性内存、具身智能等全场景能力，打造Agentic Infra首选操作系统。openEuler正探索面向Inference Scaling的软件构建思路，提出"思程"作为Agent思考、执行、探索和演进的基本运行单元，思程将 Agent 的探索状态与底层资源调度贯通，推动操作系统从管理程序运行走向支撑智能探索，让算力更高效地转化为求解能力。以Agentic RL场景为例，某股份制大行基于思程提升训练效率10%+。
 
-![OpenAtom openEuler 技术委员会主席胡欣蔚](summit-2026-media/image2.png)
+![alt text](summit-2026-media/image2.jpg)
 
 *OpenAtom openEuler 技术委员会主席胡欣蔚*
 
