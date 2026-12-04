@@ -46,7 +46,7 @@ declare module '#content/download' {
   export default data;
 }
 
-declare module '#content/download/commercial-release' {
+declare module '#content/download/derivatives' {
   // commercial_release: 商业发行版
   interface CommercialReleaseDetailedLinkT {
     LINK?: string;

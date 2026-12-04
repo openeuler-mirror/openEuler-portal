@@ -555,7 +555,7 @@ export default {
             },
             {
               NAME: '商业发行版',
-              PATH: '/download/commercial-release/',
+              PATH: '/download/derivatives/',
             },
           ],
         },
@@ -583,7 +583,7 @@ export default {
   CODE: '代码',
   FOOTER: {
     ATOM_TEXT:
-      'openEuler 是由开放原子开源基金会（OpenAtom Foundation）孵化及运营的开源项目',
+      'openEuler 是由开放原子国际开源基金会（OpenAtom International Foundation）孵化及运营的开源项目',
     ATOM_PC: '/atom-pc.png',
     ATOM_MO: '/atom-mo.png',
     MAIL: 'contact@openeuler.io',

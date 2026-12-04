@@ -6,10 +6,10 @@ export default {
   MAN: '男',
   WOMAN: '女',
   WORDS: [
-    'openEuler是由开放原子开源基金会（OpenAtom Foundation）孵化及运营的开源项目，开放原子开源基金会享有openEuler的商标权益。在使用本页面的所有openEuler商标前，请查阅',
-    '《开放原子开源基金会品牌使用指南》',
+    'openEuler是由开放原子国际开源基金会（OpenAtom International Foundation）孵化及运营的开源项目，开放原子国际开源基金会享有openEuler的商标权益。在使用本页面的所有openEuler商标前，请查阅',
+    '《开放原子国际开源基金会品牌使用指南》',
     ',确保在本指南中说明的可使用情形下使用',
-    '如要在上述指南中说明的须经开放原子开源基金会许可的情形下使用，请向',
+    '如要在上述指南中说明的须经开放原子国际开源基金会许可的情形下使用，请向',
     'trademarks@openeuler.sh',
     '邮箱提交申请，申请通过后方可使用。',
     '申请方式。',

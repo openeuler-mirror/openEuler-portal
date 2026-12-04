@@ -143,7 +143,7 @@ agent:
             - time: 10:00-10:05
               title: Opening Remarks
               name: Xie Shaofeng
-              post: Chairman, OpenAtom Foundation
+              post: Chairman, OpenAtom International Foundation
             - time: 10:05-10:10
               title: Opening Remarks
               name: Ritchie Peng
@@ -310,9 +310,9 @@ agent:
                   name: ''
                   post: ''
                 - time: 13:35-13:40
-                  title: Address by OpenAtom Foundation
+                  title: Address by OpenAtom International Foundation
                   name: Li Bo
-                  post: Deputy Secretary-General, OpenAtom Foundation
+                  post: Deputy Secretary-General, OpenAtom International Foundation
                 - time: 13:40-13:45
                   title: Address by OpenAtom openEuler
                   name: Dr. Xiong Wei
@@ -408,7 +408,7 @@ agent:
                 - time: 16:55-17:05
                   title: Cultivating OS Talent Through Open Source Competitions
                   name: Han Jiang
-                  post: Director, Education Dept, OpenAtom Foundation Secretariat
+                  post: Director, Education Dept, OpenAtom International Foundation Secretariat
                 - time: 17:05-17:15
                   title: A Journey of Growth with the openEuler Community
                   name: Duan Zhoutao
@@ -862,7 +862,7 @@ guest:
       children:
         - name: Xie Shaofeng
           img: ./images/guests/xieshaofeng.png
-          org: OpenAtom Foundation
+          org: OpenAtom International Foundation
           post: Chairman
         - name: Dr. Xiong Wei
           img: ./images/guests/xiongwei.png
@@ -932,7 +932,7 @@ guest:
           post: Professor
         - name: Han Jiang
           img: ./images/guests/hanjiang.png
-          org: OpenAtom Foundation
+          org: OpenAtom International Foundation
           post: Director, Education & Training Dept, Secretariat
         - name: Duan Zhoutao
           img: ./images/guests/duanzhoutao.png

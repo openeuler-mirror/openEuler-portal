@@ -37,8 +37,8 @@
     "mentions": [
       {
         "@type": "Organization",
-        "name": "开放原子开源基金会",
-        "description": "OpenAtom Foundation，openEuler所属开源基金会"
+        "name": "开放原子国际开源基金会",
+        "description": "OpenAtom International Foundation，openEuler所属开源基金会"
       },
       {
         "@type": "Organization",
@@ -55,7 +55,7 @@
         "jobTitle": "理事长",
         "worksFor": {
           "@type": "Organization",
-          "name": "开放原子开源基金会"
+          "name": "开放原子国际开源基金会"
         }
       }
     ],

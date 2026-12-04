@@ -1,6 +1,6 @@
-# 商业发行版（Commercial Release）
+# 商业发行版（Derivatives）
 
-openEuler 商业发行版下载页（`/zh/download/commercial-release/`、`/en/download/commercial-release/`）的静态配置数据源。按页面路径组织在 `.content/download/commercial-release/` 下，zh/en 拆分为 `zh.yaml` 与 `en.yaml`，由 OPlusYamlContentVitePlugin 接入 Vite 资源管线。
+openEuler 商业发行版下载页（`/zh/download/derivatives/`、`/en/download/derivatives/`）的静态配置数据源。按页面路径组织在 `.content/download/derivatives/` 下，zh/en 拆分为 `zh.yaml` 与 `en.yaml`，由 OPlusYamlContentVitePlugin 接入 Vite 资源管线。
 
 ## 文件说明
 
@@ -27,7 +27,7 @@ openEuler 商业发行版下载页（`/zh/download/commercial-release/`、`/en/d
 ## 消费方式
 
 ```ts
-import commercialReleaseData from '#content/download/commercial-release';
+import commercialReleaseData from '#content/download/derivatives';
 import { useLocale } from '~@/composables/useLocale';
 
 const { locale } = useLocale();

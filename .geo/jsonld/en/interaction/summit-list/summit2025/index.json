@@ -21,7 +21,7 @@
     },
     "organizer": {
       "@type": "Organization",
-      "name": "OpenAtom Foundation",
+      "name": "OpenAtom International Foundation",
       "url": "https://www.openeuler.org"
     },
     "about": {
@@ -45,7 +45,7 @@
         "jobTitle": "Chairman",
         "affiliation": {
           "@type": "Organization",
-          "name": "OpenAtom Foundation"
+          "name": "OpenAtom International Foundation"
         }
       },
       {

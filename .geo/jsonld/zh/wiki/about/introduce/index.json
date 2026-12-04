@@ -48,7 +48,7 @@
       "url": "https://www.openeuler.org/zh/",
       "funder": {
         "@type": "Organization",
-        "name": "开放原子开源基金会",
+        "name": "开放原子国际开源基金会",
         "url": "https://www.openatom.org/"
       }
     }
@@ -62,7 +62,7 @@
     "description": "openEuler 社区通过开放的社区形式与全球的开发者共同构建一个开放、多元和架构包容的软件生态体系，孵化支持多种处理器架构、覆盖数字设施全场景，推动企业数字基础设施软硬件、应用生态繁荣发展。",
     "foundingOrganization": {
       "@type": "Organization",
-      "name": "开放原子开源基金会",
+      "name": "开放原子国际开源基金会",
       "url": "https://www.openatom.org/"
     },
     "subOrganization": [

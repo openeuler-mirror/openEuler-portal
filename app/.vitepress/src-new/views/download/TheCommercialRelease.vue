@@ -8,7 +8,7 @@ import type {
   DetailedLinkCommercialItemT,
 } from '@/shared/@types/type-download';
 
-import commercialReleaseData from '#content/download/commercial-release';
+import commercialReleaseData from '#content/download/derivatives';
 
 import AppSection from '~@/components/AppSection.vue';
 import ResultEmpty from '~@/components/ResultEmpty.vue';

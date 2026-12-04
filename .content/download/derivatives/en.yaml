@@ -1,6 +1,6 @@
-# Commercial Release data
+# Derivatives data
 #
-# commercial_release: Commercial release list (sorted by release date desc)
+# commercial_release: Derivatives list (sorted by release date desc)
 #   NAME: Release name
 #   DOWNLOAD_URL: Download URL
 #   DESC: Release description

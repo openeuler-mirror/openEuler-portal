@@ -4,7 +4,7 @@
     "@type": "Event",
     "name": "openEuler Developer Day 2023",
     "alternateName": "ODD 2023",
-    "description": "openEuler Developer Day 2023（简称 ODD 2023）是 openEuler 社区年度顶级会议，由开放原子开源基金会旗下 openEuler 社区发起的开发者峰会。旨在持续推动操作系统乃至基础软件的创新和突破，全面展示全新发布的23.03创新版本特性、多样性计算和全场景协同的技术成果，分享各行各业基于 openEuler 的商业实践。",
+    "description": "openEuler Developer Day 2023（简称 ODD 2023）是 openEuler 社区年度顶级会议，由开放原子国际开源基金会旗下 openEuler 社区发起的开发者峰会。旨在持续推动操作系统乃至基础软件的创新和突破，全面展示全新发布的23.03创新版本特性、多样性计算和全场景协同的技术成果，分享各行各业基于 openEuler 的商业实践。",
     "url": "https://www.openeuler.org/zh/interaction/summit-list/devday2023",
     "startDate": "2023-04-20",
     "endDate": "2023-04-21",
@@ -18,7 +18,7 @@
     },
     "sponsor": {
       "@type": "Organization",
-      "name": "开放原子开源基金会",
+      "name": "开放原子国际开源基金会",
       "url": "https://www.openatom.org"
     },
     "subEvent": [
@@ -254,7 +254,7 @@
     ],
     "parentOrganization": {
       "@type": "Organization",
-      "name": "开放原子开源基金会",
+      "name": "开放原子国际开源基金会",
       "url": "https://www.openatom.org"
     }
   }

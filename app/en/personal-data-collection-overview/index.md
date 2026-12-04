@@ -8,7 +8,7 @@ title: 'Personal Data Collection Overview'
 
 <hr/>
 
-The OpenAtom Foundation (hereinafter referred to as "we," "us," or "our") will strictly comply with national laws and regulations, incorporate legal compliance into business design and processes, and use industry-leading security technologies to ensure data security. We attach great importance to your personal data and privacy protection and are committed to safeguarding the privacy rights of every user.
+The OpenAtom International Foundation (hereinafter referred to as "we," "us," or "our") will strictly comply with national laws and regulations, incorporate legal compliance into business design and processes, and use industry-leading security technologies to ensure data security. We attach great importance to your personal data and privacy protection and are committed to safeguarding the privacy rights of every user.
 
 This website involves the following personal data collection scenarios:
 

@@ -32,7 +32,7 @@ export default {
   solutionListTitle: 'Solution Compatibility List',
   dataSource: 'Data Source',
   communityEdition: 'Community Release',
-  commercialEdition: 'Commercial Release',
+  commercialEdition: 'Derivatives',
   completeMachine: 'Server',
   desc1: 'openEuler provides a complete process and tools for hardware compatibility test. For details, see the',
   desc2: 'Overall Introduction to the openEuler Hardware Compatibility Test',
