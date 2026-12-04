@@ -10,6 +10,10 @@
 #     no_icon: Whether to hide the top-right decorative icon (omitted = show)
 # tips: Sort notes (empty array for en page)
 # contact: Donation contact info (zh-only, not present for en)
+#
+# Sort rule: donors within the same tier are sorted by Hanyu Pinyin; donors
+# marked with * (no_icon omitted, top-right star badge, donation agreement
+# in progress) are placed last, and are also sorted by pinyin among themselves.
 
 donor_levels:
   - id: Strategic-Donors
@@ -33,14 +37,14 @@ donor_levels:
         no_icon: true
       - img_light: ./images/ningsi_light.png
         img_dark: ./images/ningsi_dark.png
-        alt: 宁思科技
+        alt: 北京凝思软件股份有限公司
 
   - id: Gold-Donors
     donor_title: Gold Donors
     logo_list:
-      - img_light: ./images/ruantong_light.png
-        img_dark: ./images/ruantong_dark.png
-        alt: 软通动力信息技术（集团）股份有限公司
+      - img_light: ./images/zhongkehaiguang_light.png
+        img_dark: ./images/zhongkehaiguang_dark.png
+        alt: 海光信息技术股份有限公司
         no_icon: true
       - img_light: ./images/runhe_light.png
         img_dark: ./images/runhe_dark.png
@@ -48,21 +52,21 @@ donor_levels:
         no_icon: true
       - img_light: ./images/nanfangdianwang_light.png
         img_dark: ./images/nanfangdianwang_dark.png
-        alt: 南方电网数字电网科技有限（广东）公司
+        alt: 南方电网数字电网科技（广东）有限公司
         no_icon: true
-      - img_light: ./images/zhongkehaiguang_light.png
-        img_dark: ./images/zhongkehaiguang_dark.png
-        alt: 中科海光信息技术股份有限公司
+      - img_light: ./images/ruantong_light.png
+        img_dark: ./images/ruantong_dark.png
+        alt: 软通动力信息技术（集团）股份有限公司
         no_icon: true
-      - img_light: ./images/dianxing_light.png
-        img_dark: ./images/dianxing_dark.png
-        alt: 天翼云科技有限公司
       - img_light: ./images/liantong_light.png
         img_dark: ./images/liantong_dark.png
         alt: 联通数字科技有限公司
+      - img_light: ./images/dianxing_light.png
+        img_dark: ./images/dianxing_dark.png
+        alt: 天翼云科技有限公司
       - img_light: ./images/yidong_light.png
         img_dark: ./images/yidong_dark.png
-        alt: 中国移动云能力中心
+        alt: 中移（苏州）软件技术有限公司
 
   - id: Silver-Donors
     donor_title: Silver Donors
@@ -75,33 +79,33 @@ donor_levels:
         img_dark: ./images/arm_dark.png
         alt: Arm
         no_icon: true
-      - img_light: ./images/xinhua_light.png
-        img_dark: ./images/xinhua_dark.png
-        alt: 新华三技术有限公司
-        no_icon: true
       - img_light: ./images/yinke_light.png
         img_dark: ./images/yinke_dark.png
-        alt: 银科控股
+        alt: 北京科银京成技术有限公司
+        no_icon: true
+      - img_light: ./images/afusion_light.png
+        img_dark: ./images/afusion_dark.png
+        alt: 超聚变数字技术股份有限公司
         no_icon: true
       - img_light: ./images/shenzhoushuma_light.png
         img_dark: ./images/shenzhoushuma_dark.png
         alt: 神州数码控股有限公司
         no_icon: true
-      - img_light: ./images/afusion_light.png
-        img_dark: ./images/afusion_dark.png
-        alt: 聚变数字技术有限公司
-        no_icon: true
-      - img_light: ./images/dianziyun_light.png
-        img_dark: ./images/dianziyun_dark.png
-        alt: 中国电子云
-        no_icon: true
       - img_light: ./images/tongxin_light.png
         img_dark: ./images/tongxin_dark.png
         alt: 统信软件技术有限公司
         no_icon: true
+      - img_light: ./images/xinhua_light.png
+        img_dark: ./images/xinhua_dark.png
+        alt: 新华三技术有限公司
+        no_icon: true
       - img_light: ./images/intel_light.png
         img_dark: ./images/intel_dark.png
         alt: 英特尔（中国）有限公司
+        no_icon: true
+      - img_light: ./images/dianziyun_light.png
+        img_dark: ./images/dianziyun_dark.png
+        alt: 中国电子系统技术有限公司
         no_icon: true
 
   - id: Bronze-Donors
@@ -111,21 +115,21 @@ donor_levels:
         img_dark: ./images/baolande_dark.png
         alt: 北京宝兰德软件股份有限公司
         no_icon: true
+      - img_light: ./images/guangyahongdao_light.png
+        img_dark: ./images/guangyahongdao_dark.png
+        alt: 北京光亚鸿道操作系统有限公司
+        no_icon: true
       - img_light: ./images/feiten_light.png
         img_dark: ./images/feiten_dark.png
         alt: 飞腾信息技术有限公司
         no_icon: true
       - img_light: ./images/huazhi_light.png
         img_dark: ./images/huazhi_dark.png
-        alt: 华智科技
+        alt: 华郅（北京）技术有限公司
         no_icon: true
       - img_light: ./images/zhaoxin_light.png
         img_dark: ./images/zhaoxin_dark.png
         alt: 上海兆芯集成电路股份有限公司
-        no_icon: true
-      - img_light: ./images/guangyahongdao_light.png
-        img_dark: ./images/guangyahongdao_dark.png
-        alt: 北京光亚鸿道操作系统有限公司
         no_icon: true
 
   - id: Academic-Institutions

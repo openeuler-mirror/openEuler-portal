@@ -107,6 +107,10 @@
   lang: [zh]
 - name: market-report
   lang: [zh]
+- name: collect
+  lang: [zh]
+- name: review
+  lang: [zh]
 - name: event-list/**
   lang: [zh, en]
 - name: program/**
