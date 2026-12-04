@@ -13,7 +13,7 @@ anchor: true
 
 ### 1. openEuler 是什么？
 
-OpenAtom openEuler（简称“openEuler”）是开放原子开源基金会孵化及运营的开源项目。
+OpenAtom openEuler（简称“openEuler”）是开放原子国际开源基金会孵化及运营的开源项目。
 
 作为面向数字基础设施的开源操作系统，openEuler支持服务器、云计算、边缘计算、嵌入式等应用场景，支持多样性计算，致力于提供安全、稳定、易用的操作系统。通过为应用提供确定性保障能力，支持OT领域应用及OT与ICT的融合。
 

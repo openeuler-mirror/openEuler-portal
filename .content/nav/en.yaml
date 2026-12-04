@@ -23,9 +23,9 @@
           href: '/en/download/#get-openeuler'
     - label: Other Releases
       children:
-        - label: Commercial Releases
-          description: Commercial releases for x86, Arm, and RISC-V.
-          href: /en/download/commercial-release/
+        - label: Derivatives
+          description: Derivatives for x86, Arm, and RISC-V.
+          href: /en/download/derivatives/
     - label: Related Resources
       children:
         - label: Mirrors

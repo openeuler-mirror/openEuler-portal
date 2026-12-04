@@ -353,30 +353,30 @@ onMounted(() => {
         <ul class="letter-content">
           <li>
             openEuler is an open source platform developed and operated by the
-            OpenAtom Foundation. The visa invitation letter will be processed by
-            the OpenAtom Foundation.
+            OpenAtom International Foundation. The visa invitation letter will be processed by
+            the OpenAtom International Foundation.
           </li>
           <li>
-            Provision of a visa letter by the OpenAtom Foundation does not
+            Provision of a visa letter by the OpenAtom International Foundation does not
             guarantee visa approval, which is made at the sole discretion of the
             government of the event's host country.
           </li>
           <li>
             Visa letter requests should be made 90 days prior to an event and
             may be submitted no fewer than two weeks prior to the event. The
-            OpenAtom Foundation cannot guarantee that letters will be provided
+            OpenAtom International Foundation cannot guarantee that letters will be provided
             in response to requests submitted fewer than two weeks prior to an
             event, though we will make every effort to process them.
           </li>
           <li>
-            The OpenAtom Foundation processes most visa letter requests in (3)
+            The OpenAtom International Foundation processes most visa letter requests in (3)
             business days. Please download and complete the form below as
             accurately as possible. Failure to do so may result in a delay to
             the typical processing time.
           </li>
           <li>
             By completing the form below, you are authorizing the OpenAtom
-            Foundation and openEuler to use the details you provided as needed
+            International Foundation and openEuler to use the details you provided as needed
             to process your invitation request.
           </li>
           <li>
@@ -399,7 +399,7 @@ onMounted(() => {
           </div>
         </div>
         <p class="last-letter-content">
-          The OpenAtom Foundation processes most visa letter requests in (3)
+          The OpenAtom International Foundation processes most visa letter requests in (3)
           business days and then sends the visa letter to your email.
         </p>
       </div>

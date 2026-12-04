@@ -6,12 +6,12 @@ import { resolve } from 'node:path';
 const ROOT = resolve(__dirname, '..');
 
 const friendshipLinks = {
-  zh: yaml.load(readFileSync(resolve(ROOT, '.content/footer/zh.yaml'), 'utf8')).friendship_links,
-  en: yaml.load(readFileSync(resolve(ROOT, '.content/footer/en.yaml'), 'utf8')).friendship_links,
+  zh: yaml.load(readFileSync(resolve(ROOT, '.content/footer/zh.yaml'), 'utf8')).friendshipLink.children,
+  en: yaml.load(readFileSync(resolve(ROOT, '.content/footer/en.yaml'), 'utf8')).friendshipLink.children,
 };
 
 describe('InfoQ 拼写修正 — 页脚友情链接 zh locale', () => {
-  const infoqZh = friendshipLinks.zh.find((item) => item.link.includes('infoq.cn'));
+  const infoqZh = friendshipLinks.zh.find((item) => item.href.includes('infoq.cn'));
 
   it('zh 友情链接存在 InfoQ 条目', () => {
     expect(infoqZh).toBeDefined();
@@ -27,7 +27,7 @@ describe('InfoQ 拼写修正 — 页脚友情链接 zh locale', () => {
 });
 
 describe('InfoQ 拼写修正 — 页脚友情链接 en locale', () => {
-  const infoqEn = friendshipLinks.en.find((item) => item.link.includes('infoq.cn'));
+  const infoqEn = friendshipLinks.en.find((item) => item.href.includes('infoq.cn'));
 
   it('en 友情链接存在 InfoQ 条目', () => {
     expect(infoqEn).toBeDefined();
@@ -103,9 +103,9 @@ describe('全站 "infoQ" 小写拼写零残留', () => {
   });
 
   it('InfoQ URL 拼写不变（仍为 infoq.cn）', () => {
-    const infoqZh = friendshipLinks.zh.find((item) => item.link.includes('infoq.cn'));
-    const infoqEn = friendshipLinks.en.find((item) => item.link.includes('infoq.cn'));
-    expect(infoqZh!.link).toContain('www.infoq.cn');
-    expect(infoqEn!.link).toContain('www.infoq.cn');
+    const infoqZh = friendshipLinks.zh.find((item) => item.href.includes('infoq.cn'));
+    const infoqEn = friendshipLinks.en.find((item) => item.href.includes('infoq.cn'));
+    expect(infoqZh!.href).toContain('www.infoq.cn');
+    expect(infoqEn!.href).toContain('www.infoq.cn');
   });
 });

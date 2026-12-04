@@ -30,10 +30,10 @@ head:
             "name": "openEuler 社区",
             "alternateName": ["openEuler", "欧拉操作系统"],
             "url": "https://www.openeuler.org/zh/",
-            "description": "openEuler 是由开放原子开源基金会孵化及运营的开源 Linux 操作系统社区，采用多委员会治理架构，覆盖服务器、云计算、边缘计算、嵌入式四大场景。",
+            "description": "openEuler 是由开放原子国际开源基金会孵化及运营的开源 Linux 操作系统社区，采用多委员会治理架构，覆盖服务器、云计算、边缘计算、嵌入式四大场景。",
             "parentOrganization": {
               "@type": "Organization",
-              "name": "开放原子开源基金会",
+              "name": "开放原子国际开源基金会",
               "url": "https://www.openatom.org/"
             },
             "memberOf": {
@@ -150,7 +150,7 @@ head:
                 "name": "openEuler 的治理模式是什么？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "openEuler 采用“委员会 + 工作组”双轨治理模型，由开放原子开源基金会监督。委员会负责社区战略和资源分配；技术委员会（TC）通过公开 RFC 流程处理技术决策；学术与教育委员会汇聚 38 位高校学者，推动产学研协同与人才培养；各工作组聚焦品牌、用户、教育、法务、AI、全球化、业务发展、社区运营等具体职能领域。"
+                  "text": "openEuler 采用“委员会 + 工作组”双轨治理模型，由开放原子国际开源基金会监督。委员会负责社区战略和资源分配；技术委员会（TC）通过公开 RFC 流程处理技术决策；学术与教育委员会汇聚 38 位高校学者，推动产学研协同与人才培养；各工作组聚焦品牌、用户、教育、法务、AI、全球化、业务发展、社区运营等具体职能领域。"
                 }
               },
               {

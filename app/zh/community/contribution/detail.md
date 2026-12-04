@@ -25,7 +25,7 @@ import illustration from '@/assets/illustrations/contribution.png';
 
 # 欢迎来到 OpenAtom openEuler!
 
-OpenAtom openEuler (简称 openEuler) 是由开放原子开源基金会孵化及运营的开源项目。
+OpenAtom openEuler (简称 openEuler) 是由开放原子国际开源基金会孵化及运营的开源项目。
 
 openEuler 是面向数字基础设施的操作系统开源项目，支持服务器、 云计算、边缘计算、嵌入式等应用场景，支持多样性计算，致力于提供安全、稳定、易用的操作系统。通过为应用提供确定性保障能力，支持 OT 领域应用及 OT 与 ICT 的融合。
 

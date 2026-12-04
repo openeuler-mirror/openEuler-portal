@@ -12,11 +12,11 @@
       "@id": "https://www.openeuler.org/",
       "url": "https://www.openeuler.org/",
       "name": "openEuler",
-      "description": "openEuler is an open-source operating system platform maintained by the OpenAtom Foundation.",
+      "description": "openEuler is an open-source operating system platform maintained by the OpenAtom International Foundation.",
       "publisher": {
         "@type": "Organization",
         "@id": "https://www.openeuler.org/#organization",
-        "name": "OpenAtom Foundation",
+        "name": "OpenAtom International Foundation",
         "url": "https://www.openatom.org/",
         "logo": {
           "@type": "ImageObject",
@@ -35,12 +35,12 @@
     "about": {
       "@type": "Thing",
       "name": "Privacy Policy",
-      "description": "Data collection, processing, and protection practices of the OpenAtom Foundation for the openEuler community website."
+      "description": "Data collection, processing, and protection practices of the OpenAtom International Foundation for the openEuler community website."
     },
     "publisher": {
       "@type": "Organization",
       "@id": "https://www.openeuler.org/#organization",
-      "name": "OpenAtom Foundation",
+      "name": "OpenAtom International Foundation",
       "url": "https://www.openatom.org/"
     }
   },
@@ -48,7 +48,7 @@
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": "https://www.openeuler.org/#organization",
-    "name": "OpenAtom Foundation",
+    "name": "OpenAtom International Foundation",
     "url": "https://www.openatom.org/",
     "logo": {
       "@type": "ImageObject",

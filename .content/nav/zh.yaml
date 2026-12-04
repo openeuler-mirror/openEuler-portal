@@ -42,7 +42,7 @@
       children:
         - label: 商业发行版
           description: 基于openEuler发布的商业发行版。x86、AArch、LoongArch、sw 、RISC-V
-          href: /zh/download/commercial-release/
+          href: /zh/download/derivatives/
     - label: 获取其他资源
       children:
         - label: 软件中心
@@ -342,7 +342,7 @@
       href: /zh/interaction/summit-list/summit2026/
     - label: openEuler Developer Day 2026
       picture: ./images/odd.jpg
-      description: openEuler Developer Day 2026 （简称 ODD 2026）是开放原子开源基金会孵化及运营的 openEuler 社区发起的开发者大会。
+      description: openEuler Developer Day 2026 （简称 ODD 2026）是开放原子国际开源基金会孵化及运营的 openEuler 社区发起的开发者大会。
       remark: '时间：2026/04/25 | 长沙'
       type: PICTURE
       href: /zh/interaction/summit-list/devday2026/

@@ -6,43 +6,43 @@
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "Home",
-        "item": "https://www.openeuler.org/en/"
+        "name": "首页",
+        "item": "https://www.openeuler.org/zh/"
       },
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Download Center",
-        "item": "https://www.openeuler.org/en/download/"
+        "name": "下载中心",
+        "item": "https://www.openeuler.org/zh/download/"
       },
       {
         "@type": "ListItem",
         "position": 3,
-        "name": "Commercial Releases",
-        "item": "https://www.openeuler.org/en/download/commercial-release/"
+        "name": "商业发行版",
+        "item": "https://www.openeuler.org/zh/download/derivatives/"
       }
     ]
   },
   {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    "name": "openEuler Commercial Releases",
-    "description": "Commercial distributions based on openEuler, provided by various vendors",
-    "numberOfItems": 10,
+    "name": "基于openEuler的商业发行版列表",
+    "description": "基于openEuler发布的商业发行版，提供多种厂商的企业级Linux操作系统",
+    "numberOfItems": 30,
     "itemListElement": [
       {
         "@type": "ListItem",
         "position": 1,
         "item": {
           "@type": "SoftwareApplication",
-          "name": "Kylinsec V6 SP1",
+          "name": "麒麟信安 Kylinsec V6 SP1",
           "applicationCategory": "Operating System",
           "operatingSystem": "Linux",
           "publisher": {
             "@type": "Organization",
-            "name": "Kylinsec"
+            "name": "麒麟信安 Kylinsec"
           },
-          "releaseNotes": "Architecture: x86_64, AArch64, LoongArch64",
+          "releaseNotes": "支持架构: x86_64, AArch64, LoongArch64",
           "datePublished": "2026-06"
         }
       },
@@ -51,14 +51,14 @@
         "position": 2,
         "item": {
           "@type": "SoftwareApplication",
-          "name": "Kylinsec V3.4.5-Update2",
+          "name": "麒麟信安 Kylinsec V3.4.5-Update2",
           "applicationCategory": "Operating System",
           "operatingSystem": "Linux",
           "publisher": {
             "@type": "Organization",
-            "name": "Kylinsec"
+            "name": "麒麟信安 Kylinsec"
           },
-          "releaseNotes": "Architecture: x86_64, AArch64",
+          "releaseNotes": "支持架构: x86_64, AArch64",
           "datePublished": "2026-06"
         }
       },
@@ -67,15 +67,15 @@
         "position": 3,
         "item": {
           "@type": "SoftwareApplication",
-          "name": "Kylinsec V6",
+          "name": "青云 PrimusOS 操作系统 24.03 LTS SP1",
           "applicationCategory": "Operating System",
           "operatingSystem": "Linux",
           "publisher": {
             "@type": "Organization",
-            "name": "Kylinsec"
+            "name": "北京青云科技集团股份有限公司"
           },
-          "releaseNotes": "Architecture: x86_64, AArch64, LoongArch64",
-          "datePublished": "2025-01"
+          "releaseNotes": "支持架构: x86_64, AArch64",
+          "datePublished": "2025-10"
         }
       },
       {
@@ -83,15 +83,15 @@
         "position": 4,
         "item": {
           "@type": "SoftwareApplication",
-          "name": "Kylinsec V3.5.2",
+          "name": "银河麒麟高级服务器操作系统V11",
           "applicationCategory": "Operating System",
           "operatingSystem": "Linux",
           "publisher": {
             "@type": "Organization",
-            "name": "Kylinsec"
+            "name": "麒麟软件有限公司"
           },
-          "releaseNotes": "Architecture: x86_64, AArch64, LoongArch64",
-          "datePublished": "2023-09"
+          "releaseNotes": "支持架构: x86_64, AArch64",
+          "datePublished": "2025-08"
         }
       },
       {
@@ -99,15 +99,15 @@
         "position": 5,
         "item": {
           "@type": "SoftwareApplication",
-          "name": "TurboLinux openEuler Edition",
+          "name": "汇智TeligenOS服务器操作系统 V3",
           "applicationCategory": "Operating System",
           "operatingSystem": "Linux",
           "publisher": {
             "@type": "Organization",
-            "name": "TurboLinux"
+            "name": "广州汇智通信技术有限公司"
           },
-          "releaseNotes": "Architecture: x86_64, AArch64",
-          "datePublished": "2022-06"
+          "releaseNotes": "支持架构: x86_64, AArch64",
+          "datePublished": "2025-02"
         }
       },
       {
@@ -115,15 +115,15 @@
         "position": 6,
         "item": {
           "@type": "SoftwareApplication",
-          "name": "Red Flag Asianux Server",
+          "name": "浪潮云启操作系统 23.12 LTS SP2",
           "applicationCategory": "Operating System",
           "operatingSystem": "Linux",
           "publisher": {
             "@type": "Organization",
-            "name": "Red Flag"
+            "name": "浪潮云信息技术股份公司"
           },
-          "releaseNotes": "Architecture: AArch64",
-          "datePublished": "2021-03"
+          "releaseNotes": "支持架构: x86_64, AArch64",
+          "datePublished": "2024-12"
         }
       },
       {
@@ -131,15 +131,15 @@
         "position": 7,
         "item": {
           "@type": "SoftwareApplication",
-          "name": "HOPERUN openEuler Edition (2020/09)",
+          "name": "鼎桥TDOS服务器操作系统 V1.0",
           "applicationCategory": "Operating System",
           "operatingSystem": "Linux",
           "publisher": {
             "@type": "Organization",
-            "name": "HOPERUN"
+            "name": "成都鼎桥通信技术有限公司"
           },
-          "releaseNotes": "Architecture: x86_64, AArch64",
-          "datePublished": "2020-09"
+          "releaseNotes": "支持架构: x86_64, AArch64",
+          "datePublished": "2024-05"
         }
       },
       {
@@ -147,15 +147,15 @@
         "position": 8,
         "item": {
           "@type": "SoftwareApplication",
-          "name": "HOPERUN openEuler Edition (2020/07)",
+          "name": "浪潮云启操作系统 23.12 LTS SP1",
           "applicationCategory": "Operating System",
           "operatingSystem": "Linux",
           "publisher": {
             "@type": "Organization",
-            "name": "HOPERUN"
+            "name": "浪潮云信息技术股份公司"
           },
-          "releaseNotes": "Architecture: x86_64, AArch64",
-          "datePublished": "2020-07"
+          "releaseNotes": "支持架构: x86_64, AArch64",
+          "datePublished": "2024-05"
         }
       },
       {
@@ -163,14 +163,15 @@
         "position": 9,
         "item": {
           "@type": "SoftwareApplication",
-          "name": "iSoft openEuler Edition",
+          "name": "麒麟信安 Kylinsec V6",
           "applicationCategory": "Operating System",
           "operatingSystem": "Linux",
           "publisher": {
             "@type": "Organization",
-            "name": "iSoft"
+            "name": "麒麟信安 Kylinsec"
           },
-          "releaseNotes": "Architecture: x86_64, AArch64"
+          "releaseNotes": "支持架构: x86_64, AArch64, LoongArch64",
+          "datePublished": "2025-01"
         }
       },
       {
@@ -178,14 +179,15 @@
         "position": 10,
         "item": {
           "@type": "SoftwareApplication",
-          "name": "CS2C openEuler Edition",
+          "name": "麒麟信安 Kylinsec V3.5.2",
           "applicationCategory": "Operating System",
           "operatingSystem": "Linux",
           "publisher": {
             "@type": "Organization",
-            "name": "CS2C"
+            "name": "麒麟信安 Kylinsec"
           },
-          "releaseNotes": "Architecture: x86_64, AArch64"
+          "releaseNotes": "支持架构: x86_64, AArch64, LoongArch64",
+          "datePublished": "2023-09"
         }
       }
     ]

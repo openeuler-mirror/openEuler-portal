@@ -177,7 +177,7 @@
     "@id": "https://www.openeuler.org/zh/talent-assessment/index.html",
     "url": "https://www.openeuler.org/zh/talent-assessment/index.html",
     "name": "人才培养 | 开发者成长 | openEuler社区",
-    "description": "openEuler 人才认证由开放原子开源基金会与 openEuler 社区教育工作组联合运营，提供 OECA/OECP 等级认证。同时汇聚麒麟信安、凝思软件等生态伙伴的 Linux/操作系统岗位需求，助力开发者职业发展。",
+    "description": "openEuler 人才认证由开放原子国际开源基金会与 openEuler 社区教育工作组联合运营，提供 OECA/OECP 等级认证。同时汇聚麒麟信安、凝思软件等生态伙伴的 Linux/操作系统岗位需求，助力开发者职业发展。",
     "inLanguage": "zh",
     "isPartOf": {
       "@type": "WebSite",
@@ -207,23 +207,23 @@
       "@type": "EducationalOrganization",
       "name": "openEuler社区教育工作组",
       "url": "https://www.openeuler.org/zh/talent-assessment/index.html",
-      "description": "openEuler人才认证运作组织，由开放原子开源基金会与openEuler社区教育工作组联合运营，提供OECA/OECP等级认证。",
+      "description": "openEuler人才认证运作组织，由开放原子国际开源基金会与openEuler社区教育工作组联合运营，提供OECA/OECP等级认证。",
       "parentOrganization": {
         "@type": "Organization",
-        "name": "开放原子开源基金会",
+        "name": "开放原子国际开源基金会",
         "url": "https://www.openatom.org/"
       },
       "offers": [
         {
           "@type": "Offer",
           "name": "OECA 认证",
-          "description": "openEuler工程师认证（OECA），由开放原子开源基金会与openEuler社区教育工作组联合颁发。",
+          "description": "openEuler工程师认证（OECA），由开放原子国际开源基金会与openEuler社区教育工作组联合颁发。",
           "url": "https://www.openeuler.org/zh/talent-assessment/index.html"
         },
         {
           "@type": "Offer",
           "name": "OECP 认证",
-          "description": "openEuler专业认证（OECP），由开放原子开源基金会与openEuler社区教育工作组联合颁发。",
+          "description": "openEuler专业认证（OECP），由开放原子国际开源基金会与openEuler社区教育工作组联合颁发。",
           "url": "https://www.openeuler.org/zh/talent-assessment/index.html"
         }
       ]
@@ -383,7 +383,7 @@
         "name": "openEuler人才认证运作组织是哪个机构？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "自2024年8月起，openEuler人才认证运作组织由openEuler Talent-and-Service SIG变更为开放原子开源基金会与openEuler社区教育工作组，具体认证内容已全部迁移至开放原子开源基金会官网。"
+          "text": "自2024年8月起，openEuler人才认证运作组织由openEuler Talent-and-Service SIG变更为开放原子国际开源基金会与openEuler社区教育工作组，具体认证内容已全部迁移至开放原子国际开源基金会官网。"
         }
       }
     ]

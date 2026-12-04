@@ -8,7 +8,7 @@ title: 'Data Sharing with Third Parties'
 
 <hr/>
 
-To ensure the secure and stable running of the website of the OpenAtom Foundation(hereinafter referred to as "we," "us," or "our"), we may incorporate software development kits (SDKs) provided by third parties or adopt other cooperation methods. Currently, this website involves data sharing with the following partners:
+To ensure the secure and stable running of the website of the OpenAtom International Foundation(hereinafter referred to as "we," "us," or "our"), we may incorporate software development kits (SDKs) provided by third parties or adopt other cooperation methods. Currently, this website involves data sharing with the following partners:
 
 ## Third-Party Partners
 

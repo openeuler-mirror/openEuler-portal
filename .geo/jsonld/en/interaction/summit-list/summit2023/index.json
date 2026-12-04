@@ -17,7 +17,7 @@
     },
     "sponsor": {
       "@type": "Organization",
-      "name": "OpenAtom Foundation",
+      "name": "OpenAtom International Foundation",
       "url": "https://www.openeuler.org"
     },
     "performer": [
@@ -34,7 +34,7 @@
       {
         "@type": "Person",
         "name": "Sun Wenlong",
-        "jobTitle": "Chairperson, OpenAtom Foundation"
+        "jobTitle": "Chairperson, OpenAtom International Foundation"
       }
     ],
     "about": [

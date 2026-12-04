@@ -49,7 +49,7 @@ dev/prod 域名不同，见 `app/.env.development` / `app/.env.production`。支
 
 | 板块 | 类型 | 用途 |
 |------|------|------|
-| `info` | 对象 | 开放原子基金会介绍（页脚顶部文案、logo、链接） |
+| `info` | 对象 | 开放原子国际开源基金会介绍（页脚顶部文案、logo、链接） |
 | `quickNav` | 数组 | 底部导航（按列分组） |
 | `qrcode` | 数组 | 右侧二维码（en 为空数组，不展示） |
 | `friendshipLink` | 对象 | 友情链接（板块标题 + 链接列表） |
