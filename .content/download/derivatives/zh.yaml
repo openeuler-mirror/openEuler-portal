@@ -11,6 +11,14 @@
 #     ARCH: 支持的架构
 #   LTS: 是否为 LTS 版本（可选）
 commercial_release:
+  - NAME: HECOS-1.0
+    DOWNLOAD_URL: https://eulermaker.openeuler.openatom.cn/api/repositories/hecos-images/
+    DESC: "HECOS 是巴基斯坦高等教育委员会（HEC）基于 openEuler LTS 开发的操作系统，适用于数据库、云计算、大数据、分布式计算、高性能计算、AI训推等多种应用场景，可部署于物理服务器、虚拟机和容器等环境，具备高安全、高可靠、高性能、易使用等特性，为各类应用提供标准、稳定的运行环境。"
+    MANUFACTURER: 巴基斯坦高等教育委员会
+    PUBLISH_DATE: '2026/11'
+    DETAILED_LINK:
+      - ARCH: x86_64
+      - ARCH: AArch64
   - NAME: 麒麟信安 Kylinsec V6 SP1
     DOWNLOAD_URL: https://mirrorlists.kylinsec.com.cn/iso/V6-SP1/
     DESC: "麒麟信安操作系统基于Linux内核开发，以openEuler LTS为基础，具备高安全、高可靠、强实时、可定制等特性，与国内主要软硬件厂商共建生态体系。该系统连续七次通过公安部四级测评，承担多项国家级重大专项任务，为国防、政务、能源、交通等领域提供行业级操作系统解决方案。"
