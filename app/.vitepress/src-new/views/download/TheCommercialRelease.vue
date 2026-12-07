@@ -371,6 +371,7 @@ const COUNT_PER_PAGE = [12, 18, 24, 36];
           :detail-max-row="2"
           :detail="download.DESC"
           class="download-list-item"
+          :show-overflow-tooltip="true"
         >
           <div class="download-list-content">
             <!-- //  厂商，发布时间，架构 -->

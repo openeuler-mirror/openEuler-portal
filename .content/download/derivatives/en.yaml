@@ -11,6 +11,14 @@
 #     ARCH: Supported architecture
 #   LTS: Whether LTS version (optional)
 commercial_release:
+  - NAME: HECOS-1.0
+    DOWNLOAD_URL: https://eulermaker.openeuler.openatom.cn/api/repositories/hecos-images/
+    DESC: "HECOS is built on openEuler LTS by the Higher Education Commission (HEC) of Pakistan. It is designed for diverse workloads, including databases, cloud computing, big data, distributed computing, high-performance computing, and AI training/inference. Capable of running on physical servers, VMs, and containers, it combines high security, reliability, and performance with ease of use to provide a standardized, rock-solid runtime environment for diverse applications."
+    MANUFACTURER: Higher Education Commission (HEC) of Pakistan
+    PUBLISH_DATE: '2026/11'
+    DETAILED_LINK:
+      - ARCH: x86_64
+      - ARCH: AArch64
   - NAME: Kylinsec V6 SP1
     DOWNLOAD_URL: https://mirrorlists.kylinsec.com.cn/iso/V6-SP1/
     DESC: ""
