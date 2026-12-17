@@ -16,12 +16,33 @@ const { t } = useLocale();
 const dockerfileIndex = ref(0);
 
 const dockerfiles = computed(() => props.variant?.dockerfiles ?? []);
-const dockerfile = computed(() => dockerfiles.value[dockerfileIndex.value] ?? null);
+const dockerfile = computed(
+  () => dockerfiles.value[dockerfileIndex.value] ?? dockerfiles.value[0] ?? null
+);
 const buildSteps = computed(() => props.variant?.buildSteps ?? []);
+const hasDockerfile = computed(() => Boolean(dockerfile.value));
+const hasBuildSteps = computed(() => buildSteps.value.length > 0);
+const hasBuildContent = computed(() => hasDockerfile.value || hasBuildSteps.value);
 
-watch(props.variant, () => {
-  dockerfileIndex.value = 0;
+const buildDescKey = computed(() => {
+  if (hasDockerfile.value && hasBuildSteps.value) {
+    return 'compatibility.aiSceneBuildDesc';
+  }
+  if (hasDockerfile.value) {
+    return 'compatibility.aiSceneBuildDescDockerfileOnly';
+  }
+  if (hasBuildSteps.value) {
+    return 'compatibility.aiSceneBuildDescStepsOnly';
+  }
+  return 'compatibility.aiSceneBuildDescEmpty';
 });
+
+watch(
+  () => props.variant,
+  () => {
+    dockerfileIndex.value = 0;
+  }
+);
 
 /** 构建参数表格列宽，集中维护设计稿比例。 */
 const COLUMN_WIDTHS = {
@@ -46,9 +67,9 @@ const buildParamColumns = computed(() => [
 
 <template>
   <div class="build-tab">
-    <p class="build-desc">{{ t('compatibility.aiSceneBuildDesc') }}</p>
+    <p class="build-desc">{{ t(buildDescKey) }}</p>
 
-    <template v-if="buildSteps.length || dockerfile">
+    <template v-if="hasBuildContent">
       <OSelect v-if="dockerfiles.length > 1" v-model="dockerfileIndex" class="dockerfile-select">
         <OOption
           v-for="(item, index) in dockerfiles"
@@ -86,7 +107,6 @@ const buildParamColumns = computed(() => [
         </div>
       </section>
     </template>
-    <p v-else class="empty">{{ t('compatibility.aiSceneNoBuild') }}</p>
   </div>
 </template>
 
@@ -211,12 +231,5 @@ const buildParamColumns = computed(() => [
     border: 0;
     font-size: 24px;
   }
-}
-
-.empty {
-  padding: 32px 0;
-  color: var(--o-color-info3);
-  text-align: center;
-  @include text1;
 }
 </style>
