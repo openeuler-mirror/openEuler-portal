@@ -17,6 +17,9 @@
     "prepare": "husky install",
     "postinstall": "pnpm skills:sync && pnpm geo-specs:sync",
     "lint:style": "stylelint \"app/.vitepress/**/*.(vue|scss)\" --fix",
+    "test": "pnpm build && vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:contract": "pnpm build && vitest run --project contract",
     "skills:sync": "node scripts/sync-opendesign-skills.js",
     "geo-specs:sync": "node scripts/sync-seo-geo-specs.mjs"
   },
@@ -65,7 +68,7 @@
     "@typescript-eslint/eslint-plugin": "^5.30.5",
     "@typescript-eslint/parser": "^5.30.5",
     "@vitejs/plugin-vue-jsx": "^1.3.10",
-    "@vitest/coverage-v8": "3",
+    "@vitest/coverage-v8": "^5.0.4",
     "@vue/compiler-sfc": "3.5.13",
     "@vue/eslint-config-prettier": "^10.2.0",
     "@vue/eslint-config-typescript": "^14.2.0",
@@ -74,6 +77,7 @@
     "eslint-plugin-vue": "^9.31.0",
     "glob": "^11.0.2",
     "husky": "^8.0.1",
+    "jsdom": "^27.4.0",
     "lint-staged": "^13.0.3",
     "minimatch": "11.0.1",
     "p-limit": "^7.3.0",
@@ -87,7 +91,7 @@
     "unplugin-icons": "^0.14.1",
     "vite-plugin-static-copy": "^2.2.0",
     "vitepress": "1.6.4",
-    "vitest": "3.2.6",
+    "vitest": "^5.0.4",
     "yaml": "^2.9.1"
   },
   "lint-staged": {

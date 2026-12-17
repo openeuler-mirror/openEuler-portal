@@ -36,7 +36,6 @@ bower_components
 
 # Compiled binary addons (https://nodejs.org/api/addons.html)
 build/Release
-.claude
 
 # Dependency directories
 node_modules/
@@ -126,14 +125,18 @@ app/.vitepress/dist
 .geo/last-modified.json
 
 # Claude Code 本地个性化设置（settings.json 是团队共享，提交；settings.local.json 是本地覆盖，忽略）
-.claude/settings.local.json
+# 三段式：只忽略 .claude 的子项（父目录不整目录排除，否则 ! 例外永远无法生效），
+# 逐项放行团队共享内容（settings.json 与项目自有技能）；其余本地文件仍被忽略。
+.claude/*
+!.claude/settings.json
+!.claude/skills/
 
 # skills CLI 残留（如有人误用 pnpx skills add 时会生成）
 .agents/
 
 # .claude/skills/ —
-#   - opendesign-*（4 个）  : 由 scripts/sync-opendesign-skills.js 从 atomgit 自动恢复（pnpm install / dev 触发）
-#   - 项目自有 6 个        : 入 git，直接维护（首次添加用 git add -f，已被跟踪后不受上方 .claude 规则影响）
+#   - opendesign-*（4 个）  : 由 scripts/sync-opendesign-skills.js 从 atomgit 自动恢复（pnpm install / dev 触发），不提交
+#   - 项目自有 7 个        : 入 git，直接维护（在上方白名单里的目录正常 git add 即可，无需 -f）
 .claude/skills/*/
 !.claude/skills/meta-tags-optimizer/
 !.claude/skills/schema-markup-generator/
@@ -141,6 +144,7 @@ app/.vitepress/dist
 !.claude/skills/frontmatter-data-extractor/
 !.claude/skills/anchor-link-fix/
 !.claude/skills/content-data-lint/
+!.claude/skills/testing/
 
 # CodeGraph MCP server artifacts (local tool, not business code)
 .codegraph/
