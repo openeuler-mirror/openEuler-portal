@@ -1,15 +1,41 @@
 # openEuler Portal — Agent 指南
 
 > 本文件是所有 AI 编码工具（Claude Code、OpenCode、Cursor、Codex 等）的**唯一入口**，遵循 [agents.md](https://agents.md) 业界标准。
-> Claude Code 新版本会自动回退读取 AGENTS.md，无需额外 CLAUDE.md。
+> Claude Code 新版本会自动回退读取 AGENTS.md，无需额外 CLAUDE.md。规则索引见下方「动作→规则触发表」。
+
+---
+
+## 0. 动作→规则触发表
+
+本仓规则分布在 `rules/`、`.agents/skills/` 与本文各节里，下表动作发生即触发：先读对应规则或技能，再动手。
+
+| 要做的动作 | 动手前先读 |
+|------|------|
+| 起/改文件名、组件名、变量名、资源文件名 | [rules/naming.md](rules/naming.md) |
+| 写/改 Vue 组件 | [rules/components.md](rules/components.md) + [.agents/skills/vue-best-practices/SKILL.md](.agents/skills/vue-best-practices/SKILL.md) |
+| 用 OpenDesign 组件搭页面 | `opendesign-components` 技能（按 [skills-lock.json](./skills-lock.json) 恢复，见第 3 节）；也可直接读 `./opendesign` 组件库源码 |
+| 写/改 TypeScript、类型定义 | [rules/typescript.md](rules/typescript.md) |
+| 写/改接口调用、Pinia store | [rules/api-and-state.md](rules/api-and-state.md) |
+| 写/改样式、选设计令牌 | [rules/styling.md](rules/styling.md) + `opendesign-tokens` 技能（按 [skills-lock.json](./skills-lock.json) 恢复，见第 3 节） |
+| 把组件里硬编码的数据外置成 YAML | `.agents/skills/frontmatter-data-extractor/SKILL.md` |
+| 改 `.content/` 下 YAML 内容数据、查数据质量 | [.agents/skills/content-data-lint/SKILL.md](.agents/skills/content-data-lint/SKILL.md) |
+| 修 TDK / meta 标签问题 | [rules/seo-geo/skills/fix-tdk/SKILL.md](rules/seo-geo/skills/fix-tdk/SKILL.md)（geo-specs:sync 带入，克隆后不存在） |
+| 优化 title / description / OG 标签 | `.agents/skills/meta-tags-optimizer/SKILL.md` |
+| 生成 / 修复结构化数据（JSON-LD） | `.agents/skills/schema-markup-generator/SKILL.md` |
+| 写/跑测试、改测试配置 | [.agents/skills/testing/SKILL.md](.agents/skills/testing/SKILL.md) |
+| 做 robots.txt / llms.txt / sitemap / JSON-LD / TDK / a 标签 / 标签结构 / img-alt / 内链相关任务 | 本文第 4 节同步机制 + `rules/seo-geo/` 对应维度规范（维度索引见第 4 节） |
+| 提交、开分支、推送、提 PR | 纪律技能 `version-control-discipline`（必读；恢复方式见第 3 节）＋ [rules/git.md](rules/git.md)（本仓特有：分支模型、scope 取值、MR 模板与合并提交形态） |
+| 写留存文字（文档、注释、提交信息、交付正文） | 纪律技能 `writing-discipline`（必读；恢复方式见第 3 节） |
+| 写对外正文（PR / issue 评论与描述、界面文案、给用户的说明） | 纪律技能 `plain-output`（必读；恢复方式见第 3 节） |
+| 给概念起名 / 改名、写协议串与工具名 | 纪律技能 `term-hygiene`（必读；恢复方式见第 3 节；代码命名另见 [rules/naming.md](rules/naming.md)） |
 
 ---
 
 ## 1. 项目速览
 
-openEuler 官网，基于 **VitePress** 构建。
+openEuler 官网，基于 **VitePress 1.x + Vue 3 + TypeScript** 构建。
 
-- 包管理器：**pnpm**（`pnpm-workspace.yaml`）
+- 包管理器：**pnpm**（单仓；`pnpm-workspace.yaml` 只有 overrides 钉版与构建放行段，无 `packages:` 子包）
 - UI：**@opensig/opendesign**（本地软链 `./opendesign`）+ Element Plus
 - 状态：Pinia（`~@/stores/`）
 - 国际化：vue-i18n（`zh` / `en` 双语必须同步）
@@ -19,15 +45,25 @@ openEuler 官网，基于 **VitePress** 构建。
 
 | 命令 | 用途 |
 |------|------|
-| `pnpm dev` | 启动开发服务器 |
+| `pnpm dev` | 启动开发服务器（接口走 `/api-*` 本地代理，见下方「本地运行环境」） |
+| `pnpm dev:edit` | 以编辑模式启动开发服务器，浏览器内实时预览 `.content/` 内容改动 |
+| `pnpm preview` | 本地预览构建产物（需先 `pnpm build`，默认端口 4173） |
 | `pnpm build` | 生产构建 |
-| `pnpm lint` / `pnpm fix` | ESLint 检查 / 修复 |
-| `pnpm lint:style` | StyleLint 修复 |
+| `pnpm gen-data` | 只重新生成页脚数据（`.content/footer/` 到 `app/.vitepress/public/footer/`） |
+| `pnpm lint` / `pnpm fix` | ESLint 检查 / 修复（只覆盖旧版 `app/.vitepress/src/`，不覆盖 `src-new/`） |
+| `pnpm lint:style` | StyleLint 修复（样式文件；现状：`stylelint` 不在依赖清单里，命令暂时跑不起来，装好依赖后即可用） |
 | `pnpm test:unit` | 跑 unit 层测试（jsdom 环境的单测与守卫用例，见第 6 节） |
 | `pnpm test:contract` | 先构建再跑 contract 层测试（构建产物契约，见第 6 节） |
 | `pnpm test` | 全量测试：先构建产物再跑全部两层（交付/验收用，见第 6 节） |
-| `pnpm skills:sync` | 同步 OpenDesign Skills（4 个）到 `.claude/skills/` |
+| `pnpm skills:install` | 按 [skills-lock.json](./skills-lock.json) 恢复技能到 `.agents/skills/`（`pnpm install` 的 postinstall 已自动跑；失败时手动补，见第 3 节） |
 | `pnpm gen:token` | 重新生成设计令牌 CSS 变量 |
+
+> 构建脚本以 `package.json` 的 `scripts` 为准。
+
+### 本地运行环境
+
+- 开发服务器把 `/api-*` 前缀的接口请求代理到 openEuler 线上或测试服务（代理表在 `app/vite.config.js` 的 `server.proxy`），页面代码无感切换。
+- 接口域名等 `VITE_*` 环境变量在 `app/.env.development`（开发，指向测试环境域名）与 `app/.env.production`（生产，指向线上域名）中维护；`app/.env.dev` 与根 `.env.pro` 为空文件。改动接口域名时改这两个 env 文件，不在代码里硬编码。
 
 ---
 
@@ -37,8 +73,12 @@ openEuler 官网，基于 **VitePress** 构建。
 openEuler-portal/
 ├── app/
 │   ├── zh/ , en/                    # md 页面（双语）
+│   ├── vite.config.js               # Vite 配置（路径别名、/api-* 开发代理）
+│   ├── stylelint.config.js          # StyleLint 配置
+│   ├── .env.development / .env.production   # VITE_* 接口域名等环境变量（开发 / 生产）
 │   └── .vitepress/
 │       ├── config.ts                # 入口配置 + transformPageData（SEO 钩子）
+│       ├── news-geo.ts  tdk-dedup.ts   # 构建配置引用的 SEO 辅助模块
 │       ├── src-new/                 # 新版源码（所有新功能必须使用此路径）
 │       │   ├── api/                 # api-*.ts，axios 调用
 │       │   ├── @types/              # 业务类型定义
@@ -46,32 +86,46 @@ openEuler-portal/
 │       │   ├── composables/         # useXxx
 │       │   ├── stores/              # Pinia
 │       │   ├── views/               # 页面级大组件
-│       │   ├── assets/style/        # SCSS + token 主题
-│       │   └── tokens/              # @opensig/opendesign-token 配置
-│       └── src/                     # 旧版源码（兼容，禁止新增引用）
+│       │   ├── i18n/                # vue-i18n 文案（zh / en 双语，必须同步）
+│       │   ├── shared/              # 公共封装（axios 实例在 shared/axios）
+│       │   ├── utils/  data/        # 工具函数 / 页面数据
+│       │   ├── config/  directive/  # 配置 / 自定义指令
+│       │   ├── assets/style/         # SCSS + token 主题
+│       │   └── tokens/               # @opensig/opendesign-token 配置
+│       ├── src/                     # 旧版源码（兼容，禁止新增引用）
+│       ├── theme/  plugins/         # 主题 / 构建插件（lastModified、replace-url 等）
+│       ├── public/                  # 静态资源（不参与打包编译）
+│       └── dist/  cache/            # 构建产物与依赖缓存（不入 git）
+├── .content/                        # 运营内容数据（按页面路径组织的 zh.yaml / en.yaml）
+├── .cms/                            # CMS 导出数据（`#cms` 别名指向其 export）
 ├── .geo/                            # HTML meta 配置（按页面路径组织）
 │   ├── tdks/{locale}/{path}/index.json
 │   ├── jsonld/{locale}/{path}/index.json
-│   └── last-modified.json           # 构建时生成
-├── .claude/
-│   ├── commands/                    # 项目自有 slash 命令
-│   ├── skills/                      # opendesign-* + SEO skills（受 skills-lock.json + skills:sync 管理）
-│   ├── settings.json                # 团队共享 settings（read-only 白名单）
-│   └── settings.local.json          # 本地覆盖（git 忽略）
+│   └── last-modified.json           # 构建时生成（不入 git）
+├── .agents/skills/                  # 唯一技能目录：项目自有 7 个（入 git）+ skills CLI 装的第三方技能（本地缓存，不入 git，pnpm skills:install 恢复）
+├── .husky/                          # Git 钩子（pre-commit 现状见第 7 节）
+├── data/                            # compatibility / showcase 数据
 ├── docs/
 │   └── content-self-service.md
+├── opendesign/                      # 本地 OpenDesign 组件库（file 依赖链入）
 ├── rules/                           # 代码规范（工具无关，本文件以相对链接索引，任何 AI 工具按需 Read）
 │   ├── naming.md
 │   ├── components.md
 │   ├── typescript.md
 │   ├── api-and-state.md
 │   ├── styling.md
-│   └── git.md
-├── scripts/
-│   ├── check-git-shallow.js
-│   ├── sync-opendesign-skills.js   # OpenDesign skills 增量同步
-│   └── sync-seo-geo-specs.mjs      # SEO/GEO 规范与 skills 同步（见第 4 节）
+│   ├── git.md
+│   └── seo-geo/                     # SEO/GEO 各维度规范与配套 skills（geo-specs:sync 同步产物，不入 git）
+├── scripts/                         # 构建辅助脚本
+│   ├── check-git-shallow.js         # 构建前检查（浅克隆会缺 git 元数据）
+│   ├── gen-footer.cjs              # 从 .content/footer/ 生成页脚 JSON（build 链）
+│   ├── change-robots-txt-domain.js   # 构建时改写 robots.txt 域名（build 链）
+│   ├── generate-llms-txt.js         # 构建后生成 llms.txt（build 链）
+│   └── sync-seo-geo-specs.mjs      # SEO/GEO 规范与配套 skills 同步（见第 4 节）
 ├── tests/                           # vitest 测试用例（unit 层 *.test.ts + contract 层 *.contract.test.ts，见第 6 节）
+├── Dockerfile                       # CI 镜像构建入口（日常开发用不到）
+├── CODEOWNERS
+├── package.json  pnpm-workspace.yaml  pnpm-lock.yaml
 └── AGENTS.md                        # 本文件（所有 AI agent 唯一入口）
 ```
 
@@ -83,44 +137,27 @@ openEuler-portal/
 | `@/` | `app/.vitepress/src/` | 旧版（兼容，禁止新引用） |
 | `opendesign` | `./opendesign` | 本地 OpenDesign |
 | `#cms` | `./.cms/export/index.client.ts` | CMS 导出 |
+| `#content` | `./.content` | 运营内容数据（YAML，`app/vite.config.js` 与 `app/.vitepress/config.ts` 两处定义） |
 
 ---
 
 ## 3. Skills 与 Commands
 
-### Skills 来源（两类共存，共 11 个）
+### Skills 来源
 
-| 类别 | 内容 | 来源 | 入 git | 同步方式 |
+本仓技能目录只有 `.agents/skills/` 一个；技能分三类，各走各的通道：
+
+| 类别 | 内容 | 来源 | 入 git | 获取方式 |
 |------|------|------|--------|----------|
-| `opendesign-*`（4 个） | components / design / scripts / tokens | `atomgit.com/openeuler/opendesign-skills` | ❌ | `pnpm skills:sync` |
-| 项目自有（7 个） | meta-tags-optimizer / schema-markup-generator / vue-best-practices / frontmatter-data-extractor / anchor-link-fix / content-data-lint / testing | 项目维护 | ✅ | 直接维护 |
+| 自建技能 | 仓内维护的技能文档 | 项目维护 | ✅ | 克隆即得，直接维护 |
+| 外部技能 | skills CLI 管理的技能（来源与 hash 见 [skills-lock.json](./skills-lock.json)） | 各自的源仓（见 lock） | ❌ | 克隆后跑一次 `pnpm skills:install` 恢复（需网络） |
+| SEO/GEO | `rules/seo-geo/**/specification.md` | 规范仓库 daily-check-workflow 的 specifications 分支（随各维度规范演进） | ❌ | `pnpm geo-specs:sync` 带入 `rules/seo-geo/skills/`（见第 4 节） |
 
-> opendesign 4 个被 [.gitignore](./.gitignore) 排除（`.claude/skills/*/` + 7 个项目自有的 `!` 例外）。
-> 新开发者 `git clone` 后**必须**先 `pnpm install`，postinstall 自动恢复 4 个 opendesign skill。
+**外部技能**：由 [skills-lock.json](./skills-lock.json) 逐条登记源仓与 commit，用 skills CLI 管理——新增外部技能用 `npx -y skills@latest add <源>`，已登记的更新用 `npx -y skills@latest update -p -y`；两者都写回 lock，变更随提交入库。克隆后跑一次 `pnpm skills:install` 按 lock 校验内容 hash 后恢复到 `.agents/skills/`（需网络）。已接进 `postinstall`（与 `geo-specs:sync` 同一条钩子，技能恢复在前），失败只提示、不阻断 `pnpm install`。未恢复时技能不在场——恢复不了就如实说明判据未在场，不凭记忆代替判据（git 写动作本就须用户授权）。
+
+> meta-tags-optimizer / schema-markup-generator 原本来自上游 `aaron-he-zhu/seo-geo-claude-skills`，是 sitemap-* 工作流的依赖；为避免引入无关的 18 个 SEO 工具，已内联入项目自有维护。其余 SEO 工具（关键词调研 / 竞品 / 外链等）不在本项目使用场景，不再纳入。
 >
-> meta-tags-optimizer / schema-markup-generator 原本来自上游 `aaron-he-zhu/seo-geo-claude-skills`，是 sitemap-* 工作流的依赖；为避免引入 `skills` CLI 依赖和无关的 18 个 SEO 工具，已内联入项目自有维护。其余 SEO 工具（关键词调研 / 竞品 / 外链等）不在本项目使用场景，不再纳入。
-
-**自动同步时机**（package.json 已配 `postinstall` + `predev`）：
-
-| 触发命令 | 行为 |
-|---|---|
-| `pnpm install` | postinstall 自动同步 |
-| `pnpm dev` | predev 自动同步（启动前刷新） |
-| `pnpm skills:sync` | 手动同步 |
-
-**容错策略**：sync 脚本默认 **graceful fail**——网络不可达 / git 缺失时只 warn，不阻塞 install/dev。
-
-**环境变量**：
-
-| 变量 | 默认 | 用途 |
-|---|---|---|
-| `OPENDESIGN_SKILLS_REPO` | atomgit.com/openeuler/opendesign-skills | 切换上游仓库 |
-| `OPENDESIGN_SKILLS_REF` | `master` | 锁定 tag / commit / 分支 |
-| `SKILLS_SYNC_SKIP=1` | — | 显式跳过（离线/Docker build 时用） |
-| `CI=true` | — | CI 环境自动跳过（避免每次构建都 clone） |
-| `SKILLS_SYNC_STRICT=1` | — | 失败时 exit 1（CI 主动校验上游可用性时用） |
-
-> 脚本：[scripts/sync-opendesign-skills.js](./scripts/sync-opendesign-skills.js)。不用 `pnpx skills add` 的原因：该 CLI 对 atomgit 等非 github 源支持不稳定。
+> OpenDesign 组件与令牌问题：技能不在场时直接读 `./opendesign` 组件库源码与 [rules/styling.md](rules/styling.md)。
 
 ### 常用 Skill 触发场景
 
@@ -138,7 +175,7 @@ openEuler-portal/
 
 SEO/GEO 各维度**规范与配套 skill 统一来源于规范仓库 [opensourceways/daily-check-workflow](https://github.com/opensourceways/daily-check-workflow) 的 `specifications` 分支**，通过脚本同步进本仓库；禁止另行维护本地副本或凭记忆改规范。做 robots.txt / llms.txt / sitemap / JSON-LD / TDK / a 标签 / 标签结构 / img-alt / 内链 / HTML 语义化相关任务前，先同步，再按 `rules/seo-geo/` 对应维度执行。
 
-（注意区分：OpenDesign 组件/设计类 skills 走 `pnpm skills:sync`，来源是 opendesign-skills 仓库，与本节无关。）
+（注意区分：OpenDesign 编码技能由 [skills-lock.json](./skills-lock.json) 管理、来源是 opendesign-skills 仓库，与本节的规范同步无关。）
 
 > 页面 title 实现细节：网站首页的 title 固定为中文（`/zh/`） -> `openEuler社区官网 | 面向数字基础设施的开源操作系统`，英文（`/en/`） -> `openEuler Community Website | An Open Source OS for Digital Infrastructure`，其他页面的 title 按 `页面主题 | 模块 or 补充说明 | openEuler社区（openEuler Community）` 的格式设置
 
@@ -152,7 +189,7 @@ SEO/GEO 各维度**规范与配套 skill 统一来源于规范仓库 [opensource
 落点规则：
 
 - **规范文档**：各 `{NN-name}/specification.md`（规范）与 `{NN-name}/implementation.md`（构建时落地实现方式）→ 复制到 `rules/seo-geo/{NN-name}/`（目录不存在则新建）
-- **skills**：各维度 `skills/`（兼容单数 `skill/`）下含 `SKILL.md` 的目录 → 复制到本项目的 skills 目标目录；脚本按 `.claude/skills → .opencode/skills → .agents/skills` 顺序取**第一个已存在**的目录（本项目命中 `.claude/skills/`），三者都不存在时新建 `.agents/skills/`；skill 目录名取 `SKILL.md` frontmatter 的 `name`
+- **skills**：各维度 `skills/`（兼容单数 `skill/`）下含 `SKILL.md` 的目录 → 复制到 `rules/seo-geo/skills/`（固定落点，与规范文档同根，随 `rules/seo-geo/` 整目录不入 git）；skill 目录名取 `SKILL.md` frontmatter 的 `name`。不落 `.agents/skills/`：该目录由 skills-lock.json 与 `pnpm skills:install`（skills CLI）管理，本脚本的覆盖式同步混入后会冲掉 CLI 管理的内容
 - **html-tools**：仓库根 `html-tools/`（`to-md-snapshot` / `calc-content-fit` 脚本包，fix-tdk 等 skill 的运行时工具）→ 复制到用户级全局目录 `~/.seo-geo/html-tools`（跨项目共享，保留已装 node_modules），随后 `pnpm install` 并 `pnpm add -g` 注册全局命令；各步失败仅 warn
 
 环境变量：
@@ -232,7 +269,7 @@ SEO/GEO 各维度**规范与配套 skill 统一来源于规范仓库 [opensource
 
 - 用例位置：全部在 [tests/](./tests/)，一个文件一个主题。unit 层后缀 `*.test.ts`；contract 层后缀 `*.contract.test.ts`（对构建产物做契约断言，期望值取自配置与页面源码等独立真源，不从产物反推）。
 - 配置入口：[vitest.config.js](./vitest.config.js)（两层 project 划分、jsdom 环境、路径别名、覆盖率统计范围）；contract 层的产物服务接线在 [tests/helpers/](./tests/helpers/)。
-- 判据全文（用例落点、期望值写法、误红排查、踩坑记录）：读 [.claude/skills/testing/SKILL.md](./.claude/skills/testing/SKILL.md)。
+- 判据全文（用例落点、期望值写法、误红排查、踩坑记录）：读 [.agents/skills/testing/SKILL.md](./.agents/skills/testing/SKILL.md)。
 
 ### 红线
 
@@ -249,7 +286,7 @@ SEO/GEO 各维度**规范与配套 skill 统一来源于规范仓库 [opensource
 
 ## 7. Lint / 格式检查
 
-提交前**必须**通过 ESLint 和 StyleLint。Agent 完成代码改动后，主动跑一次 lint，有错先修。
+提交前必须通过 ESLint。StyleLint 现状：`stylelint` 及其配置所需包（stylelint-config-standard 系、stylelint-scss、stylelint-order）都不在依赖清单，`pnpm lint:style` 当前跑不起来，暂不作为提交门禁；补装依赖后即可恢复为提交前检查项。Agent 完成代码改动后，主动跑一次 `pnpm lint`，有错先修。
 
 ### 命令
 
@@ -257,13 +294,13 @@ SEO/GEO 各维度**规范与配套 skill 统一来源于规范仓库 [opensource
 |------|---------|--------|
 | `pnpm lint` | `app/.vitepress/src/**/*.{js,ts,vue,jsx,tsx}` 的 ESLint | 改动 TS/Vue/JS 文件后 |
 | `pnpm fix` | 同上，自动修复 | lint 报错后第一选择 |
-| `pnpm lint:style` | `app/.vitepress/**/*.(vue\|scss)` 的 StyleLint，自动修复 | 改动样式后 |
+| `pnpm lint:style` | `app/.vitepress/**/*.(vue\|scss)` 的 StyleLint，自动修复。现状：`stylelint` 不在依赖清单里，命令暂时跑不起来（装好依赖后即可用） | 改动样式后 |
 | `pnpm lint:components` | `opendesign/**/*` 的 ESLint | 改动本地 OpenDesign 组件库时 |
 
 ### 配置入口
 
 - **ESLint**：[eslint.config.js](./eslint.config.js)（flat config，主配置）+ [.eslintrc.js](./.eslintrc.js)（兼容）
-- **StyleLint**：项目根目录（无独立配置文件时使用包默认）
+- **StyleLint**：配置在 [app/stylelint.config.js](./app/stylelint.config.js)（在 git）
 - **Prettier**：[.prettierrc.js](./.prettierrc.js)
 - **TypeScript 严格模式**：[tsconfig.json](./tsconfig.json) 已开 `strict: true`，禁止降级
 
@@ -295,30 +332,36 @@ SEO/GEO 各维度**规范与配套 skill 统一来源于规范仓库 [opensource
 pnpm lint-staged
 ```
 
-> **Agent 注意**：在 hook 启用前，**改完代码后必须主动跑 `pnpm lint && pnpm lint:style`**，并报告结果。不要假设 husky 会兜底。
+> **Agent 注意**：在 hook 启用前，**改完代码后必须主动跑 `pnpm lint`**，并报告结果（`lint:style` 现状见命令表）。不要假设 husky 会兜底。
 
 ### CI / 提交流程检查清单
 
-- [ ] `pnpm lint` 无 error（warn 评估后决定是否修）
-- [ ] `pnpm lint:style` 无 error
+- [ ] `pnpm lint` 无 error（warn 评估后决定是否修；`lint:style` 现状见命令表）
 - [ ] `pnpm test:unit` 跑过且新失败均已确认非本次改动引入（存量失败如实记录）；改到页面/导航/构建面或交付前，跑 `pnpm test:contract`（或全量 `pnpm test`）
 - [ ] `pnpm build` 构建无报错
 - [ ] zh / en 双语页面均已验证（涉及 i18n 时）
 - [ ] 无 `console.log` / `debugger` 残留
-- [ ] commit 信息符合 `type(scope): 描述` 格式
+- [ ] commit 信息过纪律技能 `version-control-discipline` 判据（格式与正确性，恢复方式见第 3 节）
 
 ---
 
-## 8. Git 规范摘要
+## 8. 分支与环境
 
-- Commit：`type(scope): 描述`（支持中文），type ∈ `feat|fix|refactor|style|docs|test|chore|perf|revert`
-- 禁止 `git push --force`、禁止直推 `master`、禁止提交 `console.log`/`debugger`/构建产物/敏感信息
-- 详见 [rules/git.md](./rules/git.md)
+- **交付分支**：默认分支 `master`，也是 PR 的目标分支。功能分支从 `master` 切出、改完提 PR 合回 `master`；分支命名细则见 [rules/git.md](rules/git.md)「分支策略」，fork 与贡献流程见 README「参与贡献」。
+- **包管理器**：**pnpm**（锁文件 `pnpm-lock.yaml`，`.npmrc` 默认指向 npmmirror 镜像）。装依赖与跑命令统一用 pnpm；`npm install` / `yarn` 会另成一套依赖状态，与锁文件脱钩。
+- **提交钩子**：`.husky/pre-commit` 的 `pnpm lint-staged` 当前是注释状态（见第 7 节），提交时不会自动 lint；启用前改完代码须主动跑 `pnpm lint`（`lint:style` 现状见第 7 节命令表）。
+- **首次安装**：`pnpm install` 的 postinstall 会自动同步 SEO/GEO 规范并恢复外部技能，两者失败都只提示、不阻塞安装（规范同步的跳过机制见第 4 节环境变量）；技能恢复失败时联网后手动跑一次 `pnpm skills:install` 补齐（见第 3 节）。
 
 ---
 
-## 9. Memory 与 Agent 协作约定
+## 9. Git 规范
+
+提交信息格式（type 枚举 11 种、中文摘要）、提交正确性与高危命令红线的判据单源在纪律技能 `version-control-discipline`（见第 0 节触发表、第 3 节恢复方式）；本仓分支模型、scope 取值、MR 模板与合并提交形态见 [rules/git.md](rules/git.md)，其中另有本仓特有禁止事项（构建产物、环境变量文件等不入库）。
+
+---
+
+## 10. Memory 与 Agent 协作约定
 
 - 项目级 memory：本文件 + `rules/*` + `docs/*`
-- 用户级 memory：见 `~/.claude/projects/.../memory/MEMORY.md`
+- 用户级 memory：本机 agent 工具的用户级目录，不在仓内
 - 评审/PR 评论/贡献统计相关查询，**先过滤 `openeuler-ci-bot` 等机器人账号**（已记录在用户 memory）

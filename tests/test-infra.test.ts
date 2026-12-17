@@ -105,7 +105,7 @@ describe('静默绿防线 — 各层测试面存在', () => {
 });
 
 describe('文档引用守卫 — AGENTS.md 引用的测试技能文件存在', () => {
-  it('.claude/skills/testing/SKILL.md 物理存在（AGENTS.md 测试节指向的判据全文载体）', () => {
-    expect(existsSync(join(ROOT, '.claude/skills/testing/SKILL.md'))).toBe(true);
+  it('.agents/skills/testing/SKILL.md 物理存在（AGENTS.md 测试节指向的判据全文载体）', () => {
+    expect(existsSync(join(ROOT, '.agents/skills/testing/SKILL.md'))).toBe(true);
   });
 });

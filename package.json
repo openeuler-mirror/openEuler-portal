@@ -4,7 +4,6 @@
   "description": "",
   "type": "module",
   "scripts": {
-    "predev": "node scripts/sync-opendesign-skills.js",
     "dev": "vitepress dev app",
     "build": "node scripts/gen-footer.cjs && node scripts/gen-nav.cjs && node scripts/change-robots-txt-domain.js && node scripts/check-git-shallow.js && vitepress build app && node scripts/generate-llms-txt.js",
     "dev:edit": "VITE_EDIT_MODE=true vitepress dev app",
@@ -15,12 +14,12 @@
     "lint:components": "eslint \"opendesign/**/*.{js,ts,vue,jsx,tsx}\"",
     "gen:token": "opensig-scripts gen:token --config ./app/.vitepress/src-new/tokens/token.config.ts",
     "prepare": "husky install",
-    "postinstall": "pnpm skills:sync && pnpm geo-specs:sync",
+    "postinstall": "pnpm skills:install || echo \"[skills] 技能恢复失败（网络不可达？），联网后手动执行 pnpm skills:install\"; pnpm geo-specs:sync",
     "lint:style": "stylelint \"app/.vitepress/**/*.(vue|scss)\" --fix",
     "test": "pnpm build && vitest run",
     "test:unit": "vitest run --project unit",
     "test:contract": "pnpm build && vitest run --project contract",
-    "skills:sync": "node scripts/sync-opendesign-skills.js",
+    "skills:install": "npx -y skills@latest experimental_install",
     "geo-specs:sync": "node scripts/sync-seo-geo-specs.mjs"
   },
   "keywords": [],

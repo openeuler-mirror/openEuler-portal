@@ -137,7 +137,7 @@ AGENTS.md 与配置中「可以用代码断言」的事实已由 `tests/test-inf
 | 测试文件只落 `tests/`（含 contract 后缀） | 落点契约被破坏 |
 | unit 层测试面存在（≥ 1） | unit 层被整体清零 |
 | contract 层测试面存在（≥ 1） | contract 层被清零且全量入口静默绿 |
-| `.claude/skills/testing/SKILL.md` 存在 | 本文件被删/被移，AGENTS.md 指引落空 |
+| `.agents/skills/testing/SKILL.md` 存在 | 本文件被删/被移，AGENTS.md 指引落空 |
 
 改跑法（换 runner、改命令值、调整分层）时：同步改 AGENTS.md 常用命令表、本文件与 `test-infra.test.ts` 对应断言，三处一次对齐。
 

@@ -124,27 +124,22 @@ app/.vitepress/.temp
 app/.vitepress/dist
 .geo/last-modified.json
 
-# Claude Code 本地个性化设置（settings.json 是团队共享，提交；settings.local.json 是本地覆盖，忽略）
-# 三段式：只忽略 .claude 的子项（父目录不整目录排除，否则 ! 例外永远无法生效），
-# 逐项放行团队共享内容（settings.json 与项目自有技能）；其余本地文件仍被忽略。
-.claude/*
-!.claude/settings.json
-!.claude/skills/
+# AI agent skills 目录：skills CLI（pnpm skills:install）装的第三方技能是本地缓存，只跟踪自建技能（下方反选白名单）。
+# 详见 AGENTS.md 第 3 节「Skills 来源」。
+.*/skills/
+.agents/*
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/anchor-link-fix/
+!.agents/skills/content-data-lint/
+!.agents/skills/frontmatter-data-extractor/
+!.agents/skills/meta-tags-optimizer/
+!.agents/skills/schema-markup-generator/
+!.agents/skills/testing/
+!.agents/skills/vue-best-practices/
 
-# skills CLI 残留（如有人误用 pnpx skills add 时会生成）
-.agents/
-
-# .claude/skills/ —
-#   - opendesign-*（4 个）  : 由 scripts/sync-opendesign-skills.js 从 atomgit 自动恢复（pnpm install / dev 触发），不提交
-#   - 项目自有 7 个        : 入 git，直接维护（在上方白名单里的目录正常 git add 即可，无需 -f）
-.claude/skills/*/
-!.claude/skills/meta-tags-optimizer/
-!.claude/skills/schema-markup-generator/
-!.claude/skills/vue-best-practices/
-!.claude/skills/frontmatter-data-extractor/
-!.claude/skills/anchor-link-fix/
-!.claude/skills/content-data-lint/
-!.claude/skills/testing/
+# Claude Code 已退役（团队不再使用，.claude 目录不再有 git 跟踪内容；本地残留文件一律忽略）
+.claude/
 
 # CodeGraph MCP server artifacts (local tool, not business code)
 .codegraph/
