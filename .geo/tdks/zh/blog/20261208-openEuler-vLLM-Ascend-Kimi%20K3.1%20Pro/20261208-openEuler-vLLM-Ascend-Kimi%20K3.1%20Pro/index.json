@@ -1,0 +1,1 @@
+{"title":"操作指南 | 基于 openEuler 和 vLLM Ascend，教你快速上手 Kimi K3.1 Pro | openEuler博客","description":"本指南将采用 vLLM Ascend 的容器镜像启动方式，在 2 台昇腾 Atlas 800 A3 (64G × 16) 节点上运行 Kimi K3.1 Pro。","keywords":"openEuler,vLLM Ascend,Kimi K3.1 Pro,昇腾,大模型推理,容器镜像"}

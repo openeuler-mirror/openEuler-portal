@@ -11,8 +11,6 @@ summary: 本指南将采用 vLLM Ascend 的容器镜像启动方式，在 **2 �
 ---
 
 
-# 操作指南 | 基于 openEuler 和 vLLM Ascend，教你快速上手 DeepSeek V4.1 Flash
-
 10月24日，月之暗面（Moonshot AI）正式发布并开源 Kimi K3.1 Pro。Kimi K3.1 Pro 为 3 万亿级参数的 MoE 模型，总参数量达 2.8T，每 token 仅激活约 104B 参数，基于 KDA 混合线性注意力机制（Kimi Delta Attention）与注意力残差技术构建，原生支持图文一体化理解，无需外挂视觉模块，并支持 100 万 token 超长上下文。它在 Kimi K3 基座上经覆盖数百个领域的大规模强化学习后训练，综合基准能力达到或接近最强闭源模型水平——在 Terminal-Bench 4.0 上得分 65.7%，超过 GPT-6 Astra（58.2%），与 Claude Opus 5.5（66.4%）仅微弱差距，覆盖编程、3D 创作、金融研究、长程智能体等场景。
 
 ![alt text](images/1.png)
