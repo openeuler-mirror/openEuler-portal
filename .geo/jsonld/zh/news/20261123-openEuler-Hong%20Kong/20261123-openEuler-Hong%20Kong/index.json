@@ -1,0 +1,55 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    "headline": "openEuler 香港用户组走进香港科技大学，共话 AI 时代技术创新",
+    "description": "本次活动以\"AI 时代的 openEuler\"为核心主题，汇聚行业专家、高校学者、生态伙伴及 openEuler 香港用户组成员代表，围绕开源操作系统技术发展、AI Agent 治理、AI for Science 应用及 Agent Skills 等方向展开深入交流。",
+    "url": "https://www.openeuler.org/zh/news/20261123-openEuler-Hong%20Kong/20261123-openEuler-Hong%20Kong.html",
+    "datePublished": "2026-11-23",
+    "inLanguage": "zh-CN",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "openEuler"
+      }
+    ],
+    "publisher": {
+      "@type": "Organization",
+      "name": "openEuler社区",
+      "url": "https://www.openeuler.org/zh/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.openeuler.org/favicon.ico"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.openeuler.org/zh/news/20261123-openEuler-Hong%20Kong/20261123-openEuler-Hong%20Kong.html"
+    },
+    "image": "https://www.openeuler.org/img/news/20261123-openEuler-Hong Kong/banner.jpg"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "openEuler社区",
+        "item": "https://www.openeuler.org/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "新闻",
+        "item": "https://www.openeuler.org/zh/interaction/news-list/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "openEuler 香港用户组走进香港科技大学，共话 AI 时代技术创新",
+        "item": "https://www.openeuler.org/zh/news/20261123-openEuler-Hong%20Kong/20261123-openEuler-Hong%20Kong.html"
+      }
+    ]
+  }
+]

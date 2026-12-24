@@ -1,0 +1,29 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "SkillHub ：让社区的优质skill，被贡献、发布、复用",
+    "description": "SkillHub 为 openEuler 社区的 Skill 提供检索、分发与安全检测能力，把优质 Skill 送进社区：贡献、发布、复用。",
+    "url": "https://www.openeuler.org/zh/blog/20261027-openEuler%20SkillHub/20261027-openEuler%20SkillHub.html",
+    "datePublished": "2026-10-27",
+    "inLanguage": "zh-CN",
+    "author": {
+      "@type": "Person",
+      "name": "openEuler"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "openEuler社区",
+      "url": "https://www.openeuler.org/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.openeuler.org/favicon.ico"
+      }
+    },
+    "about": {
+      "@type": "Thing",
+      "name": "SkillHub",
+      "description": "openEuler社区Skill的贡献、发布与复用通道"
+    }
+  }
+]
