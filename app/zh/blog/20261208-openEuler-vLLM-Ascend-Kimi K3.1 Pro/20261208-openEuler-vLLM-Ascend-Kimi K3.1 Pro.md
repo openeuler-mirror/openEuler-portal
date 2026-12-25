@@ -7,7 +7,7 @@ tags:
     - vLLM Ascend
 archives: 2026-12-08
 author:  openEuler
-summary: 本指南将采用 vLLM Ascend 的容器镜像启动方式，在 **2 台昇腾 Atlas 800 A3 (64G × 16) 节点** 上运行 Kimi K3.1 Pro。
+summary: 本指南将采用 vLLM Ascend 的容器镜像启动方式，在 2 台昇腾 Atlas 800 A3 (64G × 16) 节点git push origin HEAD:master 上运行 Kimi K3.1 Pro。
 ---
 
 
