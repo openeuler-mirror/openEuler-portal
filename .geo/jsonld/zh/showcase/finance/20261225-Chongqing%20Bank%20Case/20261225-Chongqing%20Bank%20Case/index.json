@@ -1,0 +1,96 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "重庆银行 | 用户案例 | openEuler社区",
+    "description": "重庆银行容器云平台切换到基于 openEuler 不可变 OS 技术 KubeOS 打造的灵雀云 AlaudaOS 底座后，核心业务场景性能提升约 20%，系统底噪更低、多核效率更高，并通过声明式 CR 升级实现业务无感的 OS 运维。",
+    "url": "https://www.openeuler.org/zh/showcase/finance/20261225-Chongqing%20Bank%20Case/20261225-Chongqing%20Bank%20Case.html",
+    "inLanguage": "zh",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "openEuler社区",
+      "url": "https://www.openeuler.org"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://www.openeuler.org/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "用户案例",
+          "item": "https://www.openeuler.org/zh/showcase/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "金融",
+          "item": "https://www.openeuler.org/zh/showcase/finance/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "重庆银行",
+          "item": "https://www.openeuler.org/zh/showcase/finance/20261225-Chongqing%20Bank%20Case/20261225-Chongqing%20Bank%20Case.html"
+        }
+      ]
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "重庆银行基于 openEuler KubeOS 的 AlaudaOS 容器云底座升级实践",
+    "description": "重庆银行容器云平台切换到基于 openEuler 不可变 OS 技术 KubeOS 打造的灵雀云 AlaudaOS 底座后，核心业务场景性能提升约 20%，系统底噪更低、多核效率更高，并通过声明式 CR 升级实现业务无感的 OS 运维。",
+    "url": "https://www.openeuler.org/zh/showcase/finance/20261225-Chongqing%20Bank%20Case/20261225-Chongqing%20Bank%20Case.html",
+    "inLanguage": "zh",
+    "articleSection": "金融行业案例",
+    "publisher": {
+      "@type": "Organization",
+      "name": "openEuler社区",
+      "url": "https://www.openeuler.org",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.openeuler.org/favicon.ico"
+      }
+    },
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "openEuler",
+        "description": "openEuler 是一个开源的 Linux 发行版操作系统，其社区提供 KubeOS 不可变 OS 技术"
+      },
+      {
+        "@type": "Thing",
+        "name": "KubeOS 不可变操作系统",
+        "description": "openEuler 社区的不可变 OS 技术：根分区只读、persist 分区 overlay、无包管理器，A/B 双分区 + ext4 实现升级隔离与故障隔离；OS 升级通过声明式 CR 完成，支持金丝雀灰度、时间窗、并发控制与逐台验证"
+      },
+      {
+        "@type": "Thing",
+        "name": "AlaudaOS 容器云底座",
+        "description": "灵雀云基于 openEuler KubeOS 打造的不可变 OS，系统镜像构建期固定，支持 X86/ARM 双架构，安全合规内建，作为灵雀云 ACP 容器云平台的集成分发组件统一安装、升级与运维"
+      }
+    ],
+    "mentions": [
+      {
+        "@type": "Organization",
+        "name": "重庆银行",
+        "description": "全国首家万亿“A+H”上市城商行，通过试点集群验证 AlaudaOS 底座升级"
+      },
+      {
+        "@type": "Organization",
+        "name": "灵雀云",
+        "description": "提供“容器平台+ OS”一体化 7×24 运维支持，OS 层适配由灵雀云联合 OS 团队承担"
+      }
+    ],
+    "articleBody": "随着金融信创与数字化转型深入推进，重庆银行基础设施需向云原生异构算力平台演进。行内存量集群采用标准服务器操作系统承载生产，存在内核小版本过多、软件包冗余、攻击面扩大、运维体系复杂等困境；同时标准 OS 在容器云场景组件冗余臃肿，K8s 与 OS 管理割裂导致运维成本上升、集群升级与回滚困难。灵雀云 AlaudaOS 基于 openEuler 社区不可变 OS 技术（KubeOS）打造，系统镜像构建期固定，支持 X86/ARM 双架构，安全合规内建，切换后核心场景性能提升约 20%，并作为灵雀云 ACP 容器云平台的集成分发组件，安装、升级、运维全部通过 ACP 统一完成。技术要点包括：不可变 OS 架构（根分区只读 + persist 分区 overlay + 无包管理器，A/B 双分区 + ext4）机制性消除配置漂移，把可靠性做进架构而非依赖流程兜底；K8s 原生 OS 运维（OS 升级即声明式 CR，金丝雀灰度、时间窗、并发控制、逐台验证与银行变更单一一对应）。客户价值：OS 升级全流程与行内变更单流程一一对应（审批—灰度—验证—回退），升级期间业务无感、失败一次重启即回滚；灵雀云提供“容器平台+ OS”一体化 7×24 运维支持，openEuler 社区提供源码与技术支持、商业 OSV 提供二进制与商业支持，形成“社区+商业”双轨保障。面向 AI 时代，AlaudaOS 沿 openEuler 路线规划 AI 感知内核优化、异构算力支持、Agent 原生运行时与安全隔离等能力。",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.openeuler.org/zh/showcase/finance/20261225-Chongqing%20Bank%20Case/20261225-Chongqing%20Bank%20Case.html"
+    }
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "从模型\"定向限能\"说起：为什么软件供应链需要AI生产溯源？",
+    "description": "本文区分生产态与运行态，从定向限能和显式拒答事件出发，提出\"概率性生产—确定性验证—可追溯交付\"的双态框架，并以任务能力基线补充模型版本记录，以自动采集和对账抽查提高申报完整性，形成连接研发、交付与运行的 AI 生产溯源机制。",
+    "url": "https://www.openeuler.org/zh/blog/20261224-openEuler-AI/20261224-openEuler-AI.html",
+    "datePublished": "2026-12-24",
+    "inLanguage": "zh-CN",
+    "author": {
+      "@type": "Person",
+      "name": "openEuler"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "openEuler社区",
+      "url": "https://www.openeuler.org/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.openeuler.org/favicon.ico"
+      }
+    },
+    "keywords": [
+      "openEuler",
+      "软件供应链",
+      "AI生产溯源",
+      "生产态",
+      "运行态",
+      "能力基线"
+    ],
+    "articleSection": "技术博客",
+    "about": {
+      "@type": "Thing",
+      "name": "AI 生产溯源",
+      "description": "面向软件供应链的 AI 生产溯源机制：区分生产态与运行态，以概率性生产—确定性验证—可追溯交付的双态框架、任务能力基线、自动采集与对账抽查，连接研发、交付与运行"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.openeuler.org/zh/blog/20261224-openEuler-AI/20261224-openEuler-AI.html"
+    }
+  }
+]
