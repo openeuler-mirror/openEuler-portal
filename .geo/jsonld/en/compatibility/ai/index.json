@@ -1,0 +1,41 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": "https://www.openeuler.org/en/compatibility/ai/#webpage",
+    "url": "https://www.openeuler.org/en/compatibility/ai/",
+    "name": "AI Computing Zone",
+    "description": "Explore AI accelerator cards from multiple vendors on openEuler: driver certification, inference and training framework adaptation, model deployment plans, and scenario images.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": "https://www.openeuler.org/",
+      "url": "https://www.openeuler.org/",
+      "name": "openEuler"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.openeuler.org/en/compatibility/ai/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.openeuler.org/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Compatibility",
+          "item": "https://www.openeuler.org/en/compatibility/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI Computing Zone",
+          "item": "https://www.openeuler.org/en/compatibility/ai/"
+        }
+      ]
+    }
+  }
+]

@@ -8,7 +8,7 @@ title: 'Privacy Statement'
 
 <hr/>
 
-The OpenAtom Foundation (hereinafter referred to as "we," "us," or "foundation") understands the importance of your privacy and fully respects it. **<u> Please read this Privacy Statement (hereinafter referred to as "this Statement") carefully before you submit your personal data to us</u>**.  If you have any questions about how we process your personal data, please feel free to contact us.
+The OpenAtom International Foundation (hereinafter referred to as "we," "us," or "foundation") understands the importance of your privacy and fully respects it. **<u> Please read this Privacy Statement (hereinafter referred to as "this Statement") carefully before you submit your personal data to us</u>**.  If you have any questions about how we process your personal data, please feel free to contact us.
 
 **Version Change Notes**
 

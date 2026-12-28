@@ -24,7 +24,7 @@ import illustration from '@/assets/illustrations/contribution.png';
 
 # Welcome to OpenAtom openEuler!
 
-OpenAtom openEuler (openEuler for short) is an open source project incubated and operated by the OpenAtom Foundation.
+OpenAtom openEuler (openEuler for short) is an open source project incubated and operated by the OpenAtom International Foundation.
 
 openEuler is an open source operating system (OS) oriented to digital infrastructure that fits into any server, cloud computing, edge computing, and embedded deployment. This secure, stable, and easy-to-use open source OS is compatible with multiple computing architectures. openEuler suits operational technology (OT) applications and empowers the convergence of OT and information and communications technology (ICT).
 

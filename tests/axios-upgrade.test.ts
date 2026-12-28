@@ -4,6 +4,18 @@ import axios from 'axios';
 import setConfig from '../app/.vitepress/src-new/shared/axios/setConfig';
 import handleResponse from '../app/.vitepress/src-new/shared/axios/handleResponse';
 
+// vitest 5 起非顶层 vi.mock 判硬错误；上移到顶层，语义不变（仅 shared/axios/index 会消费这两个 mock）
+vi.mock('~@/i18n', () => ({
+  default: { global: { t: (k: string) => k } },
+}));
+vi.mock('@opensig/opendesign', () => ({
+  isBoolean: (v: any) => typeof v === 'boolean',
+  useLoading: () => ({ toggle: vi.fn() }),
+  useMessage: () => ({ show: vi.fn() }),
+  isNull: (v: any) => v === null,
+  isUndefined: (v: any) => v === undefined,
+}));
+
 describe('axios 1.20.0 版本验证', () => {
   it('installed version should be 1.20.0', () => {
     expect(axios.VERSION).toBe('1.20.0');
@@ -95,17 +107,6 @@ describe('handleResponse — still passes through response', () => {
 
 describe('axios instance — request/intactRequest exports', () => {
   it('intactRequest is AxiosStatic (axios itself with interceptors)', async () => {
-    vi.mock('~@/i18n', () => ({
-      default: { global: { t: (k: string) => k } },
-    }));
-    vi.mock('@opensig/opendesign', () => ({
-      isBoolean: (v: any) => typeof v === 'boolean',
-      useLoading: () => ({ toggle: vi.fn() }),
-      useMessage: () => ({ show: vi.fn() }),
-      isNull: (v: any) => v === null,
-      isUndefined: (v: any) => v === undefined,
-    }));
-
     const { intactRequest } = await import('../app/.vitepress/src-new/shared/axios/index');
     expect(typeof intactRequest).toBe('function');
     expect(typeof intactRequest.get).toBe('function');

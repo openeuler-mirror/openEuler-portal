@@ -169,8 +169,30 @@ watch(
   }
 );
 
+const TOUR_CLASSES = ['home-tour', 'change-tour', 'guide-tour'];
+const syncTourClass = () => {
+  if (typeof document === 'undefined') return;
+  document.body.classList.remove(...TOUR_CLASSES);
+  if (!open.value) return;
+
+  const tourClass = homeVisible.value
+    ? 'home-tour'
+    : newChangeVisible.value
+      ? 'change-tour'
+      : newGuideVisible.value
+        ? 'guide-tour'
+        : '';
+  if (tourClass) document.body.classList.add(tourClass);
+};
+
+watch([open, homeVisible, newChangeVisible, newGuideVisible], syncTourClass, {
+  immediate: true,
+  flush: 'post',
+});
+
 onUnmounted(() => {
   window.removeEventListener('wheel', handleStopWheel);
+  document.body.classList.remove(...TOUR_CLASSES);
 });
 </script>
 <template>
@@ -181,11 +203,6 @@ onUnmounted(() => {
     :close-on-press-escape="false"
     :mask="true"
     :content-style="{ '--el-tour-bg-color': arrowColor }"
-    :class="{
-      'home-tour': homeVisible,
-      'change-tour': newChangeVisible,
-      'guide-tour': newGuideVisible,
-    }"
   >
     <el-tour-step
       v-for="(item, index) in steps"

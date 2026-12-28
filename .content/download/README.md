@@ -2,7 +2,7 @@
 
 openEuler 下载页（`/zh/download/`、`/en/download/`）的静态配置数据源。按页面路径组织在 `.content/download/` 下，zh/en 拆分为 `zh.yaml` 与 `en.yaml`，图片就近存放在共用 `images/` 子目录，由 OPlusYamlContentVitePlugin 接入 Vite 资源管线输出带 hash 的真实 URL。
 
-> **注意**：download 页面还有 `download.ts`（COMMUNITY_LIST/archMap/SCENARIO_LIST/VERSION_LIST/anchorList）、`download-new.ts`（fileTree/mirrorList）、`download-commercial-release.ts`、`repo-size.ts` 等数据文件**未提取**到 yaml——因为它们包含 `import.meta.env` 运行时变量、`computed`/`i18n` 依赖，或是 API 数据副本，不符合静态配置的提取条件。仅 `get-os`、`get-resource`、`support-service` 三个纯静态配置板块被提取。
+> **注意**：download 页面还有 `download.ts`（COMMUNITY_LIST/archMap/SCENARIO_LIST/VERSION_LIST/anchorList）、`download-new.ts`（fileTree/mirrorList）、`repo-size.ts` 等数据文件**未提取**到 yaml——因为它们包含 `import.meta.env` 运行时变量、`computed`/`i18n` 依赖，或是 API 数据副本，不符合静态配置的提取条件。仅 `get-os`、`get-resource`、`support-service` 三个纯静态配置板块被提取。
 
 ## 文件说明
 

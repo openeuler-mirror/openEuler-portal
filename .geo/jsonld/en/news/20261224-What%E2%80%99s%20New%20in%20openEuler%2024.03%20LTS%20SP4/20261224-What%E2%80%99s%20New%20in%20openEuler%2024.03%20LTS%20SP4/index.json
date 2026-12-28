@@ -1,0 +1,55 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    "headline": "What’s New in openEuler 24.03 LTS SP4",
+    "description": "Inheriting native SuperPoD support from SP3, openEuler 24.03 LTS SP4 delivers a tailor-made solution for server, cloud, and AI scenarios while further enhancing system reliability and usability.",
+    "url": "https://www.openeuler.org/en/news/20261224-What%E2%80%99s%20New%20in%20openEuler%2024.03%20LTS%20SP4/20261224-What%E2%80%99s%20New%20in%20openEuler%2024.03%20LTS%20SP4.html",
+    "datePublished": "2026-12-24",
+    "inLanguage": "en-US",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "openEuler"
+      }
+    ],
+    "publisher": {
+      "@type": "Organization",
+      "name": "openEuler Community",
+      "url": "https://www.openeuler.org/en/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.openeuler.org/favicon.ico"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.openeuler.org/en/news/20261224-What%E2%80%99s%20New%20in%20openEuler%2024.03%20LTS%20SP4/20261224-What%E2%80%99s%20New%20in%20openEuler%2024.03%20LTS%20SP4.html"
+    },
+    "image": "https://www.openeuler.org/img/banners/20261224-What’s New in openEuler 24.03 LTS SP4.png"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "openEuler",
+        "item": "https://www.openeuler.org/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "News",
+        "item": "https://www.openeuler.org/en/interaction/news-list/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "What’s New in openEuler 24.03 LTS SP4",
+        "item": "https://www.openeuler.org/en/news/20261224-What%E2%80%99s%20New%20in%20openEuler%2024.03%20LTS%20SP4/20261224-What%E2%80%99s%20New%20in%20openEuler%2024.03%20LTS%20SP4.html"
+      }
+    ]
+  }
+]

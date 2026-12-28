@@ -462,9 +462,9 @@ export default {
               PATH: '/download/archive/',
             },
             {
-              NAME: 'Commercial Editions',
+              NAME: 'Derivatives',
               LABEL: '',
-              PATH: '/download/commercial-release/',
+              PATH: '/download/derivatives/',
             },
           ],
         },
@@ -492,7 +492,7 @@ export default {
   CODE: 'CODE',
   FOOTER: {
     ATOM_TEXT:
-      'openEuler is an open source project incubated and operated by the OpenAtom Foundation.',
+      'openEuler is an open source project incubated and operated by the OpenAtom International Foundation.',
     ATOM_PC: '/atom-pc.png',
     ATOM_MO: '/atom-mo.png',
     MAIL: 'contact@openeuler.io',

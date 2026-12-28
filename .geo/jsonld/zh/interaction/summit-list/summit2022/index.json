@@ -19,7 +19,7 @@
     "sponsor": [
       {
         "@type": "Organization",
-        "name": "开放原子开源基金会",
+        "name": "开放原子国际开源基金会",
         "url": "https://www.openatom.org"
       },
       {
@@ -62,7 +62,7 @@
       {
         "@type": "Person",
         "name": "孙文龙",
-        "jobTitle": "开放原子开源基金会理事长"
+        "jobTitle": "开放原子国际开源基金会理事长"
       },
       {
         "@type": "Person",

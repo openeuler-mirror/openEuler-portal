@@ -153,7 +153,7 @@ const scheduleList = [
         <div class="middle-bottom-context">
           <p class="title">指导单位</p>
           <p class="details">
-            中共湖南省委网络安全和信息化委员会办公室、湖南省工业和信息化厅、湖南省人民政府国有资产监督管理委员会、湖南湘江新区管委会、开放原子开源基金会
+            中共湖南省委网络安全和信息化委员会办公室、湖南省工业和信息化厅、湖南省人民政府国有资产监督管理委员会、湖南湘江新区管委会、开放原子国际开源基金会
           </p>
           <p class="title">支持单位</p>
           <p class="details">

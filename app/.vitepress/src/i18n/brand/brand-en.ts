@@ -6,9 +6,9 @@ export default {
   MAN: 'Male',
   WOMAN: 'Female',
   WORDS: [
-    'openEuler is an open source project incubated and operated by the OpenAtom Foundation. The OpenAtom Foundation reserves trademark rights of openEuler. Before using any openEuler trademarks on this page, please see the',
-    'OpenAtom Foundation Brand Use Guidelines.',
-    'Trademarks must be used in accordance with the guidelines with prior permission from the OpenAtom Foundation.',
+    'openEuler is an open source project incubated and operated by the OpenAtom International Foundation. The OpenAtom International Foundation reserves trademark rights of openEuler. Before using any openEuler trademarks on this page, please see the',
+    'OpenAtom International Foundation Brand Use Guidelines.',
+    'Trademarks must be used in accordance with the guidelines with prior permission from the OpenAtom International Foundation.',
     'To apply for use of openEuler trademarks, submit your application to',
     'trademarks@openeuler.sh',
     'by referring to',

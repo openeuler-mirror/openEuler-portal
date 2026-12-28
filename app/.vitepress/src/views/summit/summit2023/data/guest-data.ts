@@ -114,9 +114,9 @@ export default {
       {
         img: sunwenlong,
         name: '孙文龙',
-        position: ['开放原子开源基金会', '理事长'],
+        position: ['开放原子国际开源基金会', '理事长'],
         nameEn: 'Sun Wenlong',
-        positionEn: ['Chairperson', 'OpenAtom Foundation'],
+        positionEn: ['Chairperson', 'OpenAtom International Foundation'],
       },
       {
         img: lushouqun,
@@ -193,11 +193,11 @@ export default {
       {
         img: xiongwei,
         name: '熊伟',
-        position: ['openEuler技术委员会委员', '开放原子开源基金会TOC副主席'],
+        position: ['openEuler技术委员会委员', '开放原子国际开源基金会TOC副主席'],
         nameEn: 'Xiong Wei',
         positionEn: [
           'Vice Chairperson,Technical Oversight Committee',
-          'OpenAtom Foundation',
+          'OpenAtom International Foundation',
         ],
       },
       {

@@ -256,13 +256,130 @@ describe('plan.yaml — 结构校验', () => {
     expect(osConf!.location_en).toBe('Beijing, China');
   });
 
-  it('opensource 类别 December(month=12) 开放原子开源开发者大会 location_zh/en 不为 TBD', () => {
+  it('opensource 类别 November(month=11) 开放原子开源开发者大会 location_zh/en 不为 TBD', () => {
     const os = planData.find((c) => c.id === 'opensource')!;
-    const decEvents = os.events.filter((e) => e.month === 12);
-    const devConf = decEvents.find((e) => e.name_zh.includes('开放原子开源开发者大会'));
+    const novEvents = os.events.filter((e) => e.month === 11);
+    const devConf = novEvents.find((e) => e.name_zh.includes('开放原子开源开发者大会'));
     expect(devConf).toBeDefined();
     expect(devConf!.location_zh).toBe('中国 郑州');
     expect(devConf!.location_en).toBe('Zhengzhou, China');
+  });
+});
+
+describe('plan.yaml — 2026 活动刷新（issue #714）', () => {
+  it('opensource 类别 October(month=10) 新增第六届 RISC-V 中国峰会', () => {
+    const os = planData.find((c) => c.id === 'opensource')!;
+    const octEvents = os.events.filter((e) => e.month === 10);
+    const riscv = octEvents.find((e) => e.name_zh.includes('RISC-V'));
+    expect(riscv).toBeDefined();
+    expect(riscv!.name_zh).toBe('第六届 RISC-V 中国峰会');
+    expect(riscv!.name_en).toBe('6th RISC-V China Summit');
+    expect(riscv!.location_zh).toBe('中国 深圳');
+    expect(riscv!.location_en).toBe('Shenzhen, China');
+  });
+
+  it('opensource 类别 December(month=12) 已删除 GITEX Global', () => {
+    const os = planData.find((c) => c.id === 'opensource')!;
+    const gitex = os.events.find((e) => e.name_zh.includes('GITEX') || e.name_en.includes('GITEX'));
+    expect(gitex).toBeUndefined();
+  });
+
+  it('ecology 类别 November(month=11) 新增 鲲鹏昇腾开源技术高校行华北站', () => {
+    const eco = planData.find((c) => c.id === 'ecology')!;
+    const novEvents = eco.events.filter((e) => e.month === 11);
+    const kp = novEvents.find((e) => e.name_zh.includes('鲲鹏昇腾'));
+    expect(kp).toBeDefined();
+    expect(kp!.name_en).toBe('Kunpeng & Ascend Open Source Tech Campus Tour North China');
+    expect(kp!.location_zh).toBe('中国 北京');
+    expect(kp!.location_en).toBe('Beijing, China');
+  });
+
+  it('ecology 类别 November(month=11) 新增 SIGOPS ATC 2026', () => {
+    const eco = planData.find((c) => c.id === 'ecology')!;
+    const novEvents = eco.events.filter((e) => e.month === 11);
+    const sigops = novEvents.find((e) => e.name_zh.includes('SIGOPS'));
+    expect(sigops).toBeDefined();
+    expect(sigops!.name_en).toBe('SIGOPS ATC 2026');
+    expect(sigops!.location_zh).toBe('中国 香港');
+    expect(sigops!.location_en).toBe('Hong Kong, China');
+  });
+
+  it('ecology 类别已删除 CLK 2026', () => {
+    const eco = planData.find((c) => c.id === 'ecology')!;
+    const clk = eco.events.find((e) => e.name_zh.includes('CLK') || e.name_en.includes('CLK'));
+    expect(clk).toBeUndefined();
+  });
+
+  it('developer 类别 October(month=10) 新增 openEuler AI Agent 可靠性 & 软件工程 Meetup 西安站', () => {
+    const dev = planData.find((c) => c.id === 'developer')!;
+    const octEvents = dev.events.filter((e) => e.month === 10);
+    const xa = octEvents.find((e) => e.name_zh.includes('AI Agent') && e.name_zh.includes('西安'));
+    expect(xa).toBeDefined();
+    expect(xa!.name_en).toBe("openEuler AI Agent Reliability & Software Engineering Meetup Xi'an");
+    expect(xa!.location_zh).toBe('中国 西安');
+    expect(xa!.location_en).toBe("Xi'an, China");
+  });
+
+  it('developer 类别 November(month=11) 新增 openEuler 用户组 Meetup 香港站', () => {
+    const dev = planData.find((c) => c.id === 'developer')!;
+    const novEvents = dev.events.filter((e) => e.month === 11);
+    const hk = novEvents.find((e) => e.name_zh.includes('用户组') && e.name_zh.includes('香港'));
+    expect(hk).toBeDefined();
+    expect(hk!.name_en).toBe('openEuler User Group Meetup Hong Kong');
+    expect(hk!.location_zh).toBe('中国 香港');
+    expect(hk!.location_en).toBe('Hong Kong, China');
+  });
+
+  it('developer 类别 November(month=11) 新增 openEuler 云原生开源中间件 Meetup 天津站', () => {
+    const dev = planData.find((c) => c.id === 'developer')!;
+    const novEvents = dev.events.filter((e) => e.month === 11);
+    const tj = novEvents.find((e) => e.name_zh.includes('天津'));
+    expect(tj).toBeDefined();
+    expect(tj!.name_en).toBe('openEuler Cloud Native Middleware Meetup Tianjin');
+    expect(tj!.location_zh).toBe('中国 天津');
+    expect(tj!.location_en).toBe('Tianjin, China');
+  });
+});
+
+describe('events.yaml — 新增西安站 / 香港站条目（issue #714）', () => {
+  it('存在 openEuler AI Agent 可靠性 & 软件工程 Meetup 西安站 条目', () => {
+    const ev = eventsData.find((e) => e.title_zh.includes('AI Agent') && e.title_zh.includes('西安'));
+    expect(ev).toBeDefined();
+    expect(ev!.title_en).toBe("openEuler AI Agent Reliability & Software Engineering Meetup Xi'an");
+    expect(ev!.start_date).toBe('2026-10-31 13:30');
+    expect(ev!.end_date).toBe('2026-10-31 17:35');
+    expect(ev!.city_zh).toBe('西安市');
+    expect(ev!.city_en).toBe("Xi'an");
+    expect(ev!.status).toBe('ended');
+    expect(ev!.format).toBe('offline');
+    expect(ev!.series).toBe('meetup');
+    expect(ev!.agenda_image).toBe('./images/detail-261031.png');
+  });
+
+  it('存在 openEuler 用户组 Meetup 香港站 条目', () => {
+    const ev = eventsData.find((e) => e.title_zh.includes('用户组') && e.title_zh.includes('香港'));
+    expect(ev).toBeDefined();
+    expect(ev!.title_en).toBe('openEuler User Group Meetup Hong Kong');
+    expect(ev!.start_date).toBe('2026-11-17 14:00');
+    expect(ev!.end_date).toBe('2026-11-17 18:00');
+    expect(ev!.city_zh).toBe('香港');
+    expect(ev!.city_en).toBe('Hong Kong');
+    expect(ev!.status).toBe('ended');
+    expect(ev!.format).toBe('offline');
+    expect(ev!.series).toBe('meetup');
+    expect(ev!.agenda_image).toBe('./images/detail-261117.png');
+  });
+
+  it('新增条目的 poster_image 资产文件存在', () => {
+    const ASSETS_DIR = path.join(PROJECT_ROOT, 'app/.vitepress/src-new/assets');
+    const refs = [
+      '~@/assets/category/user-group/city/xian.jpg',
+      '~@/assets/category/user-group/city/xianggang.jpg',
+    ];
+    for (const ref of refs) {
+      const rel = ref.replace(/^~@\/assets\//, '');
+      expect(fs.existsSync(path.join(ASSETS_DIR, rel)), `缺失 poster_image 资产: ${ref}`).toBe(true);
+    }
   });
 });
 

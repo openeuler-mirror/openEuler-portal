@@ -3,7 +3,7 @@ export default {
   talentCertificationTitle: '人才认证',
   talentCertificationBtn: '查看详情',
   talentCertificationIntro:
-    '为了规范openEuler人才认证管理，自2024年8月起，openEuler人才认证运作组织由openEuler Talent-and-Service SIG变更为开放原子开源基金会&openEuler社区教育工作组，具体认证内容已全部迁移至开放原子开源基金会官网。',
+    '为了规范openEuler人才认证管理，自2024年8月起，openEuler人才认证运作组织由openEuler Talent-and-Service SIG变更为开放原子国际开源基金会&openEuler社区教育工作组，具体认证内容已全部迁移至开放原子国际开源基金会官网。',
   talentCertificationIntroLink:
     'https://openatom.org/certification/detail/kaWxkN',
   talentdemandTitle: '人才需求',

@@ -291,7 +291,7 @@ const summitData: any = {
                 time: '9:40 - 9:45',
                 desc: '基金会领导致辞',
                 name: ['孙文龙'],
-                post: ['开放原子开源基金会理事长'],
+                post: ['开放原子国际开源基金会理事长'],
               },
               {
                 time: '9:45 - 9:50',
@@ -370,7 +370,7 @@ const summitData: any = {
                     time: '14:00 - 14:10',
                     desc: '欧拉社区领导致辞',
                     name: ['冯冠霖'],
-                    post: ['开放原子开源基金会秘书长'],
+                    post: ['开放原子国际开源基金会秘书长'],
                     detail: '',
                   },
                   {
@@ -385,7 +385,7 @@ const summitData: any = {
                     desc: '强强联合，共筑开源产业根基',
                     name: ['熊伟'],
                     post: [
-                      'openEuler社区技术委员会委员、开放原子开源基金会TOC委员',
+                      'openEuler社区技术委员会委员、开放原子国际开源基金会TOC委员',
                     ],
                     detail: '',
                   },
@@ -564,7 +564,7 @@ const summitData: any = {
                     time: '14:00 - 14:05',
                     desc: '欧拉社区领导致辞',
                     name: ['冯冠霖'],
-                    post: ['开放原子开源基金会秘书长'],
+                    post: ['开放原子国际开源基金会秘书长'],
                     detail: '',
                   },
                   {
@@ -666,7 +666,7 @@ const summitData: any = {
                     time: '14:00 - 14:05',
                     desc: '欧拉社区领导致辞',
                     name: ['熊伟'],
-                    post: ['开放原子开源基金会TOC委员'],
+                    post: ['开放原子国际开源基金会TOC委员'],
                     detail: '',
                   },
                   {
@@ -729,13 +729,13 @@ const summitData: any = {
                 time: '09:30 - 09:35',
                 desc: '基金会领导致辞',
                 name: ['冯冠霖'],
-                post: ['开放原子开源基金会秘书长'],
+                post: ['开放原子国际开源基金会秘书长'],
               },
               {
                 time: '09:35 - 09:45',
                 desc: 'openEuler项目群成立暨 新一届openEuler委员会亮相',
                 name: ['孙文龙', '邱成锋'],
-                post: ['开放原子开源基金会理事长', 'openEuler社区秘书长'],
+                post: ['开放原子国际开源基金会理事长', 'openEuler社区秘书长'],
               },
               {
                 time: '09:45 - 09:55',
@@ -747,7 +747,7 @@ const summitData: any = {
                 time: '09:55 - 10:10',
                 desc: '纵深创新 走向世界 openEuler技术发展前瞻',
                 name: ['熊伟'],
-                post: ['openEuler技术委员会委员、开放原子开源基金会TOC委员'],
+                post: ['openEuler技术委员会委员、开放原子国际开源基金会TOC委员'],
               },
               {
                 time: '10:10 - 10:30',
@@ -1474,7 +1474,7 @@ const summitData: any = {
         {
           img: sunwenlong01,
           name: '孙文龙',
-          position: ['开放原子开源基金会', '理事长'],
+          position: ['开放原子国际开源基金会', '理事长'],
         },
         {
           img: gaotongqing,
@@ -1579,12 +1579,12 @@ const summitData: any = {
         {
           img: sunwenlong,
           name: '孙文龙',
-          position: ['开放原子开源基金会', '理事长'],
+          position: ['开放原子国际开源基金会', '理事长'],
         },
         {
           img: fengguanlin,
           name: '冯冠霖',
-          position: ['开放原子开源基金会', '秘书长'],
+          position: ['开放原子国际开源基金会', '秘书长'],
         },
         {
           img: jiangdayong,
@@ -1679,7 +1679,7 @@ const summitData: any = {
         {
           img: xiongwei,
           name: '熊伟',
-          position: ['openEuler技术委员会委员', '开放原子开源基金会TOC委员'],
+          position: ['openEuler技术委员会委员', '开放原子国际开源基金会TOC委员'],
         },
         {
           img: wufengguang,

@@ -13,7 +13,7 @@
     },
     "publisher": {
       "@type": "Organization",
-      "name": "OpenAtom Foundation",
+      "name": "OpenAtom International Foundation",
       "url": "https://www.openeuler.org"
     },
     "about": {
@@ -64,7 +64,7 @@
         "name": "How does openEuler protect personal data and privacy?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The OpenAtom Foundation strictly complies with national laws and regulations, incorporates legal compliance into business design and processes, and uses industry-leading security technologies to ensure data security. openEuler is committed to safeguarding the privacy rights of every user."
+          "text": "The OpenAtom International Foundation strictly complies with national laws and regulations, incorporates legal compliance into business design and processes, and uses industry-leading security technologies to ensure data security. openEuler is committed to safeguarding the privacy rights of every user."
         }
       }
     ]

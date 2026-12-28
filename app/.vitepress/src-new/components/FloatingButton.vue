@@ -101,7 +101,7 @@ const tipsObj: TitleItemT = {
   '/zh/': TITLES2[0],
   // 【下载板块】：社区发行版/商业发行版/软件中心/镜像仓列表
   '/download/': TITLES2[1],
-  '/download/commercial-release/': TITLES2[1],
+  '/download/derivatives/': TITLES2[1],
   '/mirror/list/': TITLES2[1],
   // 【学习板块】：课程中心/高校/人才培养/开源实习
   '/learn/mooc/': TITLES2[2],

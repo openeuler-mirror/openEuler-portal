@@ -4,7 +4,7 @@
 # info / friendshipLink / footerLogo / qrcode 为纯静态数据，组件导入后直接传给 OFooter；
 # quickNav / footerOption / footer_bg_img 含变量（__ENV:VITE_XXX__ 环境变量占位符、{year} 年份、屏宽切换），组件内做一轮替换后传用。
 #
-# info: 开放原子基金会介绍（页脚顶部）
+# info: 开放原子国际开源基金会介绍（页脚顶部）
 #   title: 介绍文案
 #   logo: 基金会 logo
 #   href: 基金会链接
@@ -39,8 +39,8 @@
 #   mb: 移动端背景图
 
 info:
-  title: 'openEuler是由开放原子开源基金会孵化的全场景开源操作系统项目，面向数字基础设施四大核心场景（服务器、云计算、边缘计算、嵌入式），全面支持ARM、x86、RISC-V、LoongArch、PowerPC、SW-64等多样性计算架构'
-  logo: ./images/atom-logo.png
+  title: 'openEuler是由开放原子国际开源基金会孵化的全场景开源操作系统项目，面向数字基础设施四大核心场景（服务器、云计算、边缘计算、嵌入式），全面支持ARM、x86、RISC-V、LoongArch、PowerPC、SW-64等多样性计算架构'
+  logo: ./images/atom-logo.svg
   href: 'https://openatom.cn'
 
 quickNav:
@@ -71,7 +71,7 @@ quickNav:
       - title: 最新社区发行版
         href: /zh/download/
       - title: 商业发行版
-        href: /zh/download/commercial-release/
+        href: /zh/download/derivatives/
       - title: 软件中心
         href: __ENV:VITE_SERVICE_SOFTWARE_URL__/zh
   - title: 支持与服务

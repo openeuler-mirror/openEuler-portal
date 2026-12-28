@@ -1,0 +1,73 @@
+{
+  "skills": {
+    "opendesign-application": {
+      "commit": "84845c2b900cb78c397610cbfa6b9eb1f016a43b",
+      "computedHash": "90efc544c5871e39a5101658a54311ec525935b33e3727a40945a11a17323245",
+      "skillPath": "skills/opendesign-application/SKILL.md",
+      "source": "https://atomgit.com/openeuler/opendesign-skills.git",
+      "sourceType": "git",
+      "sourceUrl": "https://atomgit.com/openeuler/opendesign-skills.git"
+    },
+    "opendesign-components": {
+      "commit": "84845c2b900cb78c397610cbfa6b9eb1f016a43b",
+      "computedHash": "bca3162f5575ccc66c6a11e9705513652e661c32f637849b6807c32672edb1ef",
+      "skillPath": "skills/opendesign-components/SKILL.md",
+      "source": "https://atomgit.com/openeuler/opendesign-skills.git",
+      "sourceType": "git",
+      "sourceUrl": "https://atomgit.com/openeuler/opendesign-skills.git"
+    },
+    "opendesign-scripts": {
+      "commit": "84845c2b900cb78c397610cbfa6b9eb1f016a43b",
+      "computedHash": "dfcfc05ba491141742e92b47a163c7c8d24ea133ffa2f0e6cc293fbdb3071245",
+      "skillPath": "skills/opendesign-scripts/SKILL.md",
+      "source": "https://atomgit.com/openeuler/opendesign-skills.git",
+      "sourceType": "git",
+      "sourceUrl": "https://atomgit.com/openeuler/opendesign-skills.git"
+    },
+    "opendesign-tokens": {
+      "commit": "84845c2b900cb78c397610cbfa6b9eb1f016a43b",
+      "computedHash": "8b1ec61904479e3720cb0e9c30c6102c1c85542c6661c828a31797b0e45b0f3d",
+      "skillPath": "skills/opendesign-tokens/SKILL.md",
+      "source": "https://atomgit.com/openeuler/opendesign-skills.git",
+      "sourceType": "git",
+      "sourceUrl": "https://atomgit.com/openeuler/opendesign-skills.git"
+    },
+    "plain-output": {
+      "commit": "c05d5be3103ad76b91e24f607f2cfe7bff7b42a8",
+      "computedHash": "ea3d345fb666841c1812a5e421c85fae8624f970d10b59a821118d09c8389e81",
+      "installMode": "copy",
+      "skillPath": "skills/common/plain-output/SKILL.md",
+      "source": "https://atomgit.com/opencxd/agent-assets.git",
+      "sourceType": "git",
+      "sourceUrl": "https://atomgit.com/opencxd/agent-assets.git"
+    },
+    "term-hygiene": {
+      "commit": "c05d5be3103ad76b91e24f607f2cfe7bff7b42a8",
+      "computedHash": "03855d689badfdbbcbff76f8bcfa5fefbad783eb5c5e62ac273ab25f8ade7540",
+      "installMode": "copy",
+      "skillPath": "skills/common/term-hygiene/SKILL.md",
+      "source": "https://atomgit.com/opencxd/agent-assets.git",
+      "sourceType": "git",
+      "sourceUrl": "https://atomgit.com/opencxd/agent-assets.git"
+    },
+    "version-control-discipline": {
+      "commit": "c05d5be3103ad76b91e24f607f2cfe7bff7b42a8",
+      "computedHash": "ab98630bf1776654454f642903e62084b09f5cf2cb7bf3e2cf00b9a6191e8066",
+      "installMode": "copy",
+      "skillPath": "skills/common/version-control-discipline/SKILL.md",
+      "source": "https://atomgit.com/opencxd/agent-assets.git",
+      "sourceType": "git",
+      "sourceUrl": "https://atomgit.com/opencxd/agent-assets.git"
+    },
+    "writing-discipline": {
+      "commit": "c05d5be3103ad76b91e24f607f2cfe7bff7b42a8",
+      "computedHash": "df02d694848487f224501edcf0577e9b1da45c793453d559c53519148aa99c2d",
+      "installMode": "copy",
+      "skillPath": "skills/common/writing-discipline/SKILL.md",
+      "source": "https://atomgit.com/opencxd/agent-assets.git",
+      "sourceType": "git",
+      "sourceUrl": "https://atomgit.com/opencxd/agent-assets.git"
+    }
+  },
+  "version": 2
+}

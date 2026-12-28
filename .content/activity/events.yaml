@@ -20,6 +20,38 @@
 #
 # 注意：title_en 经 slugify 后必须全局唯一，否则生成重复 slug
 
+- title_zh: openEuler 用户组 Meetup 香港站
+  title_en: openEuler User Group Hong Kong
+  start_date: '2026-11-17 14:00'
+  end_date: '2026-11-17 18:00'
+  address_zh: 香港科技大学2405教室
+  address_en: Room 2405, Hong Kong University of Science and Technology
+  city_zh: 香港
+  city_en: Hong Kong
+  synopsis_zh: 本次活动以“AI 时代的 openEuler”为核心主题，汇聚行业专家、高校学者、生态伙伴及 openEuler 香港用户组成员代表，围绕开源操作系统技术发展、AI Agent 治理、AI for Science 应用及 Agent Skills 等方向展开深入交流，并通过技术分享与动手实践相结合的形式，引导师生深入了解 openEuler 技术生态，体验 Agent 部署与 Skill 调用，推动开源技术与高校教育、科研及产业实践的融合。
+  status: ended
+  format: offline
+  series: meetup
+  poster_image: ~@/assets/category/user-group/city/xianggang.jpg
+  poster_image_mb: ~@/assets/category/event/city/xianggang-mb.jpg
+  agenda_image: ./images/detail-261117.png
+
+- title_zh: openEuler AI Agent 可靠性 & 软件工程 Meetup 西安站
+  title_en: openEuler AI Agent Meetup Xi'an
+  start_date: '2026-10-31 13:30'
+  end_date: '2026-10-31 17:35'
+  address_zh: 西安电子科技大学南校区会议中心103报告厅
+  address_en: Auditorium 103, Conference Center, South Campus, Xidian University
+  city_zh: 西安市
+  city_en: Xi'an
+  synopsis_zh: AI 技术飞速发展，大模型驱动的 AI Agent 正在以前所未有的速度渗透到软件工程的各个环节。当 AI Agent 从“编码助手”进化为工程执行主体，规模、效率、质量等维度的可靠性挑战，也随之而来。10月31日，OpenAtom openEuler（简称 “openEuler” 或 “开源欧拉”）社区以“AI Agent 可靠性 & 软件工程”为主题在西安举办 Meetup，共同探索 Agent 可靠性与软件工程方法。本次活动邀请多位学术界和产业界的专家，分享他们在该领域的优秀实践和探索案例。
+  status: ended
+  format: offline
+  series: meetup
+  poster_image: ~@/assets/category/user-group/city/xian.jpg
+  poster_image_mb: ~@/assets/category/event/city/xian-mb.jpg
+  agenda_image: ./images/detail-261031.png
+
 - title_zh: openEuler Embedded Meetup 上海站
   title_en: openEuler Embedded Meetup Shanghai
   start_date: '2026-08-14 14:00'

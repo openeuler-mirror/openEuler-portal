@@ -7,7 +7,7 @@ export default {
   getResource: 'Related Resources',
   support: 'Services & Resources',
   community: 'Community Releases',
-  commercaial: 'Commercial Releases',
+  commercaial: 'Derivatives',
   latest: 'Latest Versions',
   archive: 'All Versions',
   versionFilter: '版本筛选',
@@ -27,7 +27,7 @@ export default {
   SELECT: 'Filter',
   // 新增 start
   COMMUNITY: 'Community Releases',
-  BUSINESS: 'Commercial Releases',
+  BUSINESS: 'Derivatives',
   DETAIL1:
     'openEuler 24.09 is the latest version that was released in Sept, 2024. Download and try for yourself here.',
   DETAIL2: '',

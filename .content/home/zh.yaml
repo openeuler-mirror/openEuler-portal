@@ -77,7 +77,7 @@ play_community:
       link: /zh/sig/sig-list/
   - title: 成为项目群捐赠人
     bg: ./images/card-2.png
-    intro: openEuler项目群，是由开放原子开源基金会孵化及运营的开源项目群。欢迎各企业参与共建，成为项目群成员。资金捐赠请联系 liyang@openatom.org
+    intro: openEuler项目群，是由开放原子国际开源基金会孵化及运营的开源项目群。欢迎各企业参与共建，成为项目群成员。资金捐赠请联系 liyang@openatom.org
     btn:
       label: 成员单位
       link: /zh/community/member/

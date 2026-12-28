@@ -6,7 +6,7 @@
 # (__ENV:VITE_XXX__ env placeholders, {year} year, screen-width switch) and go
 # through one replacement round in the component.
 #
-# info: OpenAtom Foundation introduction (footer top)
+# info: OpenAtom International Foundation introduction (footer top)
 #   title: Introduction text
 #   logo: Foundation logo
 #   href: Foundation link
@@ -41,8 +41,8 @@
 #   mb: Mobile background
 
 info:
-  title: 'openEuler, an open source OS incubated by the OpenAtom Foundation for digital infrastructure in server, cloud, edge, embedded scenarios, across Arm, x86, RISC-V, LoongArch, PowerPC, and SW-64 architectures.'
-  logo: ./images/atom-logo.png
+  title: 'openEuler, an open source OS incubated by the OpenAtom International Foundation for digital infrastructure in server, cloud, edge, embedded scenarios, across Arm, x86, RISC-V, LoongArch, PowerPC, and SW-64 architectures.'
+  logo: ./images/atom-logo.svg
   href: 'https://openatom.cn'
 
 quickNav:
@@ -70,8 +70,8 @@ quickNav:
         href: /en/download/#get-openeuler
       - title: Latest Community Releases
         href: /en/download/
-      - title: Commercial Releases
-        href: /en/download/commercial-release/
+      - title: Derivatives
+        href: /en/download/derivatives/
   - title: Services & Resources
     children:
       - title: Documentation

@@ -48,7 +48,7 @@
         "position": 1,
         "item": {
           "@type": "Place",
-          "name": "开放原子开源基金会openEuler项目群活动场地",
+          "name": "开放原子国际开源基金会openEuler项目群活动场地",
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "北京",
@@ -68,7 +68,7 @@
             {
               "@type": "PropertyValue",
               "name": "所属单位",
-              "value": "开放原子开源基金会openEuler项目群"
+              "value": "开放原子国际开源基金会openEuler项目群"
             }
           ]
         }

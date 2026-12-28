@@ -1,4 +1,6 @@
 import type { App, Plugin } from 'vue';
+import { defineComponent, h } from 'vue';
+import type { Router } from 'vitepress';
 import { createPinia } from 'pinia';
 import { SeoBox } from '@/components/seo-box';
 
@@ -10,6 +12,7 @@ import 'element-plus/theme-chalk/src/dark/css-vars.scss'
 import '@opensig/opendesign/es/theme/openeuler/index.scss';
 import '@opensig/opendesign-token/themes/e.light.token.css';
 import '@opensig/opendesign-token/themes/e.dark.token.css';
+import '@opensig/opendesign-token/fonts/font-harmony.css';
 import '@opendesign-plus/components/styles';
 import '~@/assets/style/theme/index.scss';
 import '~@/assets/style/theme/media.token.scss';
@@ -31,10 +34,27 @@ import { createTheme } from '@opendesign-plus/composables';
 
 import MarkdownLayout from '~@/components/markdown/MarkdownLayout.vue';
 
+const createRouterLink = (router: Router) => defineComponent({
+  props: {
+    to: { type: String, required: true },
+    replace: Boolean,
+  },
+  setup(props, { slots }) {
+    return () => h('a', {
+      href: props.to,
+      onClick(event: MouseEvent) {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        router.go(props.to);
+      },
+    }, slots.default?.());
+  },
+});
+
 export default {
   Layout,
   NotFound,
-  async enhanceApp({ app }: { app: App }) {
+  async enhanceApp({ app, router }: { app: App; router: Router }) {
     if (typeof globalThis !== 'undefined') {
       // @ts-ignore
       globalThis.__VUE_PROD_DEVTOOLS__ = false;
@@ -89,12 +109,15 @@ export default {
         })
       },
       request(data) {
-        reporAnalytics(data)
+        reporAnalytics(data).catch((error) => {
+          console.error('统计数据上报失败:', error);
+        });
       },
     });
     app.directive('clamp-text', clampTextDirective);
     app.directive('scroll-bottom', scrollBottomDirective);
     app.component('MarkdownLayout', MarkdownLayout);
+    app.component('router-link', createRouterLink(router));
     app.use(VueDOMPurifyHTML);
     app.use(SeoBox as any);
     app.use(createPinia());

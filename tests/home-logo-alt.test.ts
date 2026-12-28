@@ -192,7 +192,7 @@ describe('发行厂商 logo alt — zh/en 全量同名同步', () => {
 });
 
 describe('发行厂商 logo alt — 29 条厂商名为预期集合', () => {
-  // 依据 .content/download/commercial-release 官方厂商名及各厂商官网核实，
+  // 依据 .content/download/derivatives 官方厂商名及各厂商官网核实，
   // 锁定当前取值，防止 name 被误改空或拼写漂移。
   const EXPECTED_NAMES = [
     '宝德',

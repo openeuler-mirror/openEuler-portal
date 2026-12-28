@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref, onUpdated, computed } from 'vue';
+import { onMounted, ref, onUpdated, computed, watch } from 'vue';
 import { useData, useRouter } from 'vitepress';
 import moocDetailContent from '#content/learn/mooc/detail';
 import moocContent from '#content/learn/mooc';
@@ -33,6 +33,15 @@ const router = useRouter();
 const language = useData().lang;
 const commonStore = useCommon();
 const screenWidth = useWindowResize();
+
+// 布局分支标记：SSR 阶段 useWindowResize 返回 Infinity（渲染 detail-pc 分支），
+// 客户端首帧若按真实视口宽度渲染 detail-mobile，会与 SSR HTML 不一致，
+// 触发 hydration mismatch 导致移动端布局错乱。因此首帧与 SSR 保持一致渲染
+// detail-pc，挂载后再切换到真实视口对应的布局。
+const isMobileLayout = ref(false);
+watch(screenWidth, (val) => {
+  isMobileLayout.value = val < 1100;
+});
 
 const moocData = computed(() => i18n.value.mooc);
 const moocDetailData = computed(() => moocDetailContent.zh.course_list);
@@ -76,6 +85,7 @@ const videoBg = computed(() => {
 const videoBgShow = ref(true);
   getContent();
 onMounted(() => {
+  isMobileLayout.value = screenWidth.value < 1100;
   teacherList.value = menuDataList.value[0].teacher;
   allNodeList.value = getCoursePath(menuDataList.value);
   if (screenWidth.value > 1400) {
@@ -126,7 +136,7 @@ function checkStatus(status: boolean) {
 // 导航栏点击事件
 function handleNodeClick(obj: NodeItemT) {
   if (obj.introduction || obj.desc) {
-    if (screenWidth.value < 1100) {
+    if (isMobileLayout.value) {
       toggleMenu(false);
     }
     setCourseData(obj);
@@ -245,7 +255,7 @@ const iconMenuShow = computed(() => {
 <template>
   <AppContent :pc-top="40" :mobile-top="16">
     <div class="mooc-detail">
-      <div v-if="screenWidth < 1100" class="detail-mobile">
+      <div v-if="isMobileLayout" class="detail-mobile">
         <OIcon v-show="iconMenuShow" class="catalog" @click="toggleMenu(true)"
           ><IconCatalog
         /></OIcon>

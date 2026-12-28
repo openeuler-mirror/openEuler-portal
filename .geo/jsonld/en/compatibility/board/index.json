@@ -1,0 +1,41 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": "https://www.openeuler.org/en/compatibility/board/#webpage",
+    "url": "https://www.openeuler.org/en/compatibility/board/",
+    "name": "openEuler Card Compatibility List",
+    "description": "Browse certified accelerator, network, RAID, and storage cards on openEuler by architecture, OS, and card type, with driver and chip details.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": "https://www.openeuler.org/",
+      "url": "https://www.openeuler.org/",
+      "name": "openEuler"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.openeuler.org/en/compatibility/board/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.openeuler.org/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Compatibility",
+          "item": "https://www.openeuler.org/en/compatibility/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Card Compatibility List",
+          "item": "https://www.openeuler.org/en/compatibility/board/"
+        }
+      ]
+    }
+  }
+]

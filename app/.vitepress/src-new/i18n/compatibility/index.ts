@@ -1,7 +1,9 @@
 import zh from './compatibility-zh';
 import en from './compatibility-en';
+import aiZoneZh from './ai-zone-zh';
+import aiZoneEn from './ai-zone-en';
 
 export default {
-  zh,
-  en,
+  zh: { ...zh, ...aiZoneZh },
+  en: { ...en, ...aiZoneEn },
 };

@@ -42,8 +42,8 @@ sub_module_map:
     label: Community Releases
     from: [Download, Community Releases, '{version}']
   - key: commercialRelease
-    label: Commercial Releases
-    from: [Download, Other Releases, Commercial Releases]
+    label: Derivatives
+    from: [Download, Other Releases, Derivatives]
   - key: docs
     from: [Document, Documentation]
   - key: software

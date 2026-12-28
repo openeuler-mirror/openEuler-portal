@@ -143,7 +143,7 @@ agent:
             - time: 10:00-10:05
               title: 大会致辞
               name: 谢少锋
-              post: 开放原子开源基金会理事长
+              post: 开放原子国际开源基金会理事长
             - time: 10:05-10:10
               title: 大会致辞
               name: 彭红华
@@ -304,9 +304,9 @@ agent:
                   name: ''
                   post: ''
                 - time: 13:35-13:40
-                  title: 开放原子开源基金会领导致辞
+                  title: 开放原子国际开源基金会领导致辞
                   name: 李博
-                  post: 开放原子开源基金会副秘书长
+                  post: 开放原子国际开源基金会副秘书长
                 - time: 13:40-13:45
                   title: openEuler社区领导致辞
                   name: 熊伟
@@ -400,7 +400,7 @@ agent:
                 - time: 16:55-17:05
                   title: 以赛促教、以赛促研：开源大赛赋能操作系统人才培养的探索与实践
                   name: 韩江
-                  post: 开放原子开源基金会秘书处教育培训部主任
+                  post: 开放原子国际开源基金会秘书处教育培训部主任
                 - time: 17:05-17:15
                   title: 通过参与openEuler开源社区的成长之路
                   name: 段洲涛
@@ -817,7 +817,7 @@ guest:
       children:
         - name: 谢少锋
           img: ./images/guests/xieshaofeng.png
-          org: 开放原子开源基金会
+          org: 开放原子国际开源基金会
           post: 理事长
         - name: 熊伟
           img: ./images/guests/xiongwei.png
@@ -887,7 +887,7 @@ guest:
           post: 教授
         - name: 韩江
           img: ./images/guests/hanjiang.png
-          org: 开放原子开源基金会
+          org: 开放原子国际开源基金会
           post: 秘书处教育培训部主任
         - name: 段洲涛
           img: ./images/guests/duanzhoutao.png

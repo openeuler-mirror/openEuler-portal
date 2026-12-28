@@ -6,7 +6,7 @@
     "alternateName": "openEuler",
     "url": "https://www.openeuler.org/en/",
     "logo": "https://www.openeuler.org/img/for-cdn/logo.png",
-    "description": "An open source OS run by the OpenAtom Foundation that builds a global community to enhance digital infrastructure and support diverse architectures.",
+    "description": "An open source OS run by the OpenAtom International Foundation that builds a global community to enhance digital infrastructure and support diverse architectures.",
     "sameAs": [
       "https://github.com/openeuler"
     ],
@@ -17,8 +17,8 @@
     },
     "parentOrganization": {
       "@type": "Organization",
-      "name": "OpenAtom Foundation",
-      "alternateName": "开放原子开源基金会"
+      "name": "OpenAtom International Foundation",
+      "alternateName": "开放原子国际开源基金会"
     },
     "memberOf": {
       "@type": "Organization",

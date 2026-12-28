@@ -1,0 +1,41 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": "https://www.openeuler.org/en/compatibility/machine/#webpage",
+    "url": "https://www.openeuler.org/en/compatibility/machine/",
+    "name": "openEuler Server Compatibility List",
+    "description": "Browse servers certified on openEuler by architecture, CPU, and OS, and check the vendor, model, compatibility configuration, and certification date.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": "https://www.openeuler.org/",
+      "url": "https://www.openeuler.org/",
+      "name": "openEuler"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.openeuler.org/en/compatibility/machine/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.openeuler.org/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Compatibility",
+          "item": "https://www.openeuler.org/en/compatibility/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Server Compatibility List",
+          "item": "https://www.openeuler.org/en/compatibility/machine/"
+        }
+      ]
+    }
+  }
+]

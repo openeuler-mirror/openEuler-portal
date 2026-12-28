@@ -8,6 +8,7 @@ import { useLocale, useLoginStore } from '@opendesign-plus/composables';
 import { useDebounceFn } from '@vueuse/core';
 
 import { useScreen } from '~@/composables/useScreen';
+import { useNavContent } from '~@/composables/useNavContent';
 import { useCommon } from '@/stores/common';
 import commonContent from '#content/common';
 import headerContent from '#content/header';
@@ -23,6 +24,7 @@ import bgLeft from '~@/assets/category/header/nav_background_left.png';
 import bgRight from '~@/assets/category/header/nav_background_right.png';
 
 import { useI18n } from '~@/i18n';
+import { isEventDetailPath } from '~@/shared/event-slug';
 import { setCustomCookie, getCustomCookie, login, logout, useStoreData } from '@/shared/utils';
 import { useIdentities } from '~@/stores/common';
 
@@ -52,7 +54,7 @@ const langOptions: LanguageOptionT[] = [
   { id: 'ar', label: 'العربية', simple: 'AR' },
 ];
 
-const navData = computed(() => i18n.value.header.NAV_ROUTER);
+const { navData } = useNavContent();
 
 const activeIndex = computed(() => {
   const path = router.route.path;
@@ -146,6 +148,10 @@ const isNewsorBlog = computed(() =>
   /^\/(zh|en)\/(news|blog)\//g.test(router.route.path)
 );
 
+// 活动详情页（动态路由，仅 zh 有页面）：语言切换器只保留当前语言，
+// 避免切换到不存在的 en 详情页 404（与新闻/博客单语页同模式）。
+const isEventDetail = computed(() => isEventDetailPath(router.route.path));
+
 const isHome = computed(() =>
   ['/', '/zh/', '/zh', '/en/', '/en'].includes(router.route.path)
 );
@@ -207,6 +213,12 @@ watch(
 
     // 新闻、博客不一定存在对应中文
     if (isNewsorBlog.value) {
+      langShow.value = [lang.value];
+      return;
+    }
+
+    // 活动详情页仅 zh 提供页面，不允许切换语言
+    if (isEventDetail.value) {
       langShow.value = [lang.value];
       return;
     }

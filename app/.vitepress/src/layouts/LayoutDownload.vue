@@ -32,8 +32,8 @@ const tabsData = computed(() => [
   },
   {
     title: t('download.commercaial'),
-    name: 'commercial-release',
-    href: `/${locale.value}/download/commercial-release/`,
+    name: 'derivatives',
+    href: `/${locale.value}/download/derivatives/`,
     icon: IconCommercaialReleases,
     subtitle: locale.value === 'zh' ? t('download.commercaialSub') : '',
   },

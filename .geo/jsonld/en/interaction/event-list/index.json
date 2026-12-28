@@ -116,12 +116,12 @@
         "item": {
           "@type": "Event",
           "name": "2026 OpenAtom Open Source ECO-Conference",
-          "description": "OpenAtom Foundation's open source ecosystem conference.",
+          "description": "OpenAtom International Foundation's open source ecosystem conference.",
           "eventStatus": "https://schema.org/EventScheduled",
           "startDate": "2026",
           "organizer": {
             "@type": "Organization",
-            "name": "OpenAtom Foundation"
+            "name": "OpenAtom International Foundation"
           },
           "url": "https://www.openeuler.org/en/interaction/event-list"
         }

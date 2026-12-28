@@ -36,7 +36,7 @@
       ],
       "publisher": {
         "@type": "Organization",
-        "name": "OpenAtom Foundation",
+        "name": "OpenAtom International Foundation",
         "url": "https://www.openatom.org/"
       }
     },
@@ -73,7 +73,7 @@
     "description": "The openEuler community works with global developers to build an open, diversified, and architecture-inclusive software ecosystem. It covers all scenarios of digital facilities, and empowers enterprises to develop their hardware and software as well as application ecosystems.",
     "foundingOrganization": {
       "@type": "Organization",
-      "name": "OpenAtom Foundation",
+      "name": "OpenAtom International Foundation",
       "url": "https://www.openatom.org/"
     },
     "subOrganization": [
@@ -90,7 +90,7 @@
     ],
     "memberOf": {
       "@type": "Organization",
-      "name": "OpenAtom Foundation",
+      "name": "OpenAtom International Foundation",
       "url": "https://www.openatom.org/"
     },
     "sameAs": [

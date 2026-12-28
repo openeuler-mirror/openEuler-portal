@@ -3,7 +3,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import yaml from 'js-yaml';
 
-const dataDir = resolve(__dirname, '../.content/download/commercial-release');
+const dataDir = resolve(__dirname, '../.content/download/derivatives');
 const commercialReleaseData = {
   zh: yaml.load(readFileSync(join(dataDir, 'zh.yaml'), 'utf-8')) as any,
   en: yaml.load(readFileSync(join(dataDir, 'en.yaml'), 'utf-8')) as any,
@@ -180,7 +180,7 @@ describe('V3.4.5-Update2 数据完整性', () => {
 });
 
 describe('zh 商业发行版 JSON-LD 配置', () => {
-  const jsonLd = readJsonLdJson('zh', 'download/commercial-release');
+  const jsonLd = readJsonLdJson('zh', 'download/derivatives');
 
   it('JSON-LD 配置文件存在', () => {
     expect(jsonLd).not.toBeNull();
@@ -265,7 +265,7 @@ describe('zh 商业发行版 JSON-LD 配置', () => {
 });
 
 describe('en 商业发行版 JSON-LD 配置', () => {
-  const jsonLd = readJsonLdJson('en', 'download/commercial-release');
+  const jsonLd = readJsonLdJson('en', 'download/derivatives');
 
   it('JSON-LD 配置文件存在', () => {
     expect(jsonLd).not.toBeNull();

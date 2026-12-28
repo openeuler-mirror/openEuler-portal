@@ -63,21 +63,21 @@
       location_zh: 捷克 布拉格
       location_en: Prague, Czech Republic
       month: 10
+    - name_zh: 第六届 RISC-V 中国峰会
+      name_en: 6th RISC-V China Summit
+      location_zh: 中国 深圳
+      location_en: Shenzhen, China
+      month: 10
     - name_zh: 操作系统大会 & openEuler Summit 2026
       name_en: Operating System Conference & openEuler Summit 2026
       location_zh: 中国 北京
       location_en: Beijing, China
       month: 11
-    - name_zh: GITEX Global
-      name_en: GITEX Global
-      location_zh: TBD
-      location_en: TBD
-      month: 12
     - name_zh: 开放原子开源开发者大会 2026
       name_en: The 2026 OpenAtom Developer Conference
       location_zh: 中国 郑州
       location_en: Zhengzhou, China
-      month: 12
+      month: 11
 
 - id: ecology
   title_zh: 生态技术会议
@@ -99,10 +99,15 @@
       location_zh: 中国 深圳
       location_en: Shenzhen, China
       month: 10
-    - name_zh: CLK 2026
-      name_en: CLK 2026
-      location_zh: TBD
-      location_en: TBD
+    - name_zh: 鲲鹏昇腾开源技术高校行华北站
+      name_en: Kunpeng & Ascend Open Source Tech Campus Tour North China
+      location_zh: 中国 北京
+      location_en: Beijing, China
+      month: 11
+    - name_zh: SIGOPS ATC 2026
+      name_en: SIGOPS ATC 2026
+      location_zh: 中国 香港
+      location_en: Hong Kong, China
       month: 11
 
 - id: developer
@@ -148,6 +153,11 @@
       location_zh: 中国 上海
       location_en: Shanghai, China
       month: 8
+    - name_zh: openEuler Workshop 香港站
+      name_en: openEuler Workshop - Hong Kong
+      location_zh: 中国 香港
+      location_en: Hong Kong, China
+      month: 8
     - name_zh: openEuler on RISC-V Meetup 北京站
       name_en: openEuler on RISC-V Meetup - Beijing
       location_zh: 中国 北京
@@ -158,6 +168,21 @@
       location_zh: 中国 成都
       location_en: Chengdu, China
       month: 9
+    - name_zh: openEuler AI Agent 可靠性 & 软件工程 Meetup 西安站
+      name_en: openEuler AI Agent Meetup Xi'an
+      location_zh: 中国 西安
+      location_en: Xi'an, China
+      month: 10
+    - name_zh: openEuler 用户组 Meetup 香港站
+      name_en: openEuler User Group Hong Kong
+      location_zh: 中国 香港
+      location_en: Hong Kong, China
+      month: 11
+    - name_zh: openEuler 云原生开源中间件 Meetup 天津站
+      name_en: openEuler Cloud Native Middleware Meetup Tianjin
+      location_zh: 中国 天津
+      location_en: Tianjin, China
+      month: 11
 
 - id: college
   title_zh: 赛事 & 高校

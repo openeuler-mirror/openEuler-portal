@@ -1,0 +1,41 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": "https://www.openeuler.org/en/compatibility/solution/#webpage",
+    "url": "https://www.openeuler.org/en/compatibility/solution/",
+    "name": "openEuler Solution Compatibility List",
+    "description": "Browse certified openEuler solutions by architecture, certification type, server vendor, and model, with virtualization and server configuration details.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": "https://www.openeuler.org/",
+      "url": "https://www.openeuler.org/",
+      "name": "openEuler"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.openeuler.org/en/compatibility/solution/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.openeuler.org/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Compatibility",
+          "item": "https://www.openeuler.org/en/compatibility/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Solution Compatibility List",
+          "item": "https://www.openeuler.org/en/compatibility/solution/"
+        }
+      ]
+    }
+  }
+]

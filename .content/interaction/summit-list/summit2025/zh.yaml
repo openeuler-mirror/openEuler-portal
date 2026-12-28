@@ -117,7 +117,7 @@ agent:
                     - name: 倪光南
                       post: 中国工程院院士
                     - name: 程晓明
-                      post: 开放原子开源基金会理事长
+                      post: 开放原子国际开源基金会理事长
                     - name: 杨超斌
                       post: 华为公司董事、ICT BG CEO
                     - name: 邵广禄
@@ -126,7 +126,7 @@ agent:
               content:
                 - title: 智跃无界，openEuler引领AI时代操作系统
                   name: 熊伟
-                  post: 开放原子开源基金会 openEuler委员会主席
+                  post: 开放原子国际开源基金会 openEuler委员会主席
                 - title: 智启新程 生态共荣：CTyunOS 4.0 开启智能云网操作系统新时代
                   name: '	蒋彪'
                   post: 中国电信集团首席专家
@@ -301,7 +301,7 @@ agent:
                   content:
                     - title: 开场致辞
                       name: 付海巍
-                      post: 开放原子开源基金会业务发展部部长
+                      post: 开放原子国际开源基金会业务发展部部长
                 - time: '13:35-13:50'
                   content:
                     - title: 硬件厂商致辞
@@ -382,7 +382,7 @@ agent:
                   content:
                     - title: 《开源驱动的教育实践-从校源行到人才评价》
                       name: 韩江
-                      post: 开放原子开源基金会教育培训部负责人
+                      post: 开放原子国际开源基金会教育培训部负责人
                     - title: 《系统软件课程建设与产学合作》
                       name: 张莉
                       post: 北京航空航天大学教授
@@ -456,7 +456,7 @@ agent:
                   - 长风破浪会有时，直挂云帆济沧海
                   guest:
                     - name: 熊伟
-                      post: 开放原子开源基金会 openEuler委员会主席
+                      post: 开放原子国际开源基金会 openEuler委员会主席
                     - name: 唐晓蕾
                       post: AMD公司全球副总裁
                     - name: Andrew Wafaa
@@ -1020,7 +1020,7 @@ guest:
           title: "中国工程院\n院士"
         - name: 程晓明
           img: ./images/guest/chengxiaoming.png
-          title: "开放原子开源基金会\n理事长"
+          title: "开放原子国际开源基金会\n理事长"
         - name: 杨超斌
           img: ./images/guest/yangchaobin.png
           title: "华为公司董事、ICT BG\nCEO"
@@ -1029,7 +1029,7 @@ guest:
           title: "中国电信集团科技委主任\n中国电信集团原总经理"
         - name: 熊伟
           img: ./images/guest/xiongwei.png
-          title: "开放原子开源基金会\nopenEuler委员会主席"
+          title: "开放原子国际开源基金会\nopenEuler委员会主席"
         - name: 杜海
           img: ./images/guest/duhai.png
           title: "百度智能云混合云部\n总经理"
@@ -1046,7 +1046,7 @@ guest:
           title: "华为ICT战略与业务发展部\n总裁"
         - name: 熊伟
           img: ./images/guest/xiongwei.png
-          title: "开放原子开源基金会\nopenEuler委员会主席"
+          title: "开放原子国际开源基金会\nopenEuler委员会主席"
         - name: 唐晓蕾
           img: ./images/guest/tangxiaolei.png
           title: "AMD公司全球\n副总裁"

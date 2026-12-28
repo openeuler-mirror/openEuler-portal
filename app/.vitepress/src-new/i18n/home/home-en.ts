@@ -13,7 +13,7 @@ export default {
   news: 'News',
   case: 'Success Stories',
   more: 'View More',
-  publisher: 'Vendors with openEuler-based Commercial Releases',
+  publisher: 'Vendors with openEuler-based Derivatives',
   publisherTips: 'Listed in no particular order',
   friendlyCommunity: 'Ecosystem Partners',
   friendlyCommunityDesc: 'As a key force in foundational open source software, openEuler actively engages with international open source organizations to co-develop standards, share technologies, and foster sustainable ecosystem growth.',

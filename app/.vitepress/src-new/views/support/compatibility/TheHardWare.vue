@@ -67,24 +67,29 @@ const hardWareInfo = computed(() => compatibilityContent[locale.value].hardware_
   --breadcrumb-color-selected: var(--o-color-primary1);
   --breadcrumb-seperator-size: 16px;
 }
+
 .info-content {
   background-color: var(--o-color-fill2);
   padding: 40px;
   border-radius: var(--o-radius-xs);
   margin-top: 32px;
 }
+
 .item-content + .item-content {
   margin-top: 40px;
 }
+
 .title {
   color: var(--o-color-info1);
   margin-bottom: 32px;
   @include h2;
 }
+
 .text {
   color: var(--o-color-info3);
   @include text1;
 }
+
 .text + .text {
   margin-top: 8px;
 }
@@ -93,10 +98,13 @@ const hardWareInfo = computed(() => compatibilityContent[locale.value].hardware_
   padding: 32px;
   display: flex;
 }
+
 .o-divider {
-  height: auto;
   --o-divider-label-gap: 0 32px;
+
+  height: auto;
 }
+
 .num {
   color: var(--o-color-primary1);
   font-weight: 500;
@@ -104,28 +112,34 @@ const hardWareInfo = computed(() => compatibilityContent[locale.value].hardware_
   align-items: center;
   @include display2;
 }
+
 .subtitle {
   color: var(--o-color-info1);
   @include text2;
 }
+
 .item-desc {
   color: var(--o-color-info3);
   margin-top: 12px;
   @include tip1;
 }
+
 .tips {
   color: var(--o-color-info3);
   margin-top: 8px;
   @include tip1;
 }
+
 .table-head {
   display: flex;
-  background-color: #e5e8f0;
+  background-color: var(--o-color-control3-light);
   margin-top: 4px;
+
   .table-col {
     color: var(--o-color-info1);
   }
 }
+
 .table-col {
   flex: 1;
   min-width: 0;
@@ -133,18 +147,10 @@ const hardWareInfo = computed(() => compatibilityContent[locale.value].hardware_
   color: var(--o-color-info3);
   @include text1;
 }
+
 .table-row {
   display: flex;
-  border-bottom: 1px solid #e5e5e5;
-}
-
-.table-dark {
-  .table-head {
-    background-color: #2e2e2e;
-  }
-  .table-row {
-    border-bottom: 1px solid #2d2d2d;
-  }
+  border-bottom: 1px solid var(--o-color-control4);
 }
 
 :deep(.underline-link) {
@@ -166,57 +172,73 @@ const hardWareInfo = computed(() => compatibilityContent[locale.value].hardware_
   .info-content {
     padding: 32px;
   }
+
   .title {
     margin-bottom: 24px;
   }
+
   .item-content + .item-content {
     margin-top: 32px;
   }
+
   .item-list {
     padding: 24px;
   }
+
   .o-divider {
     --o-divider-label-gap: 0 24px;
   }
+
   .table-col {
     padding: 16px 32px;
   }
 }
+
 @include respond('<=pad_v') {
   .info-content {
     padding: 24px;
     margin-top: 0;
   }
+
   .item-content + .item-content {
     margin-top: 24px;
   }
+
   .item-list {
     padding: 16px 0;
   }
+
   .table-col {
     padding: 16px 24px;
   }
 }
+
 @include respond('phone') {
   .info-content {
     padding: 16px;
   }
+
   .title {
     margin-bottom: 16px;
   }
+
   .item-content + .item-content {
     margin-top: 16px;
   }
+
   .item-list {
     padding: 16px 0;
   }
+
   .o-divider {
     --o-divider-label-gap: 0 16px;
   }
+
   .item-desc {
     margin-top: 8px;
     @include text1;
   }
+
   .table-col {
     padding: 12px;
   }
