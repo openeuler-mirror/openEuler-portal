@@ -19,7 +19,7 @@ bulletins:
     date: '2026-04-15'
     lang: 'zh'
     title: '《Linux Magazine》权威解读：openEuler 焦点指南'
-    summary: '深入探索 openEuler 的技术核心。本文原载于《Linux Magazine》旗下《Admin》专栏，为您呈现专家视角的深度架构分析与行业实践。'
+    summary: '深入探索 openEuler 面向Agentic Infra 的技术演进。本文原载于《Linux Magazine》旗下《Admin》专栏，为您呈现专家视角的深度架构分析与行业实践。'
     tags:
       - 'openEuler'
       - '社区运作报告'
