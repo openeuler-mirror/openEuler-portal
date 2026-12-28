@@ -143,6 +143,7 @@ export default {
             community: null,
             footer: null,
             header: null,
+            nav: null,
             wiki: null,
           },
         }) as unknown as Plugin,

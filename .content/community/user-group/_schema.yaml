@@ -1,7 +1,8 @@
-# 目录级内容元数据(编辑器白名单):键 = 文件名,值 = {section: {label, fields}}。
-# fields 即编辑白名单(严格路径匹配,注册到叶子才可编辑)—— 摘除条目 = 隐藏;
-# schema 缺失/路径不全的字段不可编辑,由业务在此补注册(而非编辑器宽容兜底)。
-zh:
+# yaml-language-server: $schema=../../../node_modules/portal-cms/schema/content-schema.json
+# 统一格式(plan-content-model §3)。由 tools/schema-migrate.mjs 生成,可人工编辑。
+locales:
+  - zh
+sections:
   banner:
     label: 页面顶部 banner
     fields:
@@ -10,7 +11,6 @@ zh:
       desc: 描述
       btn: 按钮文案
       href: 按钮链接
-      rights: 权益
   guide:
     label: 用户组介绍与加入指南
     fields:
@@ -37,9 +37,6 @@ zh:
       introList[].logo: 角色 logo
       introList[].rights: 权益
       introList[].obligation: 义务
-      introList[].list: 描述列表
-      rights: 权益
-      obligation: 义务
   question:
     label: 如何成为 Organizer / Ambassador
     fields:
@@ -62,32 +59,9 @@ zh:
       data.organizational: 组织架构描述
       data.organizer: 组织者列表
       data.ambassador: 大使列表
-      ambassador.name: 姓名
-      ambassador.position: 单位
-      ambassador.technology: 技术领域
       data.news: 活动回顾列表
-      news.summary: 摘要
-      news.title: 标题
-      news.path: 链接
       data.showcase: 案例展示列表
-      showcase.summary: 摘要
-      showcase.path: 链接
-      showcase.industry: 行业
-      showcase.title: 标题
       data.salon: 沙龙活动列表
-      organizer.name: 姓名
-      organizer.position: 单位
-      organizer.home_page: 个人主页
-      organizer.forum: 论坛
-      organizer.email: 邮箱
-      organizer.avatar: 头像
-      organizer.avatar_dark: 头像(暗色)
-      organizer.contribution: 贡献
-      organizer.technology: 技术领域
-      ambassador.home_page: 个人主页
-      ambassador.avatar: 头像
-      ambassador.avatar_dark: 头像(暗色)
-      ambassador.contribution: 贡献
-      news.banner: 活动图
       data.ambassador[].technology: technology
       data.organizer[].technology: technology
+
