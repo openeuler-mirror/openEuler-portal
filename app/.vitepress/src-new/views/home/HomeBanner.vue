@@ -137,7 +137,7 @@ const getBannerAlt = (info: Record<string, unknown>) => {
                 <OButton
                   :href="info.href"
                   target="_blank" rel="noopener noreferrer"
-                  variant="solid"
+                  :variant="info?.btn_variant ? info.btn_variant : 'solid'"
                   color="primary"
                   size="large"
                 >
@@ -349,6 +349,30 @@ const getBannerAlt = (info: Record<string, unknown>) => {
 
     @include respond('pad') {
       height: 150px;
+    }
+  }
+}
+
+.new-years-day {
+  .banner-attach {
+    height: 203px;
+    width: auto;
+
+    @include respond('pad') {
+      height: 138px;
+    }
+  }
+}
+
+html[lang='en'] {
+  .new-years-day {
+    .banner-attach {
+      height: 128px;
+      width: auto;
+
+      @include respond('pad') {
+        height: 102px;
+      }
     }
   }
 }

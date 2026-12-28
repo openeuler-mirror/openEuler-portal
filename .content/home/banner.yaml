@@ -17,8 +17,24 @@
 #   custom_class    定制样式类名（可选，作用于轮播项，样式定义在 HomeBanner.vue）
 #   locale          可见语言 zh / en / zh,en（可选，默认 zh,en）
 #   title_size      标题字号 large | small（可选，默认 large）
+#   btn_variant     按钮类型（可选，默认 solid）
 #   light/dark      主题变体块（可选）：亮色/暗色主题下覆盖任意基线字段（bg_pc/bg_mb/attach/bg_theme 等）；
 #                   暗色下未定义 dark 块的轮播项回退基线字段，并对背景图加 img-in-dark 压暗滤镜
+
+- bg_pc: ./images/new-years-day/pc.jpg
+  bg_pad: ./images/new-years-day/pad.jpg
+  bg_mb_zh: ./images/new-years-day/mb.jpg
+  bg_mb_en: ./images/new-years-day/mb-en.jpg
+  bg_theme: light
+  attach_zh: ./images/new-years-day/text.png
+  attach_en: ./images/new-years-day/text-en.png
+  custom_class: new-years-day
+  btn_zh: 查看您的年度贡献报告
+  btn_en: Explore your Year in Review
+  href_zh: https://summary.openeuler.org/zh/2026
+  href_en: https://summary.openeuler.org/en/2026
+  is_blank: true
+  btn_variant: outline
 
 - bg_pc: ./images/release/pc.jpg
   bg_pad: ./images/release/pad.jpg
