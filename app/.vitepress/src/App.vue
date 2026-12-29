@@ -24,6 +24,8 @@ import LayouWhitePaper from '@/layouts/LayouWhitePaper.vue';
 import FloatingButton from '~@/components/FloatingButton.vue';
 import FloatingButtonEn from '~@/components/FloatingButtonEn.vue';
 
+import AppYear from '@/components/AppYear.vue';
+
 import AppTour from '~@/components/AppTour.vue';
 
 import commonContent from '#content/common';
@@ -163,6 +165,9 @@ watch(
     <main class="standalone-main">
       <Content />
     </main>
+  </ClientOnly>
+  <ClientOnly>
+    <AppYear />
   </ClientOnly>
 </template>
 

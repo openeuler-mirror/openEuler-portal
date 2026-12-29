@@ -1,6 +1,12 @@
 // 分页器 PER_PAGE
 export const COUNT_PER_PAGE = [12, 18, 24, 36];
 
+// 年报地址
+export const ANNUAL_REPORT_URL = {
+  zh: 'https://summary.openeuler.org/zh/2026',
+  en: 'https://summary.openeuler.org/en/2026',
+};
+
 // 直播
 export const VHALLYUN = 'https://hw.vhallyun.com';
 
