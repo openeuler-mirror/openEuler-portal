@@ -13,10 +13,10 @@
 
 bulletins:
   - banner: '/img/banners/Linux Magazine Focus Guide-openEuler.jpg'
-    archives: '2026-04'
+    archives: '2026-12'
     author:
       - 'openEuler'
-    date: '2026-04-15'
+    date: '2026-12-28'
     lang: 'zh'
     title: '《Linux Magazine》权威解读：openEuler 焦点指南'
     summary: '深入探索 openEuler 面向Agentic Infra 的技术演进。本文原载于《Linux Magazine》旗下《Admin》专栏，为您呈现专家视角的深度架构分析与行业实践。'

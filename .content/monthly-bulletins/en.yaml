@@ -13,13 +13,13 @@
 
 bulletins:
   - banner: '/img/banners/Linux Magazine Focus Guide-openEuler.jpg'
-    archives: '2026-04'
+    archives: '2026-12'
     author:
       - 'openEuler'
-    date: '2026-04-15'
+    date: '2026-12-28'
     lang: 'en'
     title: 'Featured in Linux Magazine: A Comprehensive Focus Guide on openEuler'
-    summary: "Delve into the technical core of openEuler with this in-depth analysis originally published in Linux Magazine's Admin section."
+    summary: "Dive deep into openEuler's technological evolution for agentic infrastructure. This in-depth analysis was originally published in Linux Magazine's Admin section."
     tags:
       - 'openEuler'
     path: 'category/technology/Linux Magazine Focus Guide-openEuler.pdf'
