@@ -1,10 +1,10 @@
-# 目录级内容元数据(编辑器白名单):键 = 文件名,值 = {section: {label, fields}}。
-# fields 即编辑白名单(严格路径匹配,注册到叶子才可编辑)—— 摘除条目 = 隐藏;
-# schema 缺失/路径不全的字段不可编辑,由业务在此补注册(而非编辑器宽容兜底)。
-zh:
+# yaml-language-server: $schema=../../node_modules/portal-cms/schema/content-schema.json
+# 统一格式(plan-content-model §3)。由 tools/schema-migrate.mjs 生成,可人工编辑。
+locales:
+  - zh
+sections:
   title:
     label: 页面标题
-    fields: {}
   technical_group:
     label: 高校技术小组板块
     fields:
@@ -17,8 +17,8 @@ zh:
       group_list[].name: 小组名称
       group_list[].description: 小组简介
       group_list[].content_list: 内容卡片列表
-      content_list.title: 卡片标题
-      content_list.description: 卡片描述（含 /n 文本分隔符，组件按 /n 拆分横向展示）
+      group_list[].content_list[].title: 卡片标题
+      group_list[].content_list[].description: 卡片描述（含 /n 文本分隔符，组件按 /n 拆分横向展示）
   activity_game:
     label: 活动与大赛板块
     fields:
@@ -26,7 +26,9 @@ zh:
       activity_list: 活动列表
       activity_list[].title: 活动标题
       activity_list[].bg_img_pc: PC 端背景图（图片路径，相对当前 yaml）
-      activity_list[].bg_img_mb: 移动端背景图（可选；存在时由组件按屏宽切换，不存在时组件使用 bg_img_pc）
+      activity_list[].bg_img_mb:
+        label: 移动端背景图
+        help: 可选；存在时由组件按屏宽切换，不存在时组件使用 bg_img_pc
       activity_list[].bg_inset: 右下角内嵌图（可选，图片路径）
       activity_list[].id: 卡片样式标识（可选，如 ccf）
       activity_list[].detail: 活动详情正文
@@ -52,4 +54,4 @@ zh:
       more: '"更多高校贡献…" 文案'
   university_mooc:
     label: 课程与培训板块标题
-    fields: {}
+

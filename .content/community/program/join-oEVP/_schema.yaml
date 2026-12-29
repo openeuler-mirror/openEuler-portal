@@ -1,15 +1,12 @@
-# 目录级内容元数据(编辑器白名单):键 = 文件名,值 = {section: {label, fields}}。
-# fields 即编辑白名单(严格路径匹配,注册到叶子才可编辑)—— 摘除条目 = 隐藏;
-# schema 缺失/路径不全的字段不可编辑,由业务在此补注册(而非编辑器宽容兜底)。
-zh:
+# yaml-language-server: $schema=../../../../node_modules/portal-cms/schema/content-schema.json
+# 统一格式(plan-content-model §3)。由 tools/schema-migrate.mjs 生成,可人工编辑。
+sections:
   list:
     label: OEVP 专家列表
     fields:
-      list: list
-      list[].labels: labels
-en:
-  list:
-    label: OEVP expert list
-    fields:
-      list: list
-      list[].labels: labels
+      avator: 头像图片
+      name: 姓名
+      company: 公司
+      labels: 专业领域标签数组
+      base: 所在地
+
