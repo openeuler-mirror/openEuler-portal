@@ -1,3 +1,10 @@
-# 显式关闭:技术/结构数据,运营不可编辑(删除本文件并跑迁移可恢复编辑)
-# nav 为站点级导航结构（嵌套 2~3 层 + __ENV/__ICON 标记），改数据走源码 PR，不做运营编辑
-disabled: true
+# yaml-language-server: $schema=../../node_modules/portal-cms/schema/content-schema.json
+# 统一格式(plan-content-model §3)。由 tools/schema-migrate.mjs 生成,可人工编辑。
+hidden: true
+sections:
+  list:
+    fields:
+      label: "菜单文案            id: 高亮匹配标识（与路由首段对应）"
+      children: "二级分组（递归）  shortcut: 三级右侧快捷链接（可含 picture/pictureDark/remark/type:
+        PICTURE 卡片）"
+

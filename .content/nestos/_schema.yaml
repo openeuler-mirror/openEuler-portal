@@ -1,7 +1,8 @@
-# 目录级内容元数据(编辑器白名单):键 = 文件名,值 = {section: {label, fields}}。
-# fields 即编辑白名单(严格路径匹配,注册到叶子才可编辑)—— 摘除条目 = 隐藏;
-# schema 缺失/路径不全的字段不可编辑,由业务在此补注册(而非编辑器宽容兜底)。
-zh:
+# yaml-language-server: $schema=../../node_modules/portal-cms/schema/content-schema.json
+# 统一格式(plan-content-model §3)。由 tools/schema-migrate.mjs 生成,可人工编辑。
+locales:
+  - zh
+sections:
   features:
     label: 功能特性卡片
     fields:
@@ -16,7 +17,6 @@ zh:
       href: 合作伙伴链接
   performance_x_list:
     label: X 轴标签
-    fields: {}
   performance_y_list:
     label: Y 轴系列数据
     fields:
@@ -27,7 +27,6 @@ zh:
       line_style.type: type
   performance_comparison_url:
     label: 性能对比测试说明文档链接
-    fields: {}
   mirror_versions:
     label: 镜像下载版本列表
     fields:
@@ -49,14 +48,6 @@ zh:
   feature_map:
     label: 功能详情页内容
     fields:
-      title_key: 标题 i18n key
-      desc_key: 描述 i18n key
-      sections: 章节列表
-      sections.type: 章节类型（text/heading/list/code/image/link）
-      sections.content: 文本内容（text/heading/code/link 类型）
-      sections.items: 列表项数组（list 类型）
-      sections.src: 图片路径（image 类型，相对当前 yaml）
-      sections.href: 链接（link 类型）
       kernel: kernel
       kernel.title_key: title_key
       kernel.desc_key: desc_key
@@ -86,3 +77,4 @@ zh:
       x2nestos.desc_key: desc_key
       x2nestos.sections: sections
       x2nestos.sections[].items: items
+
