@@ -6,6 +6,23 @@ export default {
   zh: {
     COMMUNITY_LIST: [
       {
+        NAME: 'openEuler 24.03 LTS SP5',
+        DOWNLOAD_URL: 'https://repo.openeuler.org/24.03 LTS SP5/',
+        DESC: 'openEuler 24.03 LTS SP5是基于6.6内核的24.03-LTS版本增强扩展版本，面向服务器、云原生、嵌入式、AI场景，持续提供更多新特性和功能扩展，包括AI生态、推理加速、智能诊断定界、内核优化、灵衢超节点OS低时延调度、极速沙箱引擎、实时容器、容器操作系统、编译器等，给开发者和用户带来全新的体验，服务更多的领域和更多的用户。',
+        RELEASE_DESC_URL:
+          `${import.meta.env.VITE_SERVICE_DOCS_URL}/zh/docs/24.03_LTS_SP5/server/releasenotes/introduction.html`,
+        INSTALL_GUIDENCE_URL:
+          `${import.meta.env.VITE_SERVICE_DOCS_URL}/zh/docs/24.03_LTS_SP5/server/installation_upgrade/installation/installation_preparations.html`,
+        SEEK_HELP_URL: 'https://atomgit.com/openeuler/community-issue',
+        GET_ISO_URL: 'https://repo.openeuler.org/',
+        WHITE_PAPER: '/whitepaper/openEuler 24.03 LTS SP5 技术白皮书.pdf',
+        LIFE_CYCLE_URL: '/zh/other/lifecycle/',
+        PUBLISH_DATE: '2026/12',
+        LTS: true,
+        VERSION: '24.03-LTS-SP5',
+        PLANNED_EOL: '2028/12',
+      },
+      {
         NAME: 'openEuler 26.09',
         DESC: '2026年9月30日，发布openEuler 26.09，基于6.6+ 6.18的双内核创新版本，面向AI等场景基于6.6内核持续提供更多新特性和功能扩展，包括Agent可观测、SkillHub、上下文管理、KV Cache协同加速、模型加载优化等，同时基于6.18内核增强DevStation智能开发者桌面能力，给开发者和用户带来全新的体验，服务更多的领域和更多的用户。',
         RELEASE_DESC_URL:
@@ -491,6 +508,23 @@ export default {
   },
   en: {
     COMMUNITY_LIST: [
+      {
+        NAME: 'openEuler 24.03 LTS SP5',
+        DOWNLOAD_URL: 'https://repo.openeuler.org/24.03 LTS SP5/',
+        DESC: 'openEuler 24.03 LTS SP5 is an enhanced release of openEuler 24.03 LTS, based on the Linux 6.6 kernel. Designed for server, cloud-native, embedded, and AI scenarios, it introduces new features and enhancements in AI ecosystems, inference acceleration, intelligent diagnosis, kernel optimization, low-latency scheduling for UnifiedBus SuperPoDs, high-performance sandboxing, real-time containers, container OSs, and compilers, delivering an enhanced experience across diverse domains.',
+        RELEASE_DESC_URL:
+          `${import.meta.env.VITE_SERVICE_DOCS_URL}/en/docs/24.03_LTS_SP5/server/releasenotes/introduction.html`,
+        INSTALL_GUIDENCE_URL:
+          `${import.meta.env.VITE_SERVICE_DOCS_URL}/en/docs/24.03_LTS_SP5/server/installation_upgrade/installation/installation_preparations.html`,
+        SEEK_HELP_URL: 'https://atomgit.com/openeuler/community-issue',
+        GET_ISO_URL: 'https://repo.openeuler.org/',
+        WHITE_PAPER: '',
+        LIFE_CYCLE_URL: '/en/other/lifecycle/',
+        PUBLISH_DATE: '2026/12',
+        LTS: true,
+        VERSION: '24.03-LTS-SP5',
+        PLANNED_EOL: '2028/12',
+      },
       {
         NAME: 'openEuler 26.09',
         DESC: 'openEuler 26.09 is an innovative dual-kernel release based on Linux 6.6+ and 6.18 kernels. It delivers new AI capabilities, including agent observability, SkillHub, context management, KV cache acceleration, and optimized model loading, while enhancing the intelligent development experience of DevStation.',
