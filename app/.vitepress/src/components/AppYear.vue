@@ -1,106 +1,36 @@
 <script setup lang="ts">
-import { computed, ref, onMounted } from 'vue';
+import { computed } from 'vue';
 import { useData } from 'vitepress';
-import { isClient } from '@opensig/opendesign';
-
-import yearImgZh from '@/assets/category/year/openeuler-year-zh.png';
-import yearImgEn from '@/assets/category/year/openeuler-year-en.png';
-import yearImgZhMb from '@/assets/category/year/openeuler-year-zh-mb.png';
-import yearImgEnMb from '@/assets/category/year/openeuler-year-en-mb.png';
-
+import { OFloatPoster } from '@opendesign-plus/components';
 import { useScreen } from '~@/composables/useScreen';
+import { ANNUAL_REPORT_URL } from '~@/shared/config';
+
+import posterImgZhDesktop from '@/assets/category/year/openeuler-year-zh-float.png';
+import posterImgZhMobile from '@/assets/category/year/openeuler-year-zh-float-mb.png';
+import posterImgEnDesktop from '@/assets/category/year/openeuler-year-en-float.png';
+import posterImgEnMobile from '@/assets/category/year/openeuler-year-en-float-mb.png';
 
 const { lePadV } = useScreen();
 const { lang } = useData();
-const EULER_YEAR = 'https://summary.openeuler.org/';
 
-const isShow = ref(false);
-
-onMounted(() => {
-  if (isClient) {
-    const summaryClose = sessionStorage.getItem('close_summary');
-    isShow.value = summaryClose === null;
+const posterImg = computed(() => {
+  if (lang.value !== 'zh') {
+    return lePadV.value ? posterImgEnMobile : posterImgEnDesktop;
   }
+  return lePadV.value ? posterImgZhMobile : posterImgZhDesktop;
 });
 
-function closeYear() {
-  isShow.value = false;
-  if (isClient) {
-    sessionStorage.setItem('close_summary', '1');
-  }
-}
-
-const yearImg = computed(() => {
-  return lang.value === 'zh'
-    ? lePadV.value
-      ? yearImgZhMb
-      : yearImgZh
-    : lePadV.value
-    ? yearImgEnMb
-    : yearImgEn;
-});
+const posterLink = computed(() =>
+  lang.value !== 'zh' ? ANNUAL_REPORT_URL.en : ANNUAL_REPORT_URL.zh,
+);
 </script>
+
 <template>
-  <div v-show="isShow" class="euler-year">
-    <div class="close-year" @click="closeYear"></div>
-    <a
-      class="year-link"
-      :href="EULER_YEAR + lang + '/'"
-      rel="noopener noreferrer"
-      target="_blank"
-    ></a>
-    <img :src="yearImg" alt="" />
-  </div>
+  <OFloatPoster
+    id="year-poster"
+    :img="posterImg"
+    :href="posterLink"
+    target="_blank"
+    close-storage-key="summary-close"
+  />
 </template>
-<style lang="scss" scoped>
-.euler-year {
-  position: fixed;
-  left: calc(var(--layout-content-padding) / 2);
-  bottom: 164px;
-  z-index: 12;
-
-  .year-link {
-    position: absolute;
-    width: 100%;
-    height: calc(100% - 20px);
-    bottom: 0;
-    @include respond('<=pad') {
-      height: calc(100% - 16px);
-    }
-  }
-  .close-year {
-    cursor: pointer;
-    position: absolute;
-    right: 0;
-    top: -2px;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-
-    @include respond('pad_v-laptop') {
-      width: 18px;
-      height: 18px;
-      right: -4px;
-      top: -4px;
-    }
-
-    @include respond('<=pad_v') {
-      width: 16px;
-      height: 16px;
-      right: -4px;
-      top: -4px;
-    }
-  }
-  img {
-    width: 125px;
-
-    @include respond('pad_v-laptop') {
-      width: 94px;
-    }
-
-    @include respond('<=pad_v') {
-      width: 83px;
-    }
-  }
-}
-</style>
