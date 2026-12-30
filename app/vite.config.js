@@ -61,7 +61,7 @@ export default defineConfig({
     // 编辑模式:SDK 插件(enforce:pre)接管 yaml(reactive 化 + 元数据 + manifest),
     // OPlus 的 yaml 处理被绕过(reactive 对组件透明,业务照常消费);
     // 普通构建仅 OPlus,行为与上游一致
-    ...(EDIT_MODE ? [contentYamlPlugin({ editMode: true })] : []),
+    ...(EDIT_MODE ? [contentYamlPlugin({ editMode: true, prBodyPreset: 'openeuler' })] : []),
     OPlusYamlContentVitePlugin(),
     vueJsx({}),
     Icons({
