@@ -1,0 +1,6 @@
+# CMS 审核人名单(portal-cms 审核中心读取;运行时从目标分支拉取,改后即时生效)
+# reviewers:全局审核人(AtomGit 用户名)
+# paths:可选,按目录限定(支持 ** 前缀;命中任一目录即可审)
+# allow_self_review:提交人能否自审,默认 false
+reviewers: [gzbang, piecong, persimmonzzz, sunshuang1866]
+allow_self_review: false
