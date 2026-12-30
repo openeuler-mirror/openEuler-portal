@@ -1,0 +1,11 @@
+# 编辑站审核中心权限白名单（SDK 从目标分支读取，修改后无需重新构建镜像）
+# reviewers 中的账号可看到审核中心并执行审核、通过、驳回。
+reviewers: []
+
+# 可选：按内容目录授权，当前账号仅对命中路径的 PR 有审核权
+# paths:
+#   ".content/home/**":
+#     - your-atomgit-username
+
+# 可选：是否允许提交人审核自己提交的 PR，默认 false
+# allow_self_review: false
