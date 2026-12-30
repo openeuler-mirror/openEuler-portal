@@ -17,10 +17,10 @@ importers:
     dependencies:
       '@opendesign-plus/components':
         specifier: 0.0.1-rc.108
-        version: 0.0.1-rc.108(0b2e7cfa6aba1c4299f6374bd3766134)
+        version: 0.0.1-rc.108(c2e39189245c37ecfcb42566bb1a2b49)
       '@opendesign-plus/composables':
         specifier: 0.0.1-rc.10
-        version: 0.0.1-rc.10(@opensig/opendesign@1.2.7-sp2(@vueuse/core@10.11.1(vue@3.5.29(typescript@5.9.3)))(dayjs@1.11.13)(vue@3.5.29(typescript@5.9.3)))(@vueuse/core@10.11.1(vue@3.5.29(typescript@5.9.3)))(js-cookie@3.0.7)(markdown-it-anchor@8.6.7(@types/markdown-it@14.1.1)(markdown-it@14.3.3))(markdown-it-async@2.2.0)(pinia@2.3.1(typescript@5.9.3)(vue@3.5.29(typescript@5.9.3)))(shiki@3.23.0)(vue-i18n@11.7.0(vue@3.5.29(typescript@5.9.3)))
+        version: 0.0.1-rc.10(@opensig/opendesign@1.2.7-sp2(@vueuse/core@10.11.1(vue@3.5.29(typescript@5.9.3)))(dayjs@1.11.13)(vue@3.5.29(typescript@5.9.3)))(@vueuse/core@10.11.1(vue@3.5.29(typescript@5.9.3)))(js-cookie@3.0.7)(markdown-it-anchor@8.6.7(@types/markdown-it@14.1.1)(markdown-it@14.3.3))(markdown-it-async@2.2.0)(pinia@2.3.1(typescript@5.9.3)(vue@3.5.29(typescript@5.9.3)))(shiki@3.23.0)(vue-i18n@11.7.2(vue@3.5.29(typescript@5.9.3)))
       '@opendesign-plus/geo-scripts':
         specifier: 0.0.1-rc.1
         version: 0.0.1-rc.1(supports-color@8.1.1)
@@ -95,7 +95,7 @@ importers:
         version: 4.1.4(vue@3.5.29(typescript@5.9.3))
       vue-i18n:
         specifier: latest
-        version: 11.7.0(vue@3.5.29(typescript@5.9.3))
+        version: 11.7.2(vue@3.5.29(typescript@5.9.3))
       vue-pdf-embed:
         specifier: ^2.1.2
         version: 2.1.7(vue@3.5.29(typescript@5.9.3))
@@ -173,8 +173,8 @@ importers:
         specifier: ^7.3.0
         version: 7.3.3
       portal-cms:
-        specifier: 0.1.0-rc.30
-        version: 0.1.0-rc.30(element-plus@2.9.5(vue@3.5.29(typescript@5.9.3)))(sass@1.109.0)(vitepress@1.6.4(@algolia/client-search@5.68.0)(@types/node@18.19.130)(async-validator@4.2.5)(axios@1.22.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))(postcss@8.5.35)(sass@1.109.0)(search-insights@2.17.3)(terser@5.51.4)(typescript@5.9.3)(yaml@2.9.1))(vue@3.5.29(typescript@5.9.3))
+        specifier: 0.1.0-rc.31
+        version: 0.1.0-rc.31(element-plus@2.9.5(vue@3.5.29(typescript@5.9.3)))(sass@1.109.0)(vitepress@1.6.4(@algolia/client-search@5.68.0)(@types/node@18.19.130)(async-validator@4.2.5)(axios@1.22.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))(postcss@8.5.35)(sass@1.109.0)(search-insights@2.17.3)(terser@5.51.4)(typescript@5.9.3)(yaml@2.9.1))(vue@3.5.29(typescript@5.9.3))
       prettier:
         specifier: ^2.7.1
         version: 2.8.8
@@ -797,20 +797,20 @@ packages:
   '@iconify/utils@3.1.8':
     resolution: {integrity: sha512-+O6OVI44LJv3GEgH9SLfRiT0lII6WQtIaoUDj3/likUG8+Dc9DR6Q9UXs3d63wi7bYi+ogAlqZ/L2EhDeebHTA==}
 
-  '@intlify/core-base@11.7.0':
-    resolution: {integrity: sha512-zQONf3kzbAK4kl5EFivgcBqd0+0nuU8XoNJAZdqBBnIRVenlL02qveU13YwH5FdFJLCMp40Uld05Gl3UQwJhlQ==}
+  '@intlify/core-base@11.7.2':
+    resolution: {integrity: sha512-fc+P+ySRISs0ELmJvQNoHjbvyRyKgwYegNKtlRQMEbwJpEyHQ6o4vRfuhjUt91KXavufc7YgcmM3Zc2piwErrg==}
     engines: {node: '>= 22'}
 
-  '@intlify/devtools-types@11.7.0':
-    resolution: {integrity: sha512-S0DpKUZfH0dGkPwb7hAelircBdlIII0/eOoK9uYOxbliuOv59UaKKPIZ51yQNerpbYXySLN0vSARrNehytEWXg==}
+  '@intlify/devtools-types@11.7.2':
+    resolution: {integrity: sha512-WoBOr5KLtQ0grh8TL9Hod8OzAuMNpMnZdJVSVjYD5e/hrH36VwjRN4ffUTjJsQ9StY+WL+2FcpvDKmg6Hvw9GA==}
     engines: {node: '>= 22'}
 
-  '@intlify/message-compiler@11.7.0':
-    resolution: {integrity: sha512-4kp09I6rcZeDUW1Rz3gagnRoGcwLB0Nj2w+JfRW64L3UtlJtGI4yV9Qrum4mXrF6tN8CJ6MV4y0Y3bLL6ct6nA==}
+  '@intlify/message-compiler@11.7.2':
+    resolution: {integrity: sha512-ayzNYwc8jjWyuX/upKr8vcFDb5UOOICKtbr4dxgRN9FApDva042QKlNWlnQjKrJnBdmVzHVM+WzVDYsZ4+3geg==}
     engines: {node: '>= 22'}
 
-  '@intlify/shared@11.7.0':
-    resolution: {integrity: sha512-A4TRtp1r4PhFGN9yykKwY4w2Kt920b4nDyMur/+EN3ruTUtuRWc6ClTto0o4uVMk6JRhmYICCWiVZn/deI6ucQ==}
+  '@intlify/shared@11.7.2':
+    resolution: {integrity: sha512-6Ahif3gBQt1SDP1OdLUIuWyhAnZowaglSi2IXR/nQ1+O8B40CO+HcvO3hnnC4tKdNLVwbXNwNhtfpzETo4AuGQ==}
     engines: {node: '>= 22'}
 
   '@isaacs/cliui@8.0.2':
@@ -3567,8 +3567,8 @@ packages:
   points-on-path@0.2.1:
     resolution: {integrity: sha512-25ClnWWuw7JbWZcgqY/gJ4FQWadKxGWk+3kR/7kD0tCaDtPPMj7oHu2ToLaVhfpnHrZzYby2w6tUA0eOIuUg8g==}
 
-  portal-cms@0.1.0-rc.30:
-    resolution: {integrity: sha512-bllVQU2WwcyoeCN7Ai2h7sN+CGsJSjgYL23B9sRXGrA3mMPrjgXZIxjWy9RxbCI4KYmH/UnhJj3DKIXV5emPpQ==}
+  portal-cms@0.1.0-rc.31:
+    resolution: {integrity: sha512-qVKlaFRbD8SRCUY6uAkFR6bTmyHm6pTUQ3HSLPhwWYLHiZDCe/eDgYqGYLoClQRnhPE++W3Hn4PAysJxVJrmhA==}
     engines: {node: '>=22.6'}
     peerDependencies:
       '@nuxt/kit': '*'
@@ -4286,8 +4286,8 @@ packages:
     peerDependencies:
       eslint: '>=6.0.0'
 
-  vue-i18n@11.7.0:
-    resolution: {integrity: sha512-MPuPZ08NRnp0RUJivY8Y6qI45f5YZRVOOMk+4W3aGpnWDcGOCz4xzYIcxAEhax01l4ONWtH8+96kYgR9vzeTgA==}
+  vue-i18n@11.7.2:
+    resolution: {integrity: sha512-yC04guO63eJXLgjFonX6/XUC2zzB8rE6VJRudoSFHg4ukvXpgPGDW+fDEea2uDvsglTGmL19o6ebli3JDNz+MQ==}
     engines: {node: '>= 22'}
     peerDependencies:
       vue: ^3.0.0
@@ -5039,23 +5039,23 @@ snapshots:
       '@iconify/types': 2.0.0
       import-meta-resolve: 4.2.0
 
-  '@intlify/core-base@11.7.0':
+  '@intlify/core-base@11.7.2':
     dependencies:
-      '@intlify/devtools-types': 11.7.0
-      '@intlify/message-compiler': 11.7.0
-      '@intlify/shared': 11.7.0
+      '@intlify/devtools-types': 11.7.2
+      '@intlify/message-compiler': 11.7.2
+      '@intlify/shared': 11.7.2
 
-  '@intlify/devtools-types@11.7.0':
+  '@intlify/devtools-types@11.7.2':
     dependencies:
-      '@intlify/core-base': 11.7.0
-      '@intlify/shared': 11.7.0
+      '@intlify/core-base': 11.7.2
+      '@intlify/shared': 11.7.2
 
-  '@intlify/message-compiler@11.7.0':
+  '@intlify/message-compiler@11.7.2':
     dependencies:
-      '@intlify/shared': 11.7.0
+      '@intlify/shared': 11.7.2
       source-map-js: 1.3.0
 
-  '@intlify/shared@11.7.0': {}
+  '@intlify/shared@11.7.2': {}
 
   '@isaacs/cliui@8.0.2':
     dependencies:
@@ -5204,9 +5204,9 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.5
 
-  '@opendesign-plus/components@0.0.1-rc.108(0b2e7cfa6aba1c4299f6374bd3766134)':
+  '@opendesign-plus/components@0.0.1-rc.108(c2e39189245c37ecfcb42566bb1a2b49)':
     dependencies:
-      '@opendesign-plus/composables': 0.0.1-rc.10(@opensig/opendesign@1.2.7-sp2(@vueuse/core@10.11.1(vue@3.5.29(typescript@5.9.3)))(dayjs@1.11.13)(vue@3.5.29(typescript@5.9.3)))(@vueuse/core@10.11.1(vue@3.5.29(typescript@5.9.3)))(js-cookie@3.0.7)(markdown-it-anchor@8.6.7(@types/markdown-it@14.1.1)(markdown-it@14.3.3))(markdown-it-async@2.2.0)(pinia@2.3.1(typescript@5.9.3)(vue@3.5.29(typescript@5.9.3)))(shiki@3.23.0)(vue-i18n@11.7.0(vue@3.5.29(typescript@5.9.3)))
+      '@opendesign-plus/composables': 0.0.1-rc.10(@opensig/opendesign@1.2.7-sp2(@vueuse/core@10.11.1(vue@3.5.29(typescript@5.9.3)))(dayjs@1.11.13)(vue@3.5.29(typescript@5.9.3)))(@vueuse/core@10.11.1(vue@3.5.29(typescript@5.9.3)))(js-cookie@3.0.7)(markdown-it-anchor@8.6.7(@types/markdown-it@14.1.1)(markdown-it@14.3.3))(markdown-it-async@2.2.0)(pinia@2.3.1(typescript@5.9.3)(vue@3.5.29(typescript@5.9.3)))(shiki@3.23.0)(vue-i18n@11.7.2(vue@3.5.29(typescript@5.9.3)))
       '@opendesign-plus/styles': 0.0.1-rc.4(@opensig/opendesign@1.2.7-sp2(@vueuse/core@10.11.1(vue@3.5.29(typescript@5.9.3)))(dayjs@1.11.13)(vue@3.5.29(typescript@5.9.3)))
       '@opensig/opendesign': 1.2.7-sp2(@vueuse/core@10.11.1(vue@3.5.29(typescript@5.9.3)))(dayjs@1.11.13)(vue@3.5.29(typescript@5.9.3))
       '@types/crypto-js': 4.2.2
@@ -5222,7 +5222,7 @@ snapshots:
       vue: 3.5.29(typescript@5.9.3)
       vue-dompurify-html: 4.1.4(vue@3.5.29(typescript@5.9.3))
 
-  '@opendesign-plus/composables@0.0.1-rc.10(@opensig/opendesign@1.2.7-sp2(@vueuse/core@10.11.1(vue@3.5.29(typescript@5.9.3)))(dayjs@1.11.13)(vue@3.5.29(typescript@5.9.3)))(@vueuse/core@10.11.1(vue@3.5.29(typescript@5.9.3)))(js-cookie@3.0.7)(markdown-it-anchor@8.6.7(@types/markdown-it@14.1.1)(markdown-it@14.3.3))(markdown-it-async@2.2.0)(pinia@2.3.1(typescript@5.9.3)(vue@3.5.29(typescript@5.9.3)))(shiki@3.23.0)(vue-i18n@11.7.0(vue@3.5.29(typescript@5.9.3)))':
+  '@opendesign-plus/composables@0.0.1-rc.10(@opensig/opendesign@1.2.7-sp2(@vueuse/core@10.11.1(vue@3.5.29(typescript@5.9.3)))(dayjs@1.11.13)(vue@3.5.29(typescript@5.9.3)))(@vueuse/core@10.11.1(vue@3.5.29(typescript@5.9.3)))(js-cookie@3.0.7)(markdown-it-anchor@8.6.7(@types/markdown-it@14.1.1)(markdown-it@14.3.3))(markdown-it-async@2.2.0)(pinia@2.3.1(typescript@5.9.3)(vue@3.5.29(typescript@5.9.3)))(shiki@3.23.0)(vue-i18n@11.7.2(vue@3.5.29(typescript@5.9.3)))':
     dependencies:
       '@opensig/opendesign': 1.2.7-sp2(@vueuse/core@10.11.1(vue@3.5.29(typescript@5.9.3)))(dayjs@1.11.13)(vue@3.5.29(typescript@5.9.3))
       '@vueuse/core': 10.11.1(vue@3.5.29(typescript@5.9.3))
@@ -5231,7 +5231,7 @@ snapshots:
       markdown-it-async: 2.2.0
       pinia: 2.3.1(typescript@5.9.3)(vue@3.5.29(typescript@5.9.3))
       shiki: 3.23.0
-      vue-i18n: 11.7.0(vue@3.5.29(typescript@5.9.3))
+      vue-i18n: 11.7.2(vue@3.5.29(typescript@5.9.3))
 
   '@opendesign-plus/geo-scripts@0.0.1-rc.1(supports-color@8.1.1)':
     dependencies:
@@ -8148,7 +8148,7 @@ snapshots:
       path-data-parser: 0.1.0
       points-on-curve: 0.2.0
 
-  portal-cms@0.1.0-rc.30(element-plus@2.9.5(vue@3.5.29(typescript@5.9.3)))(sass@1.109.0)(vitepress@1.6.4(@algolia/client-search@5.68.0)(@types/node@18.19.130)(async-validator@4.2.5)(axios@1.22.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))(postcss@8.5.35)(sass@1.109.0)(search-insights@2.17.3)(terser@5.51.4)(typescript@5.9.3)(yaml@2.9.1))(vue@3.5.29(typescript@5.9.3)):
+  portal-cms@0.1.0-rc.31(element-plus@2.9.5(vue@3.5.29(typescript@5.9.3)))(sass@1.109.0)(vitepress@1.6.4(@algolia/client-search@5.68.0)(@types/node@18.19.130)(async-validator@4.2.5)(axios@1.22.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))(postcss@8.5.35)(sass@1.109.0)(search-insights@2.17.3)(terser@5.51.4)(typescript@5.9.3)(yaml@2.9.1))(vue@3.5.29(typescript@5.9.3)):
     dependencies:
       '@vue/compiler-sfc': 3.5.48
       '@vue/devtools-kit': 8.2.1
@@ -8866,11 +8866,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  vue-i18n@11.7.0(vue@3.5.29(typescript@5.9.3)):
+  vue-i18n@11.7.2(vue@3.5.29(typescript@5.9.3)):
     dependencies:
-      '@intlify/core-base': 11.7.0
-      '@intlify/devtools-types': 11.7.0
-      '@intlify/shared': 11.7.0
+      '@intlify/core-base': 11.7.2
+      '@intlify/devtools-types': 11.7.2
+      '@intlify/shared': 11.7.2
       '@vue/devtools-api': 6.6.4
       vue: 3.5.29(typescript@5.9.3)
 
