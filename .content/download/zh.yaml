@@ -7,8 +7,8 @@
 # community_versions: 首页"社区版本"tab 展示的版本名称列表（控制 COMMUNITY_LIST 中哪些版本显示）
 #   版本名称字符串（zh/en 相同）
 community_versions:
+  - openEuler-24.03-LTS-SP5
   - openEuler-26.09
-  - openEuler-24.03-LTS-SP4
   - openEuler Embedded 26.03
   - openEuler-24.03-LTS-SP3
 

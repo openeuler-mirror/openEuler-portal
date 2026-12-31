@@ -5,14 +5,14 @@
   children:
     - label: Get openEuler
       children:
+        - label: openEuler 24.03 LTS SP5
+          description: 'Explore enhanced capabilities for diverse workloads with openEuler 24.03 LTS SP5.'
+          tag: NEW
+          href: '/en/download/#openEuler 24.03 LTS SP5'
         - label: openEuler 26.09
           description: Discover a new dual-kernel experience for AI and intelligent development.
-          tag: NEW
-          href: '/en/download/#openEuler 26.09'
-        - label: openEuler 24.03 LTS SP4
-          description: Enhance server, cloud, and AI workloads with upgraded reliability, inference, O&M, and security.
           tag: null
-          href: '/en/download/#openEuler 24.03 LTS SP4'
+          href: '/en/download/#openEuler 26.09'
         - label: openEuler 24.03 LTS SP3
           description: Explore the UnifiedBus SuperPoD architecture on openEuler.
           tag: null
@@ -43,10 +43,10 @@
     - label: openEuler Lifecycle
       href: /en/other/lifecycle/
       isBlank: true
+    - label: openEuler 24.03 LTS SP5 Installation Guide
+      href: __ENV:VITE_SERVICE_DOCS_URL__/en/docs/24.03_LTS_SP5/server/installation_upgrade/installation/installation_preparations.html
     - label: openEuler 26.09 Installation Guide
       href: __ENV:VITE_SERVICE_DOCS_URL__/en/docs/26.09/server/installation_upgrade/installation/installation_preparations.html
-    - label: openEuler 24.03 LTS SP4 Installation Guide
-      href: __ENV:VITE_SERVICE_DOCS_URL__/en/docs/24.03_LTS_SP4/server/installation_upgrade/installation/installation_preparations.html
     - label: Technical White Papers
       href: /en/showcase/technical-white-paper/
 - label: Develop
@@ -116,10 +116,10 @@
         - label: Quick Start
           description: Learn the community essentials in 10 minutes, build and grow quickly.
           tag: HOT
-          href: __ENV:VITE_SERVICE_DOCS_URL__/en/docs/26.09/getting_start/quick_start.html
+          href: __ENV:VITE_SERVICE_DOCS_URL__/en/docs/24.03_LTS_SP5/getting_start/quick_start.html
         - label: Installation Guide
           description: Step-by-step instructions for installing openEuler.
-          href: __ENV:VITE_SERVICE_DOCS_URL__/en/docs/26.09/server/installation_upgrade/installation/installation_preparations.html
+          href: __ENV:VITE_SERVICE_DOCS_URL__/en/docs/24.03_LTS_SP5/server/installation_upgrade/installation/installation_preparations.html
         - label: Frequently Asked Questions
           description: Get answers to common questions and troubleshooting tips.
           href: __ENV:VITE_SERVICE_DOCS_URL__/en/docs/common/faq/general/general_faq.html
